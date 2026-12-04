@@ -31,7 +31,8 @@ const css = `
   --act:#F2F2F2;--act-fg:#141414;--claude:#D97757;
   --v1:#F2F2F3;--v2:#C6C6C9;--v3:#9A9B9F;--v4:#6E6F73;--v5:#4B4B4F;--v6:#333336}
 .aw-in svg{display:block;flex:none}
-.aw-in .app{background:var(--b0);box-shadow:none;grid-template-rows:44px minmax(0,1fr) 28px;color:var(--t2);
+/* The top corners undo the scale, so the border always follows .aw-fit's rounded clip. */
+.aw-in .app{--r-top:calc(var(--r-card) / var(--aw-s,1));border-top-left-radius:var(--r-top);border-top-right-radius:var(--r-top);background:var(--b0);box-shadow:none;grid-template-rows:44px minmax(0,1fr) 28px;color:var(--t2);
   font:13px/1.45 var(--sans);letter-spacing:-.01em;font-feature-settings:'cv01','cv05','cv09','cv11','ss03','ss07'}
 .aw-in .ib{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:var(--t3)}
 .aw-in .ib svg{width:16px;height:16px}
@@ -84,9 +85,14 @@ const css = `
 /* Editor (Layers and Assets): the Layers card and the preview step back for the other views.
    The Layers card opens (slides in from the rail edge and fades up, a quarter second) and
    closes (back out, a quarter second): the whole open-and-close takes half a second. */
-.aw-in .cc{transition:opacity .4s var(--ease),transform .55s var(--ease)}
+/* Grey behind everything left of the chat, always there, so no view's slide or fade shows the dark window through. */
+.aw-in .ws::before{content:"";position:absolute;grid-column:1/3;inset:0;border-radius:13px 0 0 13px;background:var(--b1);pointer-events:none}
+.aw-in .cc{position:relative;z-index:0;transition:opacity .4s var(--ease),transform .55s var(--ease)}
 .aw-in .ly{transition:opacity .2s ease-out,transform .25s cubic-bezier(.32,.72,0,1);will-change:transform,opacity}
 .aw-in .app:not(.vl) .cc{opacity:0;transform:translateY(-6px)}
+/* The Canvas fades in where it stands, over the page, which stays put until it's covered. */
+.aw-in .bo[data-v="canvas"]{transform:none}
+.aw-in .app[data-view="canvas"] .cc{transform:none;transition:opacity 0s .4s}
 .aw-in .app:not(.lyo) .ly,.aw-in .app:not(.vl) .ly{opacity:0;transform:translateX(-36px)}
 .aw-in .ly{position:relative;z-index:3;width:265px;margin:-1px 0 -1px -1px;min-height:0;display:grid;grid-template-rows:48px minmax(0,1fr);
   background:var(--b2);border:1px solid var(--l3);border-radius:14px 14px 0 14px;font-size:13.5px}
@@ -346,7 +352,9 @@ const css = `
 .aw-in .a-fav i{width:24px;height:24px;display:grid;place-items:center;border-radius:5px;background:#0a0a0a;color:#fff;font-size:12px;box-shadow:0 6px 14px -6px rgba(75,43,255,.6)}
 
 /* Data: the forms card, then the entries */
-.aw-in .bo.dv{left:-1px;top:-1px;bottom:-1px;right:-1px;grid-template-rows:none;grid-template-columns:248px minmax(0,1fr);background:none;border:0;border-radius:14px;overflow:visible}
+.aw-in .bo.dv{left:-1px;top:-1px;bottom:-1px;right:-1px;grid-template-rows:none;grid-template-columns:248px minmax(0,1fr);border:0;
+  /* the toolbar and its top line carry on behind the forms card's rounded corner */
+  background:linear-gradient(var(--l2),var(--l2)) 224px 0/32px 1px no-repeat,linear-gradient(var(--b1),var(--b1)) 224px 0/32px 48px no-repeat;border-radius:14px;overflow:visible}
 .aw-in .dfm{display:grid;grid-template-rows:48px minmax(0,1fr) 44px;min-height:0;background:var(--b2);border:1px solid var(--l3);border-radius:14px 14px 0 14px}
 .aw-in .dfm-h{position:relative;display:flex;align-items:center;gap:8px;padding:0 16px}
 .aw-in .dfm-h::after,.aw-in .dfm-c::before{content:"";position:absolute;left:14px;right:14px;height:1px;border-radius:1px;background:var(--l3)}
@@ -1036,6 +1044,7 @@ export default function AppWindow({ shown = 600, view = "layers" }: { shown?: nu
     const scale = () => {
       const s = Math.min(1, fit.clientWidth / 1120);
       inn.style.transform = `scale(${s})`;
+      if (s > 0) inn.style.setProperty("--aw-s", String(s));
       fit.style.height = `${shown * s}px`;
     };
     scale();
