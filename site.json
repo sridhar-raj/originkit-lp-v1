@@ -19,15 +19,20 @@
   },
   "brief": "Company: OriginKit\nProduct: a macOS app that builds a founder's landing page in one live session. You describe your company in a sentence, Claude designs and builds the page, and you watch it appear in a live preview beside the chat. You can click anything on the page to change it, then publish to a live URL in one click.\n\nAudience: early-stage founders and indie makers who need a good-looking site today without coding.\n\nTone: calm, confident, plain words. Short sentence-case headlines that are a little literary. No hype.\n\nMain call to action: a \"Download for macOS\" button in the hero (Apple silicon), repeated at the end. No other buttons compete with it.\n\nLook: a blend of aside.com and diabrowser.com. White page, near-black text and a near-black download button, square corners, a Geist-style sans for the body, an elegant serif for the big headlines, lots of air, and a warm, soft hero artwork (a tinted light-and-shadow or leaf-shadow motif).\n\nKeep it to four sections:\n1. Hero: a minimal nav, a big serif headline, one line under it, the Download for macOS button, and an app mockup under it (a dark graphite app window with chat on the right and the page building in the middle).\n2. How it works: describe, watch it build, click to change, publish.\n3. A closing call to action: a short serif line and the Download for macOS button again.\n4. A quiet footer.",
   "tagline": "If you can imagine it, you can build it",
+  "settings": {
+    "favicon": "/meta/favicon-a982ed0a.jpg"
+  },
   "pages": [
     {
+      "seoTitle": "OriginKit LP V1 — Home 3",
+      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
       "id": "home",
       "path": "/",
       "title": "Home",
       "sections": [
         {
-          "id": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
-          "slug": "inbox-hero",
+          "id": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
           "props": {},
           "themeMatched": true
         },
@@ -64,20 +69,21 @@
           "themeMatched": false
         }
       ],
-      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
-      "seoTitle": "OriginKit LP V1 — Home 3",
-      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
+      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
     },
     {
+      "seoTitle": "Home 3 – OriginKit LP V1",
+      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
       "id": "8f9b5254-478a-44ab-ae82-604ebeb5b9ec",
       "path": "/home-3",
       "title": "Home 3",
       "sections": [
         {
-          "id": "e6860e54-f52f-43ce-b80c-185d0ca5884d",
-          "slug": "inbox-hero",
+          "id": "6a293ebf-67d8-4c02-8fcf-4880fdd86540",
+          "slug": "text-fill",
           "props": {},
-          "themeMatched": true
+          "themeMatched": true,
+          "name": "Text fill"
         },
         {
           "id": "87398ed8-67c5-46ad-97db-0f43cd1e2086",
@@ -111,9 +117,7 @@
           "themeMatched": true
         }
       ],
-      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
-      "seoTitle": "Home 3 – OriginKit LP V1",
-      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
+      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
     }
   ]
 }

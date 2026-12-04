@@ -103,6 +103,40 @@ const css = `
 .aw-in .lr.f span{font-weight:500;color:var(--t1)}
 .aw-in .lr.on{background:var(--b5);color:var(--t1)}
 .aw-in .lr i.g{position:absolute;top:-1px;bottom:-1px;left:13px;width:1px;background:var(--l3)}
+.aw-in .lr{transition:background-color .25s,color .25s}
+.aw-in .lr.hv:not(.on){background:var(--b3)}
+/* Layers interactions: a cursor clicks through the tree; the picked layer is outlined in the preview */
+/* The selection glides from layer to layer: its edges, handles and name tag each move
+   (and stretch) by transform alone, so the box flows into its next shape. */
+.aw-in .lsel{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .2s var(--ease)}
+.aw-in .lsel.on{opacity:1}
+.aw-in .lsel>*{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .26s cubic-bezier(.2,.9,.25,1.06)}
+.aw-in .lsel.nt>*{transition:none}
+.aw-in .lsel .e{background:#4d8dff}
+.aw-in .lsel .e.x{width:1px;height:1.5px}
+.aw-in .lsel .e.y{width:1.5px;height:1px}
+.aw-in .lsel .h{width:7px;height:7px;background:#fff;border:1.5px solid #4d8dff;border-radius:1.5px}
+.aw-in .lsel b{padding:2px 6px;border-radius:4px 4px 4px 0;background:#4d8dff;color:#fff;font:500 10.5px/1.3 var(--sans);letter-spacing:0;white-space:nowrap}
+.aw-in .lsel::before{content:"";position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;background:rgba(77,141,255,.1);
+  transform:var(--fill);transition:transform .26s cubic-bezier(.2,.9,.25,1.06)}
+/* The tree's highlight slides to the clicked row */
+.aw-in .ltr{position:relative}
+.aw-in .ltr .lhl{position:absolute;left:0;right:0;top:0;height:28px;border-radius:10px;background:var(--b5);opacity:0;
+  transition:transform .2s cubic-bezier(.2,.9,.25,1),opacity .15s}
+.aw-in .ltr .lhl.on{opacity:1}
+.aw-in .ltr.lgo .lr.on{background:transparent}
+.aw-in .ltr .lr{z-index:1}
+/* The picked part of the page gives a small nod */
+.aw-in .lpop{animation:lPop .32s cubic-bezier(.2,.9,.25,1)}
+@keyframes lPop{35%{transform:scale(1.035)}}
+.aw-in .lcur{position:absolute;left:0;top:0;z-index:20;width:18px;height:18px;pointer-events:none;opacity:0;
+  transition:transform .22s cubic-bezier(.5,0,.15,1),opacity .2s}
+.aw-in .lcur.on{opacity:1}
+.aw-in .lcur svg{position:relative;width:18px;height:18px;transition:transform .1s;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.aw-in .lcur.dn svg{transform:scale(.8)}
+.aw-in .lcur i{position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;border:1.5px solid #4d8dff;opacity:0}
+.aw-in .lcur.dn i{animation:lRip .35s ease-out}
+@keyframes lRip{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.6)}}
 
 .aw-in .cc{display:grid;grid-template-rows:48px minmax(0,1fr);min-width:0;min-height:0;border-right:1px solid var(--l1)}
 .aw-in .cb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px;background:var(--b1)}
@@ -1021,6 +1055,118 @@ export default function AppWindow({ shown = 600, view = "layers" }: { shown?: nu
     return () => {
       timers.forEach(clearTimeout);
       root.querySelectorAll<HTMLElement>(".fr").forEach((f) => f.classList.add("go", "done"));
+    };
+  }, [view]);
+
+  // Layers: a cursor clicks through the tree, each picked layer lit in the tree and
+  // outlined, with its name, on the page in the preview. Loops while Layers is showing.
+  useEffect(() => {
+    const root = innRef.current;
+    if (!root || view !== "layers") return;
+    const pv = root.querySelector<HTMLElement>(".pv");
+    const rows = Array.from(root.querySelectorAll<HTMLElement>(".ltr .lr"));
+    if (!pv || rows.length < 5) return;
+    const tree = root.querySelector<HTMLElement>(".ltr")!;
+    let sel = pv.querySelector<HTMLElement>(".lsel");
+    if (!sel) {
+      sel = document.createElement("div");
+      sel.className = "lsel nt";
+      sel.innerHTML = '<i class="e x"></i><i class="e x"></i><i class="e y"></i><i class="e y"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><b></b>';
+      pv.appendChild(sel);
+    }
+    let hl = tree.querySelector<HTMLElement>(".lhl");
+    if (!hl) {
+      hl = document.createElement("i");
+      hl.className = "lhl";
+      tree.prepend(hl);
+    }
+    let cur = root.querySelector<HTMLElement>(".lcur");
+    if (!cur) {
+      cur = document.createElement("div");
+      cur.className = "lcur";
+      cur.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+      root.appendChild(cur);
+    }
+    const targets: [number, string, string][] = [
+      [0, ".tw-hero", "Hero"],
+      [1, ".tw-nav", "Navigation"],
+      [2, ".tw-hero h4", "Heading"],
+      [3, ".tw-hero .tw-btn.lg", "Link"],
+      [4, ".tw-shot", "Image"],
+      [2, ".tw-hero h4", "Heading"],
+      [1, ".tw-nav", "Navigation"],
+    ];
+    const scale = () => root.getBoundingClientRect().width / 1120 || 1;
+    const parts = Array.from(sel.children) as HTMLElement[];
+    const show = (k: number, still = false) => {
+      const [ri, q, name] = targets[k];
+      const el = pv.querySelector<HTMLElement>(q);
+      if (!el || !sel || !hl) return;
+      tree.classList.add("lgo");
+      rows.forEach((r, i) => r.classList.toggle("on", i === ri));
+      hl.style.transform = `translateY(${rows[ri].offsetTop}px)`;
+      hl.classList.add("on");
+      const s = scale(), a = el.getBoundingClientRect(), p = pv.getBoundingClientRect();
+      const pad = 4;
+      const x = (a.left - p.left) / s - pad, y = (a.top - p.top) / s - pad;
+      const w = a.width / s + pad * 2, h = a.height / s + pad * 2;
+      const [t, b, l, r, h1, h2, h3, h4, tag] = parts;
+      t.style.transform = `translate(${x}px,${y}px) scaleX(${w})`;
+      b.style.transform = `translate(${x}px,${y + h - 1.5}px) scaleX(${w})`;
+      l.style.transform = `translate(${x}px,${y}px) scaleY(${h})`;
+      r.style.transform = `translate(${x + w - 1.5}px,${y}px) scaleY(${h})`;
+      h1.style.transform = `translate(${x - 3.5}px,${y - 3.5}px)`;
+      h2.style.transform = `translate(${x + w - 3.5}px,${y - 3.5}px)`;
+      h3.style.transform = `translate(${x - 3.5}px,${y + h - 3.5}px)`;
+      h4.style.transform = `translate(${x + w - 3.5}px,${y + h - 3.5}px)`;
+      tag.style.transform = `translate(${x}px,${Math.max(0, y - 19)}px)`;
+      tag.textContent = name;
+      sel.style.setProperty("--fill", `translate(${x}px,${y}px) scale(${w},${h})`);
+      sel.classList.add("on");
+      if (!still) {
+        el.classList.remove("lpop");
+        void el.offsetWidth;
+        el.classList.add("lpop");
+      }
+    };
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reset = () => {
+      sel?.classList.remove("on");
+      sel?.classList.add("nt");
+      hl?.classList.remove("on");
+      tree.classList.remove("lgo");
+      pv.querySelectorAll(".lpop").forEach((e) => e.classList.remove("lpop"));
+      rows.forEach((x, i) => { x.classList.remove("hv"); x.classList.toggle("on", i === 0); });
+    };
+    if (reduce) { show(0, true); return reset; }
+
+    // Quick rhythm: glide to the row, click, the box flows to its part of the page.
+    const timers: number[] = [];
+    const at = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms));
+    let k = 0, alive = true;
+    show(0, true);
+    hl.classList.add("nt");
+    void sel.offsetWidth;
+    sel.classList.remove("nt");
+    const step = () => {
+      if (!alive || !cur) return;
+      const row = rows[targets[k][0]];
+      const s = scale(), a = row.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      cur.classList.add("on");
+      cur.style.transform = `translate(${(a.left - rr.left) / s + 70 + (k % 3) * 14}px,${(a.top - rr.top) / s + 7}px)`;
+      rows.forEach((x) => x.classList.remove("hv"));
+      at(140, () => row.classList.add("hv"));
+      at(210, () => { cur!.classList.remove("dn"); void cur!.offsetWidth; cur!.classList.add("dn"); show(k); });
+      at(320, () => { cur!.classList.remove("dn"); row.classList.remove("hv"); });
+      at(620, () => { k = (k + 1) % targets.length; if (k === 0) k = 1; step(); });
+    };
+    k = 1;
+    at(150, step);
+    return () => {
+      alive = false;
+      timers.forEach(clearTimeout);
+      cur?.classList.remove("on", "dn");
+      reset();
     };
   }, [view]);
 

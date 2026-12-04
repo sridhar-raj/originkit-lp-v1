@@ -12,12 +12,12 @@ import { MotionGate } from "./originkit-motion-gate";
 import { CALM_MOTION_CSS, calmMotion, googleTag, metaPixel, readSeoSite, siteDirection, siteLanguage } from "./originkit-seo";
 import { fontsHref } from "./theme.generated";
 import "./globals.css";
-import "./site.css";
 
 // OriginKit Builder manages this file: it loads the site theme's fonts (app/theme.generated.ts) for a site with no
 // stylesheets of its own, and the faces a publish self-hosted (site-meta.json's `fonts`); globals.css imports
-// app/theme.css, which puts the body on the theme's colours and font; site.css, after it, is the site's own stylesheet
-// (never rewritten by the builder), so what it says wins. The site's language, direction and calm motion are its
+// app/theme.css, which puts the body on the theme's colours and font, then site.css, the site's own stylesheet (never
+// rewritten by the builder), last and in Tailwind's components layer: what it says wins over the theme, and the utility
+// classes on an element win over it. The site's language, direction and calm motion are its
 // Site settings (site.json's "settings", app/originkit-seo.ts), read per request.
 
 // The site's visits, for the builder's Analytics: public/originkit-analytics.js, which the app writes once the site is in

@@ -157,7 +157,6 @@ export default function InboxHero() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const [vi, setVi] = useState(0);
-  const [auto, setAuto] = useState(true);
   const [seen, setSeen] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const cur = VIEWS[vi];
@@ -171,7 +170,13 @@ export default function InboxHero() {
     return () => io.disconnect();
   }, []);
 
-  const pick = (i: number) => { setVi(i); setAuto(false); };
+  // The window plays through its views on its own while it's on screen.
+  useEffect(() => {
+    if (!seen) return;
+    // Layers stays up for one pass of its clicks through the tree.
+    const t = window.setTimeout(() => setVi((n) => (n + 1) % VIEWS.length), VIEWS[vi].id === "layers" ? 4800 : 4600);
+    return () => clearTimeout(t);
+  }, [seen, vi]);
 
   return (
     <section id="inbox" className={`ih${seen ? " seen" : ""}`}>
@@ -252,23 +257,6 @@ export default function InboxHero() {
                 ))}
               </span>
             </p>
-          </div>
-        </div>
-
-        <div className="ih-sw">
-          <p key={cur.id} className="ih-cap" aria-live={auto ? "off" : "polite"}>
-            <b>{cur.label}</b>{cur.note}
-          </p>
-          <div className="ih-seg" role="group" aria-label="Switch the app's view">
-            {VIEWS.map((v, i) => (
-              <button key={v.id} type="button" aria-pressed={i === vi} aria-controls="ih-window" onClick={() => pick(i)}>
-                {v.icon}
-                {v.label}
-                {auto && i === vi && (
-                  <i key={vi} className="ih-prog" aria-hidden="true" onAnimationEnd={() => setVi((n) => (n + 1) % VIEWS.length)} />
-                )}
-              </button>
-            ))}
           </div>
         </div>
 

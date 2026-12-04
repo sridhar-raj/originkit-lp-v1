@@ -1,0 +1,246 @@
+/* 04 · Relaywave hero: a framed light page on a technical grid, one sweeping spectrum ribbon
+   (Corolla Gleam) arching across it, and a quiet editorial headline centred under it. */
+
+.rw {
+  --ink: #0a0a0a;
+  --muted: #5b5d63;
+  --line: rgba(10, 10, 10, 0.075);
+  --pad: clamp(14px, 2vw, 28px);
+
+  height: 100%;
+  width: 100%;
+  container-type: size;
+  padding: var(--pad);
+  background: #d9d9db;
+  color: var(--ink);
+  font-family: var(--font-switzer), system-ui, sans-serif;
+}
+
+.rw-frame {
+  --gx: 12%; /* inner content edges line up with grid columns */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100%;
+  border-radius: clamp(14px, 1.6vw, 22px);
+  background: #efeff0;
+}
+
+/* A technical grid: columns and rows of hairlines, with the content sitting on its lines. */
+.rw-grid { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.rw-cols, .rw-rows { position: absolute; inset: 0; display: grid; }
+.rw-cols { grid-template-columns: 0.55fr repeat(4, 1fr) 0.55fr; }
+.rw-rows { grid-template-rows: 0.4fr repeat(4, 1fr) 0.4fr; }
+.rw-cols i { border-right: 1px solid var(--line); }
+.rw-rows i { border-bottom: 1px solid var(--line); }
+.rw-cols i:last-child, .rw-rows i:last-child { border: 0; }
+
+/* A small cross wherever two hairlines meet. */
+.rw-marks i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  opacity: 0.32;
+}
+
+.rw-arch { position: absolute; inset: 0; z-index: -1; }
+
+/* Nav */
+
+.rw-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% * 0.4 / 4.8);
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 calc(100% * 0.55 / 5.1);
+  font-size: 13.5px;
+}
+.rw-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.rw-mark {
+  width: 14px;
+  height: 16px;
+  background: var(--ink);
+  clip-path: polygon(30% 0, 100% 0, 100% 75%, 70% 100%, 0 100%, 0 25%);
+}
+.rw-links { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+.rw-links a { color: var(--ink); text-decoration: none; opacity: 0.85; transition: opacity 160ms ease; }
+.rw-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.rw-actions { justify-self: end; display: flex; align-items: center; gap: 12px; }
+
+.rw-lang { position: relative; display: inline-flex; align-items: center; }
+.rw-lang select {
+  appearance: none;
+  width: clamp(96px, 9vw, 130px);
+  height: 34px;
+  padding: 0 30px 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.rw-lang svg { position: absolute; right: 10px; pointer-events: none; }
+
+/* Square, black buttons with a chevron pinned to the right. */
+.rw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 160ms ease;
+}
+.rw-btn:hover { background: #26262a; }
+.rw-btn-sm { width: clamp(120px, 10.5vw, 150px); height: 34px; padding: 0 12px 0 14px; font-size: 13px; }
+.rw-btn-lg { width: clamp(220px, 19vw, 280px); height: 56px; padding: 0 18px 0 22px; font-size: 14.5px; }
+.rw-btn svg { opacity: 0.7; }
+
+/* Copy, centred inside the arch. */
+
+.rw-copy {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% * 0.4 / 4.8 + clamp(16px, 3cqh, 36px));
+  width: min(820px, 84%);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.rw-title {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(40px, 4.6cqw, 80px);
+  text-wrap: balance;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.rw-row { display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 2.4cqh, 26px); margin-top: clamp(14px, 2cqh, 22px); }
+.rw-ctas { display: flex; gap: 10px; }
+
+/* The quieter second action: frosted, hairline-bordered, same height as the primary. */
+.rw-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 22px;
+  border: 1px solid rgba(10, 10, 10, 0.14);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.rw-btn-ghost:hover { background: #fff; border-color: rgba(10, 10, 10, 0.3); }
+
+/* Announcement chip above the headline. */
+.rw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  margin-bottom: clamp(18px, 2.6cqh, 28px);
+  padding: 0 12px 0 3px;
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+.rw-chip:hover { border-color: rgba(10, 10, 10, 0.3); }
+.rw-chip svg { opacity: 0.5; }
+.rw-chip-tag {
+  height: 22px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 11.5px;
+}
+
+/* Live figures in the bottom band, one per grid column. */
+.rw-stats {
+  position: absolute;
+  left: calc(100% * 0.55 / 5.1);
+  right: calc(100% * 0.55 / 5.1);
+  bottom: 0;
+  height: calc(100% * 0.4 / 4.8);
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.rw-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding-left: clamp(12px, 1.2cqw, 20px);
+}
+.rw-stat dt { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11.5px; }
+.rw-stat dd { margin: 0; font-size: clamp(14px, 1.15cqw, 18px); font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.rw-stat dd span { margin-left: 3px; color: var(--muted); font-size: 0.78em; font-weight: 400; }
+.rw-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14c8a0;
+  box-shadow: 0 0 0 0 rgba(20, 200, 160, 0.5);
+  animation: rw-pulse 2s ease-out infinite;
+}
+@keyframes rw-pulse {
+  to { box-shadow: 0 0 0 8px rgba(20, 200, 160, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-pulse { animation: none; }
+}
+.rw-lede { margin: 0; max-width: 40ch; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+.rw a:focus-visible, .rw select:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Portrait and square: links fold away; copy spans the width. */
+@container (max-aspect-ratio: 1.2) {
+  .rw-links { display: none; }
+  .rw-nav { grid-template-columns: 1fr auto; }
+  .rw-title { font-size: clamp(40px, 7.4cqw, 72px); }
+  /* Raise the copy into the arch's open centre. */
+  .rw-copy { bottom: 17cqh; }
+
+}

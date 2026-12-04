@@ -11,6 +11,8 @@
 //   top or bottom); an out-of-view section's loops are held (not called, nothing torn down) and resume as it comes back,
 //   the time they were held taken out of the timestamp they're given, so they carry on where they were;
 // - its endless CSS animations and playing muted videos pause with it;
+// - a library piece's wrapper (app/originkit-live.tsx, [data-originkit-live]) narrows it to the piece: a loop drawing only
+//   inside one is held while it says data-originkit-still (out of view, or reduced motion's still frame);
 // - never held: a section with a fixed or sticky element, the section holding the focus, a loop touching more than one
 //   section or anything outside them, a loop it couldn't place; printing resumes everything;
 // - devicePixelRatio reads at most 1.5 (window.originkitRealDpr is the real one); once frames keep arriving late it
@@ -76,6 +78,9 @@
   // The share of recent frames arriving late at which it counts as struggling (about fourteen in a row, or most of them).
   const LATE_AT = 0.5;
   const SECTION = "[data-section-id]";
+  // A library piece's own wrapper (app/originkit-live.tsx): a loop drawing only inside one is held while it says
+  // data-originkit-still (out of view, or reduced motion's still frame), whatever its section does.
+  const LIVE = "[data-originkit-live]";
   const LOW_CORES = 2;
   const LOW_MEMORY_GB = 2;
 
@@ -125,6 +130,11 @@
   const realNow = performance.now.bind(performance);
   const started = realNow();
   let callbacks = new Map();
+  // The piece wrappers the loop being placed touches (with `touched`).
+  let touchedLives = null;
+  /** A loop drawing only inside a piece wrapper that's still. */
+  // oxlint-disable-next-line unicorn/consistent-function-scoping
+  const still = (loop) => loop?.live != null && loop.live.isConnected && loop.live.hasAttribute("data-originkit-still");
   // Callbacks of loops whose section is out of view, by id.
   const held = new Map();
   // Each callback's loop: { runs, sections (while placing it), section (undefined until placed), cost, heldAt, offset }.
@@ -159,7 +169,7 @@
   const loopOf = (fn) => {
     let loop = loops.get(fn);
     if (loop === undefined) {
-      loop = { runs: 0, sections: new Set(), section: undefined, cost: 0, heldAt: undefined, offset: 0 };
+      loop = { runs: 0, sections: new Set(), section: undefined, lives: new Set(), live: null, cost: 0, heldAt: undefined, offset: 0 };
       loops.set(fn, loop);
     }
     return loop;
@@ -168,6 +178,7 @@
     const element = node instanceof Element ? node : (node?.parentElement ?? null);
     if (element === null || !element.isConnected) return;
     touched.add(element.closest(SECTION)?.getAttribute("data-section-id") ?? "");
+    touchedLives?.add(element.closest(LIVE));
   };
   // A canvas a loop draws on: each draw call says so while a loop is being placed (one check otherwise).
   const watchDraws = (proto, names) => {
@@ -196,6 +207,7 @@
     const placing = loop.section === undefined && loop.runs >= ATTRIBUTE_FROM;
     if (placing) {
       touched = loop.sections;
+      touchedLives = loop.lives;
       changes?.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
     }
     const start = realNow();
@@ -209,9 +221,13 @@
       for (const record of changes?.takeRecords() ?? []) note(record.target);
       changes?.disconnect();
       touched = null;
+      touchedLives = null;
       if (loop.runs >= ATTRIBUTE_FROM + ATTRIBUTE_RUNS - 1) {
         loop.section = loopSection(loop.sections);
         loop.sections = null;
+        // The one piece wrapper it drew in, else none (it touched more, or something outside every wrapper).
+        loop.live = loop.lives.size === 1 && !loop.lives.has(null) ? [...loop.lives][0] : null;
+        loop.lives = null;
       }
     }
   };
@@ -242,7 +258,7 @@
     const at = now - frozenFor;
     for (const [id, fn] of queued) {
       const loop = loops.get(fn);
-      if (loop?.section && (holding() || heldSections.has(loop.section))) {
+      if ((loop?.section && (holding() || heldSections.has(loop.section))) || still(loop)) {
         held.set(id, fn);
         loop.heldAt ??= at;
       } else if (loop !== undefined && loop === slow && ticks % 2 === 1) callbacks.set(id, fn);
@@ -345,7 +361,7 @@
     const now = pageNow();
     for (const [id, fn] of held) {
       const loop = loops.get(fn);
-      if (holding() || heldSections.has(loop.section)) continue;
+      if (holding() || heldSections.has(loop.section) || still(loop)) continue;
       held.delete(id);
       if (loop.heldAt !== undefined) loop.offset = heldOffset(loop.offset, loop.heldAt, now);
       loop.heldAt = undefined;

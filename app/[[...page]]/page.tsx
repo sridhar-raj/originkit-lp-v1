@@ -102,7 +102,8 @@ export default async function Page(props: Props) {
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(data) }} />
       ))}
       {page.sections.length === 0 ? (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-2 px-6 text-center">
+        // data-originkit-empty: the builder's first-build blueprint (app/originkit-build.ts) hides it while it draws.
+        <div data-originkit-empty="" className="flex min-h-screen flex-col items-center justify-center gap-2 px-6 text-center">
           <h1 className="font-ok-display text-2xl font-semibold">{page.path === "/" ? site.name : page.title}</h1>
           <p className="text-ok-muted">Add a section to start</p>
         </div>

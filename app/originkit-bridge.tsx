@@ -6,8 +6,9 @@
 // more, and in Edit a picked text typed over in place, asks about areas of the page, and moves between the site's
 // pages. The builder manages this file.
 //
-// Builder → page: { source: "originkit-builder", type: "highlight", instanceId|null, also? } (also: more sections
-//                   outlined with it)
+// Builder → page: { source: "originkit-builder", type: "highlight", instanceId|null, also?, picks? } (also: more sections
+//                   outlined with it; picks: [{ instanceId, layer }], the elements a running chat send is about, outlined
+//                   once their picks are let go, and where Claude's cursor waits)
 //                 | { …, type: "navigate", path } (a page's path: "/", "/about")
 //                 | { …, type: "edit-mode", on, blocked, kind? } (blocked: { [instanceId]: why it can't be edited now };
 //                   kind "select" picks only, "edit" (the default) also types text over on a double-click or Enter)
@@ -83,6 +84,8 @@
 //                   flag, or one a design is tried on, only: a pinch or ⌘-scroll over it, which zooms the board around
 //                   that point, in the page's viewport px, never this page; a plain scroll still scrolls the page)
 //                 | { …, type: "scrolled", y } (where the page is scrolled, after it settles; kept for a reload)
+//                 | { …, type: "cursor-done" } (after a claude-status with done: Claude's cursor has said Done and gone,
+//                   or there was none; the builder's settled reload waits for it)
 //                 | { …, type: "in-view", instanceId } (the section under the line a third of the way down the
 //                   viewport, or the nearest one; null with none; sent on load and whenever it changes as the page
 //                   scrolls, resizes or its sections change: the builder's Outline marks it)
@@ -132,7 +135,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import { type BuildPlayer, makeBuildPlayer, makeEditPlayer } from "./originkit-build";
+import { type BuildPlayer, type TextNode, makeBuildPlayer, makeEditPlayer, shownText, wordsUpTo } from "./originkit-build";
 import { captureArea, prepareCapture } from "./originkit-capture";
 
 const SECTION = "[data-section-id]";
@@ -201,7 +204,32 @@ const makeBox = (): Box => {
   return { frame, tag };
 };
 
-const place = (box: Box, element: Element | null, label: string, line: string = LINE) => {
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/** A padlock at the tag's 11px, in its white: a locked section's or layer's tag says so before its words. */
+const lockGlyph = () => {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  for (const [name, value] of Object.entries({ viewBox: "0 0 24 24", width: "10", height: "10", fill: "none", stroke: "currentColor", "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) {
+    svg.setAttribute(name, value);
+  }
+  Object.assign(svg.style, { display: "inline-block", verticalAlign: "-1px", marginRight: "4px" });
+  const body = document.createElementNS(SVG_NS, "rect");
+  for (const [name, value] of Object.entries({ x: "4", y: "11", width: "16", height: "10", rx: "2" })) body.setAttribute(name, value);
+  const shackle = document.createElementNS(SVG_NS, "path");
+  shackle.setAttribute("d", "M8 11V7a4 4 0 0 1 8 0v4");
+  svg.append(body, shackle);
+  return svg;
+};
+
+/** A box's tag says `label`, after a padlock when it's `locked`; written only when that changes (it's placed each frame). */
+const sayOnTag = (box: Box, label: string, locked: boolean) => {
+  const said = `${locked ? "locked:" : ""}${label}`;
+  if (box.tag.dataset.said === said) return;
+  box.tag.dataset.said = said;
+  box.tag.replaceChildren(...(locked ? [lockGlyph()] : []), label);
+};
+
+const place = (box: Box, element: Element | null, label: string, line: string = LINE, locked = false) => {
   const rect = element?.isConnected === true ? element.getBoundingClientRect() : undefined;
   // Nothing to outline: no element, or one that takes no room (hidden).
   if (element === null || rect === undefined || (rect.width === 0 && rect.height === 0)) {
@@ -216,7 +244,7 @@ const place = (box: Box, element: Element | null, label: string, line: string = 
     height: `${rect.height}px`,
     borderColor: line,
   });
-  box.tag.textContent = label;
+  sayOnTag(box, label, locked && label !== "");
   box.tag.style.display = label === "" ? "none" : "block";
   box.tag.style.background = line;
 };
@@ -239,8 +267,8 @@ const cornersOf = (element: Element) => {
 };
 
 /** Places the outline of a picked element round it, following its corners; at the page's edges it stays in view. */
-const placePick = (box: Box, element: Element | null, label: string, line: string) => {
-  place(box, element, label, line);
+const placePick = (box: Box, element: Element | null, label: string, line: string, locked = false) => {
+  place(box, element, label, line, locked);
   if (element === null || !element.isConnected) return;
   const { left, top, right, bottom } = element.getBoundingClientRect();
   const { clientWidth, clientHeight } = document.documentElement;
@@ -268,8 +296,8 @@ const placePick = (box: Box, element: Element | null, label: string, line: strin
  * Places the highlight of the element under the pointer: a dotted edge round a wash, and its words, when it has any,
  * outside it: over its right end, where a line above seldom reaches (its left when it's the narrower), else under it.
  */
-const placeHover = (box: Box, element: Element | null, label: string, line: string) => {
-  placePick(box, element, label, line);
+const placeHover = (box: Box, element: Element | null, label: string, line: string, locked = false) => {
+  placePick(box, element, label, line, locked);
   if (element === null || !element.isConnected) return;
   box.frame.style.backgroundImage = wash(line);
   if (label === "") return;
@@ -411,6 +439,9 @@ const FOLLOW_SETTLE_MS = 360;
 const ARRIVAL_WAIT_MS = 10_000;
 // A visitor who scrolled this recently isn't scrolled to a new section.
 const OWN_SCROLL_MS = 4000;
+// A reloaded page's place (`holdScroll`): held until nothing pulls it away for this long, and never longer than the max.
+const HOLD_QUIET_MS = 1500;
+const HOLD_MAX_MS = 8000;
 
 /** A section that just arrived, waiting to render, covered, or being uncovered. */
 type Arrival = { follow: boolean; until: number; cover?: HTMLDivElement; startAt?: number; started?: boolean };
@@ -1070,6 +1101,9 @@ const parentOf = (element: Pickable) => {
   return parent !== null && !parent.matches(SECTION) && parent.closest(SECTION) !== null ? parent : null;
 };
 
+/** An element's computed `display`, for `shownText`. */
+const displayOf = (node: TextNode) => window.getComputedStyle(node as unknown as Element).display;
+
 /** What the builder is told of each pick: its section, what it is, its words or picture, its box. */
 const briefOf = (element: Pickable) => {
   const rect = element.getBoundingClientRect();
@@ -1078,7 +1112,8 @@ const briefOf = (element: Pickable) => {
     ...sourceOf(element),
     tag: element.tagName.toLowerCase(),
     classes: [...element.classList],
-    text: normalize(element.textContent ?? "").slice(0, 500),
+    // Its words as the page shows them: a space between blocks and for a <br>, never "BristolBaked" (textContent's).
+    text: wordsUpTo(shownText(element as unknown as TextNode, displayOf, 600), 500),
     ...(element instanceof HTMLImageElement ? { src: sourceSrc(element) } : {}),
     ...(layerIdOf(element) === undefined ? {} : { layer: layerIdOf(element) }),
     rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
@@ -1253,6 +1288,16 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     let highlightId: string | null = null;
     // More sections outlined with it, each with its own box.
     const alsoBoxes = new Map<string, Box>();
+    // The elements a running chat send is about (the Select bar's send), by section and layer, each with its outline.
+    let asked: ReadonlyArray<{ readonly instanceId: string; readonly id: string }> = [];
+    const askedBoxes: Array<Box> = [];
+    const askedElement = () => {
+      for (const { instanceId, id } of asked) {
+        const element = layerElement(instanceId, id);
+        if (element !== null) return element;
+      }
+      return null;
+    };
     let editing = false;
     // Edit (the default) types text over; Select only picks.
     let typable = true;
@@ -1303,6 +1348,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       });
     };
     let holdTimer = 0;
+    // The page's own scroll-behavior while `holdScroll` has it off (null: not holding).
+    let heldBehaviour: string | null = null;
     // The builder's Layers: watching the page for it while they're open, and the layer picked there, outlined.
     let layersWatch: MutationObserver | null = null;
     let layersTimer = 0;
@@ -1323,6 +1370,21 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       return element === null || isLocked(element) ? null : element;
     };
     const pickablesIn = (area: Area) => elementsIn(area).filter((element) => !isLocked(element));
+    /**
+     * What's locked under a tool's pointer, whole (the section, or the locked layer holding the element), outlined in
+     * grey and tagged Locked, so a press that picks nothing says why (3 Dec 2026: a lock showed no sign of itself).
+     */
+    const lockedAt = (target: EventTarget | null): Element | null => {
+      const element = elementAt(target);
+      const section = element?.closest<HTMLElement>(SECTION) ?? null;
+      if (element === null || section === null) return null;
+      const instanceId = section.dataset.sectionId;
+      const id = layerIdOf(element);
+      const mark = locked.find((each) => each.instanceId === instanceId && (each.id === undefined || each.id === id || id?.startsWith(`${each.id}.`) === true));
+      if (mark === undefined) return null;
+      return mark.id === undefined ? section : layerElement(mark.instanceId, mark.id);
+    };
+    let lockedHovered: Element | null = null;
     // The row pointed at there: a layer, or (no id) a section.
     let hoveredLayer: { readonly instanceId: string; readonly id: string | undefined } | null = null;
     let hoverBox: Box | null = null;
@@ -1503,14 +1565,18 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       // While Claude's cursor works on the page, its own boxes are the only outlines: the section's and the picks'
       // highlight outlines (and the hover's, with the pointer hidden) wait until it's done, then come back as they were.
       const busy = claudeCursor !== null && claudeCursor.finished() === false;
-      place(selected, busy ? null : highlighted(), nameOf(highlighted()?.getAttribute("data-section-slug") ?? ""));
+      // A locked section (itself, or with its page) says so on its tag, a padlock before its name.
+      const section = busy ? null : highlighted();
+      place(selected, section, nameOf(section?.getAttribute("data-section-slug") ?? ""), LINE, section !== null && isLocked(section));
       for (const [id, box] of alsoBoxes) {
         const element = busy ? null : document.querySelector(`[data-section-id="${CSS.escape(id)}"]`);
-        place(box, element, nameOf(element?.getAttribute("data-section-slug") ?? ""));
+        place(box, element, nameOf(element?.getAttribute("data-section-slug") ?? ""), LINE, element !== null && isLocked(element));
       }
       const outlined = editing && !busy;
       const target = outlined && !isPicked(editHovered) ? editHovered : null;
-      placeHover(editHover, target, target === null ? "" : hoverLabel(target), target !== null && blockedReason(target) !== undefined ? BLOCKED_LINE : LINE);
+      const lockedTarget = outlined && target === null && lockedHovered?.isConnected === true ? lockedHovered : null;
+      if (lockedTarget !== null) placeHover(editHover, lockedTarget, "Locked", BLOCKED_LINE, true);
+      else placeHover(editHover, target, target === null ? "" : hoverLabel(target), target !== null && blockedReason(target) !== undefined ? BLOCKED_LINE : LINE);
       const lineOf = (element: Pickable | null) => (element !== null && blockedReason(element) !== undefined ? BLOCKED_LINE : LINE);
       // Several picks are numbered in the order picked, the last one last.
       placePick(editSelected, outlined ? picked : null, others.length === 0 ? "" : String(others.length + 1), lineOf(picked));
@@ -1520,6 +1586,15 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         placePick(box, outlined ? element : null, String(index + 1), lineOf(element));
       });
       for (const box of otherBoxes.slice(others.length)) box.frame.style.display = "none";
+      // What a running send is about stays outlined after its picks are let go (not while picked again, nor under the
+      // cursor's own boxes).
+      asked.forEach(({ instanceId, id }, index) => {
+        const box = askedBoxes[index] ?? makeBox();
+        askedBoxes[index] = box;
+        const element = busy ? null : layerElement(instanceId, id);
+        placePick(box, element !== null && isPicked(element as Pickable) ? null : element, asked.length === 1 ? "" : String(index + 1), LINE);
+      });
+      for (const box of askedBoxes.slice(asked.length)) box.frame.style.display = "none";
       const caught = dragArea === null ? [] : pickablesIn(dragArea);
       caught.forEach((element, index) => {
         const box = dragBoxes[index] ?? makeBox();
@@ -1548,10 +1623,11 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
           veils.delete(id);
           continue;
         }
+        // Claude's cursor says what it's doing there and shows what changes: a live section's ring and its corner tag
+        // go while it's there (a first build's checks ringed every section on the page).
+        const cursorOn = claudeCursor !== null && claudeCursor.finished() === false && live.has(id);
         // A section being revealed shows plainly first: its veil waits until the reveal is done.
-        placeVeil(veil, arrivals.has(id) ? null : document.querySelector(`[data-section-id="${CSS.escape(id)}"]`), label, live.has(id));
-        // Claude's cursor says what it's doing there: the ring stays, its corner tag goes.
-        veil.pill.style.visibility = claudeCursor !== null && claudeCursor.finished() === false && live.has(id) ? "hidden" : "";
+        placeVeil(veil, arrivals.has(id) || cursorOn ? null : document.querySelector(`[data-section-id="${CSS.escape(id)}"]`), label, live.has(id));
       }
       for (const [id, arrival] of arrivals) {
         const element = document.querySelector(`[data-section-id="${CSS.escape(id)}"]`);
@@ -1581,7 +1657,9 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         }
       }
       frame =
-        editing || highlightId !== null || shownLayers.length > 0 || hoveredLayer !== null || alsoBoxes.size > 0 || veils.size > 0 || arrivals.size > 0 ? nativeFrames().request(tick) : 0;
+        editing || highlightId !== null || asked.length > 0 || shownLayers.length > 0 || hoveredLayer !== null || alsoBoxes.size > 0 || veils.size > 0 || arrivals.size > 0
+          ? nativeFrames().request(tick)
+          : 0;
     };
     const redraw = () => {
       if (frame === 0) frame = nativeFrames().request(tick);
@@ -1729,6 +1807,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (!on) {
         endTyping(false);
         editHovered = null;
+        lockedHovered = null;
         tellHover();
         press = null;
         dragging = false;
@@ -1859,6 +1938,13 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
           alsoBoxes.delete(id);
         }
         for (const id of also) if (!alsoBoxes.has(id)) alsoBoxes.set(id, makeBox());
+        asked =
+          "picks" in data && Array.isArray(data.picks)
+            ? data.picks.flatMap((each: unknown) => {
+                const where = asRecord(each);
+                return typeof where.instanceId === "string" && typeof where.layer === "string" ? [{ instanceId: where.instanceId, id: where.layer }] : [];
+              })
+            : [];
         redraw();
       }
       if (data.type === "scroll-to" && "y" in data && typeof data.y === "number" && data.y > 0) holdScroll(data.y);
@@ -1911,10 +1997,24 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         }
         // It waits by what the founder picked: an element, else the section they selected.
         if (claudeCursor === null && !status.done) {
-          claudeCursor = makeEditPlayer(playerClock, () => picked ?? (highlightId === null ? null : document.querySelector(`[data-section-id="${CSS.escape(highlightId)}"]`)));
+          claudeCursor = makeEditPlayer(
+            playerClock,
+            () => picked ?? askedElement() ?? (highlightId === null ? null : document.querySelector(`[data-section-id="${CSS.escape(highlightId)}"]`)),
+          );
         }
         claudeCursor?.status(status);
         redraw();
+      }
+      // The send ended: once Claude's cursor has said Done and gone (or there was none), the builder may reload the
+      // frame (its settled reload), which would otherwise cut the cursor's last gestures short.
+      if (data.type === "claude-status" && "done" in data && data.done === true) {
+        const cursor = claudeCursor;
+        const told = () => {
+          if (cursor !== claudeCursor) return;
+          if (cursor === null || cursor.finished()) post({ type: "cursor-done" });
+          else playerClock.later(told, 100);
+        };
+        told();
       }
       if (data.type === "arrived" && "instanceIds" in data && Array.isArray(data.instanceIds) && building !== null) {
         building.arrived(data.instanceIds.filter((id): id is string => typeof id === "string"));
@@ -1963,6 +2063,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
           hiddenStyle.textContent = hidden.map((mark) => `${markSelector(mark)}{display:none!important}`).join("\n");
         }
         editHovered = null;
+        lockedHovered = null;
         // A pick that's hidden now is let go: there's nothing left to act on.
         if (picked !== null && [picked, ...others].some((element) => element.getClientRects().length === 0)) {
           endTyping(false);
@@ -2024,18 +2125,34 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       cancelLater(scrollTimer);
       scrollTimer = later(() => post({ type: "scrolled", y: Math.round(window.scrollY) }), 150);
     };
-    // Sections and images still lay out, and Next scrolls a fresh page to its top as it hydrates: the place is held
-    // for a moment, until the visitor scrolls themselves.
+    // Sections and images still lay out, and Next scrolls a fresh page to its top as it hydrates (in dev that can be
+    // seconds after load): the place is held until nothing has pulled it away for HOLD_QUIET_MS (at most HOLD_MAX_MS),
+    // or the visitor scrolls themselves. Meanwhile the page's own `scroll-behavior: smooth` is off, so a pull is undone
+    // at once: smooth, Next's scroll to the top ran the whole page past in view after a settled reload (3 Dec 2026).
     const holdScroll = (y: number) => {
-      const until = Date.now() + 1500;
+      const from = Date.now();
+      let pulledAt = from;
       let held = true;
+      const root = document.documentElement;
+      cancelLater(holdTimer);
+      heldBehaviour ??= root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
       const letGo = () => {
         held = false;
       };
       for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) window.addEventListener(type, letGo, { passive: true, once: true });
       const hold = () => {
-        if (!held || Date.now() > until) return;
-        if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: "instant" });
+        const now = Date.now();
+        if (!held || now - pulledAt > HOLD_QUIET_MS || now - from > HOLD_MAX_MS) {
+          root.style.scrollBehavior = heldBehaviour ?? "";
+          heldBehaviour = null;
+          return;
+        }
+        // Off the place (pulled, or the page not yet tall enough while sections load): put back, and held on.
+        if (Math.abs(window.scrollY - y) > 2) {
+          window.scrollTo({ top: y, behavior: "instant" });
+          pulledAt = now;
+        }
         holdTimer = later(hold, 50);
       };
       hold();
@@ -2047,6 +2164,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (editing && press !== null && !dragging && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= DRAG_PX) {
         dragging = true;
         editHovered = null;
+        lockedHovered = null;
         tellHover();
         // The builder's bar lets the pointer through while the box is out, or the drag would stop at its edge.
         post({ type: "pick-drag", on: true });
@@ -2075,6 +2193,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       }
       if (editing) {
         editHovered = inTyping(event.target) ? null : pickableAt(event.target);
+        lockedHovered = editHovered === null && !inTyping(event.target) ? lockedAt(event.target) : null;
         tellHover();
         redraw();
       }
@@ -2082,8 +2201,9 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     // The pointer gone off the page (onto the builder's bar or its menus over the frame, or out of the frame): nothing
     // here is under it, so the hover outline goes rather than staying on the last element it crossed.
     const onPointerOut = (event: PointerEvent) => {
-      if (!editing || dragging || event.relatedTarget !== null || editHovered === null) return;
+      if (!editing || dragging || event.relatedTarget !== null || (editHovered === null && lockedHovered === null)) return;
       editHovered = null;
+      lockedHovered = null;
       tellHover();
       redraw();
     };
@@ -2332,6 +2452,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       window.removeEventListener("wheel", onBoardZoom);
       cancelLater(scrollTimer);
       cancelLater(holdTimer);
+      if (heldBehaviour !== null) document.documentElement.style.scrollBehavior = heldBehaviour;
       endTyping(false);
       setSlowMotion(false);
       nativeFrames().cancel(frame);

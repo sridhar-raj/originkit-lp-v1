@@ -126,6 +126,9 @@ const DRAW_EASE = "cubic-bezier(.22,1,.36,1)";
 const STYLE = `
 [data-originkit-build]{all:initial;position:absolute;left:0;top:0;width:100%;height:0;z-index:2147483640;pointer-events:none;display:block}
 [data-originkit-build] *{box-sizing:border-box}
+:root:has([data-originkit-build=build]) [data-originkit-empty]{visibility:hidden}
+:root:has([data-originkit-build=build]) body{transition:background-color 700ms cubic-bezier(.22,1,.36,1),color 700ms cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){:root:has([data-originkit-build=build]) body{transition:none}}
 [data-originkit-build] .ob-slot{position:absolute;left:0;width:100%;height:0}
 [data-originkit-build] .ob-bp{position:absolute}
 [data-originkit-build] .ob-fill{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(rgba(99,102,241,.30) .9px,transparent 1.3px) 0 0/5px 5px,rgba(99,102,241,.04)}
@@ -811,6 +814,13 @@ const makePlayer = (clock: BuildClock, mode: "build" | "edit", near: () => Eleme
     }
     // Anything still held (a section that changed under its layout) is shown.
     for (const element of Array.from(held.keys())) show(element, true);
+    // An edit about an element the founder picked says Done by it, wherever its last gesture was.
+    const pick = mode === "edit" && shown() ? near() : null;
+    if (pick !== null && pick.isConnected && !pick.matches("[data-section-id]")) {
+      const r = rectIn(pick, PAGE);
+      const by = { x: r.x + r.w * 0.5, y: r.y + Math.min(r.h * 0.5, 140) };
+      if (Math.hypot(at.x - by.x, at.y - by.y) > 24) await cursorTo(by.x, by.y, 600, false);
+    }
     glyph("pointer");
     cursor.classList.add("ob-done");
     say("Done");
@@ -902,10 +912,32 @@ const makePlayer = (clock: BuildClock, mode: "build" | "edit", near: () => Eleme
       driftEdit();
       return;
     }
-    const over = slots.find((slot) => slot.state === "writing") ?? slots.find((slot) => slot.state === "guess");
-    const box = over?.boxes[Math.floor(Math.random() * over.boxes.length)];
-    if (over === undefined || box === undefined) return;
-    void cursorTo(box.r.x + box.r.w * (0.2 + Math.random() * 0.6), over.y + box.r.y + box.r.h * (0.3 + Math.random() * 0.5), 1600);
+    // Over the section being written; while Claude plans and thinks (none yet), over any part of the page's blueprint in
+    // sight, so it roams the whole page rather than the first section's corner.
+    const writing = slots.find((slot) => slot.state === "writing");
+    const top = -origin().top;
+    const bottom = top + window.innerHeight;
+    const parts = (writing === undefined ? slots.filter((slot) => slot.state === "guess") : [writing]).flatMap((slot) => slot.boxes.map((box) => ({ slot, box })));
+    const inSight = parts.filter(({ slot, box }) => slot.y + box.r.y + box.r.h > top + 60 && slot.y + box.r.y < bottom - 100);
+    const from = writing === undefined && inSight.length > 0 ? inSight : parts;
+    const pick = from[Math.floor(Math.random() * from.length)];
+    if (pick === undefined) {
+      // No blueprint left to work over (the page loaded again part way, with sections already on it: it has no guesses,
+      // and those come only for a page that starts empty): over a section in sight, never scrolling the page, so the
+      // cursor stays in view and at work rather than parked where the page used to be (3 Dec 2026: 90s of nothing).
+      const sights = Array.from(document.querySelectorAll("[data-section-id]")).filter((section) => {
+        const r = rectIn(section, PAGE);
+        return r.y + r.h > top + 60 && r.y < bottom - 100;
+      });
+      const section = sights[Math.floor(Math.random() * sights.length)];
+      if (section === undefined) return;
+      const point = pointOver(section);
+      const away = at.y < top || at.y > bottom;
+      void cursorTo(point.x, point.y, away ? 0 : 1600, false);
+      return;
+    }
+    const { slot, box } = pick;
+    void cursorTo(box.r.x + box.r.w * (0.2 + Math.random() * 0.6), slot.y + box.r.y + box.r.h * (0.3 + Math.random() * 0.5), 1600);
   };
 
   /** Sections the builder said arrived, by id, until when each is waited for (HMR brings it a moment after site.json). */
@@ -940,6 +972,8 @@ const makePlayer = (clock: BuildClock, mode: "build" | "edit", near: () => Eleme
   if (mode === "build" && document.querySelector("[data-section-id]") === null) FIRST_GUESS.forEach((kind, index) => newSlot(kind, null, index * 260));
   layout();
   if (mode === "build") {
+    // In sight from the start, wherever the page is scrolled (one loaded again part way keeps its place).
+    at = { x: at.x, y: -origin().top + 240 };
     void cursorTo(at.x, at.y, 0);
     cursor.style.opacity = "1";
   }
@@ -1010,3 +1044,68 @@ export const makeBuildPlayer = (clock: BuildClock) => makePlayer(clock, "build",
 export const makeEditPlayer = (clock: BuildClock, near: () => Element | null) => makePlayer(clock, "edit", near);
 
 export type BuildPlayer = ReturnType<typeof makePlayer>;
+
+// ---- a pick's words, as the page shows them ---------------------------------------------------------------------------
+
+/** What `shownText` reads of a node: a DOM node has all of it (a test's stand-in only what it needs). */
+export type TextNode = {
+  readonly nodeType: number;
+  readonly nodeValue: string | null;
+  readonly tagName?: string;
+  readonly childNodes: ArrayLike<TextNode>;
+};
+
+// Tags whose words the page never shows as text.
+const UNSHOWN = new Set(["SCRIPT", "STYLE", "TEMPLATE", "NOSCRIPT", "TITLE", "HEAD"]);
+// Where `display` can't be read: the tags a browser draws as blocks.
+const BLOCK_TAGS = new Set(
+  "ADDRESS ARTICLE ASIDE BLOCKQUOTE DD DIV DL DT FIELDSET FIGCAPTION FIGURE FOOTER FORM H1 H2 H3 H4 H5 H6 HEADER HR LI MAIN NAV OL P PRE SECTION TABLE TD TH TR UL".split(" "),
+);
+
+/**
+ * An element's words as the page shows them (innerText's way, but read from the markup and each element's `display`,
+ * so it works on an element that's hidden or off screen too): a space between blocks (anything not drawn inline: a
+ * flex or grid item is a block too) and for a <br>, inline elements joined as they're drawn, whitespace collapsed; what
+ * `display: none` hides inside it isn't read. `textContent` ran blocks' words together ("BristolBaked while").
+ * `displayOf` answers an element's computed `display` ("" when unknown: then its tag decides). Reading stops once about
+ * `limit` characters are read (a pick's words are cut short anyway).
+ */
+export const shownText = (root: TextNode, displayOf: (element: TextNode) => string, limit = Number.POSITIVE_INFINITY): string => {
+  const out: Array<string> = [];
+  let read = 0;
+  const walk = (node: TextNode, top: boolean) => {
+    if (read > limit) return;
+    if (node.nodeType === 3) {
+      out.push(node.nodeValue ?? "");
+      read += (node.nodeValue ?? "").length;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = (node.tagName ?? "").toUpperCase();
+    if (UNSHOWN.has(tag)) return;
+    if (tag === "BR") {
+      out.push(" ");
+      return;
+    }
+    const display = top ? "" : displayOf(node);
+    if (display === "none") return;
+    const block = display === "" ? BLOCK_TAGS.has(tag) : !display.startsWith("inline") && display !== "contents";
+    if (block) out.push(" ");
+    for (let index = 0; index < node.childNodes.length; index += 1) {
+      const child = node.childNodes[index];
+      if (child !== undefined) walk(child, false);
+    }
+    if (block) out.push(" ");
+  };
+  walk(root, true);
+  return out.join("").replace(/\s+/g, " ").trim();
+};
+
+/** `text` at most `max` characters, cut at a word's end with "…" (mid-word only when one word is longer than half). */
+export const wordsUpTo = (text: string, max: number): string => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  const kept = space > max / 2 ? cut.slice(0, space) : cut;
+  return `${kept.replace(/[\s,;:–—-]+$/, "")}…`;
+};

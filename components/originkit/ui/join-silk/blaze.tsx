@@ -11,8 +11,8 @@ import DappleGradient from "@/components/originkit/ui/dapple-gradient";
 export default function SilkBlaze({ still = false }: { still?: boolean } = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
-  // no grain on Home 3
-  const home3 = /^\/home-3/.test(usePathname() ?? "");
+  // Home 3's look everywhere: no grain, no cursor pull
+  const home3 = /^\/(home-3)?$/.test(usePathname() ?? "");
   const grain = home3 ? 0 : 0.6;
 
   useEffect(() => {

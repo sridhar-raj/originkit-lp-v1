@@ -2,10 +2,10 @@
 import type { ComponentType } from "react";
 
 export const sectionLoaders: Readonly<Record<string, () => Promise<{ readonly default: ComponentType }>>> = {
-  "inbox-hero": () => import("@/components/originkit/inbox-hero"),
   "join-silk": () => import("@/components/originkit/join-silk"),
   "manifesto-a-inline-tiles": () => import("@/components/originkit/manifesto-a-inline-tiles"),
   "site-footer": () => import("@/components/originkit/site-footer"),
   "softer-more-dark": () => import("@/components/originkit/softer-more-dark"),
+  "text-fill": () => import("@/components/originkit/text-fill"),
   "wall-c-magnetic-letters": () => import("@/components/originkit/wall-c-magnetic-letters"),
 };
