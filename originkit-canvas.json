@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 385,
+  "revision": 667,
   "boards": [
     {
       "id": "b_main",
@@ -11,6 +11,11 @@
       "id": "b_vt13sft6mu",
       "name": "Board 2",
       "order": 1
+    },
+    {
+      "id": "b_vqvmybk7md",
+      "name": "Board 3",
+      "order": 2
     }
   ],
   "nodes": [
@@ -49,6 +54,17 @@
     },
     {
       "_tag": "Group",
+      "id": "n_jvl2cl3cto",
+      "board": "b_main",
+      "x": 0,
+      "y": 24266,
+      "width": 1600,
+      "height": 1100,
+      "order": -13,
+      "name": "Group"
+    },
+    {
+      "_tag": "Group",
       "id": "n_ttgopfr5jb",
       "board": "b_vt13sft6mu",
       "x": 6041,
@@ -60,14 +76,36 @@
     },
     {
       "_tag": "Group",
+      "id": "n_1h4qt7etfb",
+      "board": "b_main",
+      "x": 0,
+      "y": 20439,
+      "width": 11004,
+      "height": 2730,
+      "order": -12,
+      "name": "Showcase tabs and buttons"
+    },
+    {
+      "_tag": "Group",
       "id": "n_b5q34lo73d",
       "board": "b_vt13sft6mu",
       "x": 6028,
       "y": -226,
       "width": 15144,
-      "height": 1540,
+      "height": 1549,
       "order": -12,
       "name": "Our system web options"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_0068q9tvc1",
+      "board": "b_main",
+      "x": 0,
+      "y": 17583,
+      "width": 12384,
+      "height": 2696,
+      "order": -11,
+      "name": "Showcase interface explorations"
     },
     {
       "_tag": "Group",
@@ -82,35 +120,79 @@
     },
     {
       "_tag": "Group",
-      "id": "n_ao0xyebwos",
+      "id": "n_1prqti7tnj",
       "board": "b_main",
       "x": 0,
-      "y": 3600,
+      "y": 15796,
+      "width": 2724,
+      "height": 1627,
+      "order": -10,
+      "name": "Wall letters variations"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_yu7m8e1v3e",
+      "board": "b_main",
+      "x": 0,
+      "y": 14247,
+      "width": 5484,
+      "height": 1210,
+      "order": -9,
+      "name": "Navbar options"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_ts7uamxw2j",
+      "board": "b_main",
+      "x": 0,
+      "y": 12479,
+      "width": 20664,
+      "height": 1528,
+      "order": -8,
+      "name": "Systems background versions"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_3rnvq9q1w6",
+      "board": "b_main",
+      "x": 0,
+      "y": 10030,
       "width": 4104,
-      "height": 1352,
-      "order": -3,
+      "height": 2209,
+      "order": -7,
       "name": "Our system variations"
     },
     {
       "_tag": "Group",
-      "id": "n_rrqvyu64i8",
+      "id": "n_u5jn2mc17c",
       "board": "b_main",
       "x": 0,
-      "y": 2424,
+      "y": 8470,
       "width": 13764,
-      "height": 1231,
-      "order": -2,
+      "height": 1406,
+      "order": -6,
       "name": "Hero variations"
     },
     {
       "_tag": "Group",
-      "id": "n_2lj1qb7ffs",
+      "id": "n_95f6lzdmko",
       "board": "b_main",
       "x": 0,
-      "y": 0,
-      "width": 4149,
-      "height": 2264,
-      "order": -1,
+      "y": 7244,
+      "width": 2414,
+      "height": 1066,
+      "order": -5,
+      "name": "Home page mobile navbars"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_5qtxbyaab2",
+      "board": "b_main",
+      "x": 0,
+      "y": 12,
+      "width": 9602,
+      "height": 7072,
+      "order": -4,
       "name": "Home page frames"
     },
     {
@@ -118,7 +200,7 @@
       "id": "n_d6n1tplhlg",
       "board": "b_main",
       "x": 32,
-      "y": 104,
+      "y": 116,
       "width": 1280,
       "height": 800,
       "order": 0,
@@ -140,22 +222,11 @@
       "kind": "image"
     },
     {
-      "_tag": "Group",
-      "id": "n_1a1a8lyiel",
-      "board": "b_main",
-      "x": 4249,
-      "y": -89,
-      "width": 6006,
-      "height": 1149,
-      "order": 1,
-      "name": "Navbar options"
-    },
-    {
       "_tag": "Frame",
       "id": "n_jffam0ghfx",
       "board": "b_main",
-      "x": 2882,
-      "y": 104,
+      "x": 8312,
+      "y": 116,
       "width": 768,
       "height": 1024,
       "order": 1,
@@ -193,8 +264,8 @@
       "_tag": "Frame",
       "id": "n_vckpjgzb8f",
       "board": "b_main",
-      "x": 3727,
-      "y": 105,
+      "x": 9180,
+      "y": 116,
       "width": 390,
       "height": 844,
       "order": 2,
@@ -207,9 +278,9 @@
       "id": "n_1bb9j5qj8f",
       "board": "b_main",
       "x": 32,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 972,
+      "height": 1147,
       "order": 3,
       "name": "Hero · Light Bloom",
       "device": "desktop",
@@ -224,9 +295,9 @@
       "id": "n_25wecy1tfv",
       "board": "b_main",
       "x": 1412,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 972,
+      "height": 1147,
       "order": 4,
       "name": "Hero · Ray Column",
       "device": "desktop",
@@ -241,9 +312,9 @@
       "id": "n_kf9ofs434j",
       "board": "b_main",
       "x": 2792,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 972,
+      "height": 1147,
       "order": 5,
       "name": "Hero · Ribbon Glow",
       "device": "desktop",
@@ -258,9 +329,9 @@
       "id": "n_653jdb7vpk",
       "board": "b_main",
       "x": 4172,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 972,
+      "height": 1147,
       "order": 6,
       "name": "Hero · Dot Matrix",
       "device": "desktop",
@@ -275,9 +346,9 @@
       "id": "n_vdh30dc5ah",
       "board": "b_main",
       "x": 5552,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 972,
+      "height": 1147,
       "order": 7,
       "name": "Hero · Ember Horizon",
       "device": "desktop",
@@ -292,9 +363,9 @@
       "id": "n_gww609h6vh",
       "board": "b_main",
       "x": 6932,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 972,
+      "height": 1147,
       "order": 8,
       "name": "Hero · Fluid Field",
       "device": "desktop",
@@ -309,9 +380,9 @@
       "id": "n_nxurwr482d",
       "board": "b_main",
       "x": 8312,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 886,
+      "height": 1044,
       "order": 9,
       "name": "Hero · Lumenwave",
       "device": "desktop",
@@ -325,8 +396,8 @@
       "_tag": "Design",
       "id": "n_qdwbzqfdz2",
       "board": "b_main",
-      "x": 0,
-      "y": 4776,
+      "x": 5584,
+      "y": 17502,
       "width": 1280,
       "height": 5452,
       "order": 10,
@@ -338,9 +409,9 @@
       "id": "n_qdlv5apdhp",
       "board": "b_main",
       "x": 9692,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 1088,
+      "height": 1262,
       "order": 11,
       "name": "Hero · Dapple",
       "device": "desktop",
@@ -355,9 +426,9 @@
       "id": "n_c2g8uvugd7",
       "board": "b_main",
       "x": 11072,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 1095,
+      "height": 1270,
       "order": 12,
       "name": "Hero · Hourglass",
       "device": "desktop",
@@ -372,9 +443,9 @@
       "id": "n_enogodyv3a",
       "board": "b_main",
       "x": 12452,
-      "y": 2528,
+      "y": 8574,
       "width": 1280,
-      "height": 975,
+      "height": 1149,
       "order": 13,
       "name": "Hero · Split layout",
       "device": "desktop",
@@ -389,9 +460,9 @@
       "id": "n_nupeymdsfr",
       "board": "b_main",
       "x": 32,
-      "y": 3704,
+      "y": 10134,
       "width": 1280,
-      "height": 1023,
+      "height": 1024,
       "order": 14,
       "name": "Our system: four stages",
       "device": "desktop",
@@ -406,7 +477,7 @@
       "id": "n_edhrq77cvp",
       "board": "b_main",
       "x": 1412,
-      "y": 3704,
+      "y": 10134,
       "width": 1280,
       "height": 2073,
       "order": 15,
@@ -423,9 +494,9 @@
       "id": "n_k1sf0nu0st",
       "board": "b_main",
       "x": 2792,
-      "y": 3704,
+      "y": 10134,
       "width": 1280,
-      "height": 1216,
+      "height": 1217,
       "order": 16,
       "name": "Our system: big numbers",
       "device": "desktop",
@@ -527,7 +598,7 @@
       "x": 7440,
       "y": -122,
       "width": 1280,
-      "height": 1160,
+      "height": 1161,
       "order": 26,
       "name": "Our System section copy",
       "device": "desktop",
@@ -544,7 +615,7 @@
       "x": 10168,
       "y": 5214,
       "width": 1280,
-      "height": 1067,
+      "height": 1068,
       "order": 27,
       "name": "Our Goal section copy",
       "device": "desktop",
@@ -561,7 +632,7 @@
       "x": 8820,
       "y": -122,
       "width": 1280,
-      "height": 1348,
+      "height": 1349,
       "order": 28,
       "name": "Our system · Web A (orbit)",
       "device": "desktop",
@@ -595,7 +666,7 @@
       "x": 10200,
       "y": -122,
       "width": 1280,
-      "height": 1356,
+      "height": 1357,
       "order": 30,
       "name": "Our system · Web C (circuit)",
       "device": "desktop",
@@ -629,7 +700,7 @@
       "x": 11580,
       "y": -122,
       "width": 1280,
-      "height": 1404,
+      "height": 1405,
       "order": 32,
       "name": "Our system · Web E (converge)",
       "device": "desktop",
@@ -680,7 +751,7 @@
       "x": 14340,
       "y": -122,
       "width": 1280,
-      "height": 1412,
+      "height": 1413,
       "order": 37,
       "name": "Our system · Web H (circuit board)",
       "device": "desktop",
@@ -808,7 +879,7 @@
       "x": 6060,
       "y": 4142,
       "width": 1280,
-      "height": 800,
+      "height": 748,
       "order": 49,
       "name": "Manifesto A · inline tiles",
       "device": "desktop",
@@ -825,7 +896,7 @@
       "x": 7440,
       "y": 4142,
       "width": 1280,
-      "height": 800,
+      "height": 748,
       "order": 55,
       "name": "Manifesto A2 · opening capsules",
       "device": "desktop",
@@ -853,7 +924,7 @@
       "x": 10537,
       "y": 4057,
       "width": 1280,
-      "height": 800,
+      "height": 785,
       "order": 56,
       "name": "Manifesto A3 · drawn marks",
       "device": "desktop",
@@ -937,7 +1008,7 @@
       "x": 24032,
       "y": -1402,
       "width": 1280,
-      "height": 1259,
+      "height": 1260,
       "order": 63,
       "name": "Hero · Perspective C (isometric stack)",
       "device": "desktop",
@@ -954,7 +1025,7 @@
       "x": 25380,
       "y": -1506,
       "width": 6986,
-      "height": 1445,
+      "height": 1467,
       "order": 63,
       "name": "More hero versions"
     },
@@ -965,7 +1036,7 @@
       "x": 25412,
       "y": -1402,
       "width": 1280,
-      "height": 1265,
+      "height": 1331,
       "order": 64,
       "name": "Hero · Perspective D (above the clouds)",
       "device": "desktop",
@@ -982,7 +1053,7 @@
       "x": 11949,
       "y": 4057,
       "width": 1280,
-      "height": 800,
+      "height": 795,
       "order": 65,
       "name": "Our goal · Formula stream",
       "device": "desktop",
@@ -999,7 +1070,7 @@
       "x": 13329,
       "y": 4057,
       "width": 1280,
-      "height": 800,
+      "height": 795,
       "order": 66,
       "name": "Our goal · Frond burst",
       "device": "desktop",
@@ -1095,7 +1166,7 @@
       "x": 31454,
       "y": -1402,
       "width": 390,
-      "height": 844,
+      "height": 968,
       "order": 72,
       "name": "Prompt first · Mobile",
       "device": "mobile",
@@ -1112,7 +1183,7 @@
       "x": 31944,
       "y": -1402,
       "width": 390,
-      "height": 844,
+      "height": 920,
       "order": 73,
       "name": "Window off the edge · Mobile",
       "device": "mobile",
@@ -1282,10 +1353,10 @@
       "_tag": "Design",
       "id": "n_234e844xbz",
       "board": "b_main",
-      "x": 4803,
-      "y": 15,
+      "x": 32,
+      "y": 14351,
       "width": 1280,
-      "height": 1013,
+      "height": 1074,
       "order": 84,
       "name": "Navbar A · floating pill",
       "device": "desktop",
@@ -1331,10 +1402,10 @@
       "_tag": "Design",
       "id": "n_3kycr0inev",
       "board": "b_main",
-      "x": 1744,
-      "y": 6006,
+      "x": 32,
+      "y": 15900,
       "width": 1280,
-      "height": 1350,
+      "height": 1351,
       "order": 86,
       "name": "Wall · C Magnetic letters copy",
       "device": "desktop",
@@ -1348,10 +1419,10 @@
       "_tag": "Design",
       "id": "n_zb1wf4tcv6",
       "board": "b_main",
-      "x": 6141,
-      "y": 12,
+      "x": 1412,
+      "y": 14351,
       "width": 1280,
-      "height": 1013,
+      "height": 1074,
       "order": 86,
       "name": "Navbar F · ember-rim pill",
       "device": "desktop",
@@ -1365,10 +1436,10 @@
       "_tag": "Design",
       "id": "n_aj8mw3gprr",
       "board": "b_main",
-      "x": 7537,
-      "y": 31,
+      "x": 2792,
+      "y": 14351,
       "width": 1280,
-      "height": 1013,
+      "height": 1074,
       "order": 87,
       "name": "Navbar F · ember-rim pill copy",
       "device": "desktop",
@@ -1382,8 +1453,8 @@
       "_tag": "Frame",
       "id": "n_6uqrsrl22u",
       "board": "b_main",
-      "x": 13864,
-      "y": 3507,
+      "x": 0,
+      "y": 17502,
       "width": 1280,
       "height": 800,
       "order": 88,
@@ -1392,24 +1463,13 @@
       "device": "desktop"
     },
     {
-      "_tag": "Group",
-      "id": "n_v9c0ejhli9",
-      "board": "b_main",
-      "x": 3092,
-      "y": 5902,
-      "width": 1344,
-      "height": 1626,
-      "order": 88,
-      "name": "Fire headline"
-    },
-    {
       "_tag": "Design",
       "id": "n_chag6ggrc9",
       "board": "b_main",
-      "x": 3124,
-      "y": 6006,
+      "x": 1412,
+      "y": 15900,
       "width": 1280,
-      "height": 1350,
+      "height": 1351,
       "order": 89,
       "name": "Fire inside letters",
       "device": "desktop",
@@ -1420,24 +1480,13 @@
       "backdrop": "site"
     },
     {
-      "_tag": "Group",
-      "id": "n_ke3siz7b98",
-      "board": "b_main",
-      "x": 18368,
-      "y": 3403,
-      "width": 12384,
-      "height": 2628,
-      "order": 89,
-      "name": "Systems background versions"
-    },
-    {
       "_tag": "Design",
       "id": "n_9rvdf7bnlj",
       "board": "b_main",
-      "x": 18400,
-      "y": 3507,
+      "x": 32,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 90,
       "name": "Scattered embers",
       "device": "desktop",
@@ -1458,10 +1507,10 @@
       "_tag": "Design",
       "id": "n_nq1zhslhqm",
       "board": "b_main",
-      "x": 4536,
-      "y": 6006,
+      "x": 32,
+      "y": 17687,
       "width": 1280,
-      "height": 1013,
+      "height": 1084,
       "order": 90,
       "name": "Inbox Hero copy",
       "device": "desktop",
@@ -1475,10 +1524,10 @@
       "_tag": "Design",
       "id": "n_bek243o2t4",
       "board": "b_main",
-      "x": 19780,
-      "y": 3507,
+      "x": 1412,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 91,
       "name": "Top glow, dark floor",
       "device": "desktop",
@@ -1499,10 +1548,10 @@
       "_tag": "Design",
       "id": "n_tga2a0q3f6",
       "board": "b_main",
-      "x": 18400,
-      "y": 4607,
+      "x": 12452,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 92,
       "name": "Edge light",
       "device": "desktop",
@@ -1523,10 +1572,10 @@
       "_tag": "Design",
       "id": "n_oncztap635",
       "board": "b_main",
-      "x": 19780,
-      "y": 4607,
+      "x": 13832,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 93,
       "name": "Grain ember",
       "device": "desktop",
@@ -1547,10 +1596,10 @@
       "_tag": "Design",
       "id": "n_yp3u0unh7z",
       "board": "b_main",
-      "x": 21160,
-      "y": 3507,
+      "x": 2792,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 96,
       "name": "Sunset gradient",
       "device": "desktop",
@@ -1571,10 +1620,10 @@
       "_tag": "Design",
       "id": "n_36h6hdsuo3",
       "board": "b_main",
-      "x": 22540,
-      "y": 3507,
+      "x": 4172,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 99,
       "name": "Calmer dapple",
       "device": "desktop",
@@ -1595,10 +1644,10 @@
       "_tag": "Design",
       "id": "n_wwlbp8ebme",
       "board": "b_main",
-      "x": 23920,
-      "y": 3507,
+      "x": 5552,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 100,
       "name": "Ember mist",
       "device": "desktop",
@@ -1619,10 +1668,10 @@
       "_tag": "Design",
       "id": "n_7r798kouso",
       "board": "b_main",
-      "x": 22540,
-      "y": 4607,
+      "x": 15212,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 101,
       "name": "Diagonal sweep",
       "device": "desktop",
@@ -1643,10 +1692,10 @@
       "_tag": "Design",
       "id": "n_hlvy8z2bvf",
       "board": "b_main",
-      "x": 23920,
-      "y": 4607,
+      "x": 16592,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 102,
       "name": "Radiant core",
       "device": "desktop",
@@ -1667,10 +1716,10 @@
       "_tag": "Design",
       "id": "n_4dff9czmq0",
       "board": "b_main",
-      "x": 25300,
-      "y": 3507,
+      "x": 6932,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 105,
       "name": "Lava flow",
       "device": "desktop",
@@ -1691,10 +1740,10 @@
       "_tag": "Design",
       "id": "n_kfz8yo07s2",
       "board": "b_main",
-      "x": 26680,
-      "y": 3507,
+      "x": 8312,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 108,
       "name": "Softer, more dark",
       "device": "desktop",
@@ -1715,10 +1764,10 @@
       "_tag": "Design",
       "id": "n_gt0qcssy4a",
       "board": "b_main",
-      "x": 28060,
-      "y": 3507,
+      "x": 9692,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 109,
       "name": "Bigger patches",
       "device": "desktop",
@@ -1739,10 +1788,10 @@
       "_tag": "Design",
       "id": "n_x9j0j5mlai",
       "board": "b_main",
-      "x": 26680,
-      "y": 4607,
+      "x": 17972,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 110,
       "name": "Slow & glowy",
       "device": "desktop",
@@ -1763,10 +1812,10 @@
       "_tag": "Design",
       "id": "n_ws7fpgqf7i",
       "board": "b_main",
-      "x": 28060,
-      "y": 4607,
+      "x": 19352,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 111,
       "name": "Crisp contrast",
       "device": "desktop",
@@ -1784,24 +1833,13 @@
       ]
     },
     {
-      "_tag": "Group",
-      "id": "n_4xqf4g8rrs",
-      "board": "b_main",
-      "x": -32,
-      "y": 10364,
-      "width": 1344,
-      "height": 1149,
-      "order": 114,
-      "name": "Hero background explorations"
-    },
-    {
       "_tag": "Design",
       "id": "n_qfh23yfkis",
       "board": "b_main",
-      "x": 29440,
-      "y": 3507,
+      "x": 11072,
+      "y": 12583,
       "width": 1280,
-      "height": 1392,
+      "height": 1223,
       "order": 114,
       "name": "Long streaks, less yellow",
       "device": "desktop",
@@ -1822,10 +1860,10 @@
       "_tag": "Design",
       "id": "n_6jp71yjauc",
       "board": "b_main",
-      "x": 0,
-      "y": 10468,
+      "x": 6964,
+      "y": 17502,
       "width": 1280,
-      "height": 1013,
+      "height": 1074,
       "order": 115,
       "name": "Triangle Halftone Hero",
       "device": "desktop",
@@ -1836,24 +1874,13 @@
       }
     },
     {
-      "_tag": "Group",
-      "id": "n_u77pjhbskn",
-      "board": "b_main",
-      "x": 5884,
-      "y": 5902,
-      "width": 11004,
-      "height": 1335,
-      "order": 117,
-      "name": "Hero copy variations"
-    },
-    {
       "_tag": "Design",
       "id": "n_vylfswvuag",
       "board": "b_main",
-      "x": 5916,
-      "y": 6006,
+      "x": 1412,
+      "y": 17687,
       "width": 1280,
-      "height": 1059,
+      "height": 2388,
       "order": 118,
       "name": "Switch the view",
       "device": "desktop",
@@ -1867,10 +1894,10 @@
       "_tag": "Design",
       "id": "n_jfuy9efbe1",
       "board": "b_main",
-      "x": 1412,
-      "y": 104,
+      "x": 32,
+      "y": 7348,
       "width": 390,
-      "height": 844,
+      "height": 691,
       "order": 126,
       "name": "Dark glass bar",
       "device": "mobile",
@@ -1891,10 +1918,10 @@
       "_tag": "Design",
       "id": "n_cmurrp8gb7",
       "board": "b_main",
-      "x": 1902,
-      "y": 104,
+      "x": 522,
+      "y": 7348,
       "width": 390,
-      "height": 844,
+      "height": 691,
       "order": 127,
       "name": "Logo in a dark tile",
       "device": "mobile",
@@ -1915,10 +1942,10 @@
       "_tag": "Design",
       "id": "n_lod40iwwog",
       "board": "b_main",
-      "x": 1412,
-      "y": 1248,
+      "x": 1502,
+      "y": 7348,
       "width": 390,
-      "height": 844,
+      "height": 691,
       "order": 128,
       "name": "Floating pill",
       "device": "mobile",
@@ -1939,10 +1966,10 @@
       "_tag": "Design",
       "id": "n_3ehfe1no17",
       "board": "b_main",
-      "x": 1902,
-      "y": 1248,
+      "x": 1992,
+      "y": 7348,
       "width": 390,
-      "height": 844,
+      "height": 691,
       "order": 129,
       "name": "White logo, quiet bar",
       "device": "mobile",
@@ -1963,10 +1990,10 @@
       "_tag": "Design",
       "id": "n_0mb3j66ekr",
       "board": "b_main",
-      "x": 2392,
-      "y": 104,
+      "x": 1012,
+      "y": 7348,
       "width": 390,
-      "height": 844,
+      "height": 691,
       "order": 132,
       "name": "Solid black, download in bar",
       "device": "mobile",
@@ -1987,10 +2014,10 @@
       "_tag": "Design",
       "id": "n_0gmqcvligt",
       "board": "b_main",
-      "x": 7296,
-      "y": 6006,
+      "x": 2792,
+      "y": 17687,
       "width": 1280,
-      "height": 1059,
+      "height": 1708,
       "order": 135,
       "name": "Vane inside",
       "device": "desktop",
@@ -2001,24 +2028,13 @@
       "backdrop": "site"
     },
     {
-      "_tag": "Group",
-      "id": "n_120r0oltef",
-      "board": "b_main",
-      "x": -32,
-      "y": 11649,
-      "width": 1344,
-      "height": 1149,
-      "order": 135,
-      "name": "Inside page versions"
-    },
-    {
       "_tag": "Design",
       "id": "n_8lw1hjl2ab",
       "board": "b_main",
-      "x": 0,
-      "y": 11753,
+      "x": 11072,
+      "y": 17687,
       "width": 1280,
-      "height": 1013,
+      "height": 1708,
       "order": 136,
       "name": "Strider style inside",
       "device": "desktop",
@@ -2032,10 +2048,10 @@
       "_tag": "Design",
       "id": "n_zaeyi36kjg",
       "board": "b_main",
-      "x": 8676,
-      "y": 6006,
+      "x": 4172,
+      "y": 17687,
       "width": 1280,
-      "height": 1156,
+      "height": 1708,
       "order": 139,
       "name": "Collapsible panels",
       "device": "desktop",
@@ -2049,10 +2065,10 @@
       "_tag": "Design",
       "id": "n_j3hrwzmbx8",
       "board": "b_main",
-      "x": 10056,
-      "y": 6006,
+      "x": 5552,
+      "y": 17687,
       "width": 1280,
-      "height": 1059,
+      "height": 1688,
       "order": 140,
       "name": "Floating panels",
       "device": "desktop",
@@ -2066,10 +2082,10 @@
       "_tag": "Design",
       "id": "n_ovx3399opf",
       "board": "b_main",
-      "x": 11436,
-      "y": 6006,
+      "x": 6932,
+      "y": 17687,
       "width": 1280,
-      "height": 1059,
+      "height": 1672,
       "order": 141,
       "name": "Taller focus view",
       "device": "desktop",
@@ -2083,10 +2099,10 @@
       "_tag": "Design",
       "id": "n_6lvi5pi58x",
       "board": "b_main",
-      "x": 12816,
-      "y": 6006,
+      "x": 8312,
+      "y": 17687,
       "width": 1280,
-      "height": 1059,
+      "height": 2388,
       "order": 144,
       "name": "Quick layers, slim assets",
       "device": "desktop",
@@ -2100,10 +2116,10 @@
       "_tag": "Design",
       "id": "n_8nscpw9ngf",
       "board": "b_main",
-      "x": 14661,
-      "y": 8218,
+      "x": 9692,
+      "y": 17687,
       "width": 1280,
-      "height": 1013,
+      "height": 1708,
       "order": 145,
       "name": "Quick layers, slim assets copy",
       "device": "desktop",
@@ -2114,24 +2130,13 @@
       "backdrop": "site"
     },
     {
-      "_tag": "Group",
-      "id": "n_wwlrwz7atv",
-      "board": "b_main",
-      "x": 16009,
-      "y": 8114,
-      "width": 8244,
-      "height": 2639,
-      "order": 147,
-      "name": "Showcase button versions"
-    },
-    {
       "_tag": "Design",
       "id": "n_tysq5ugady",
       "board": "b_main",
-      "x": 16041,
-      "y": 8218,
+      "x": 32,
+      "y": 20543,
       "width": 1280,
-      "height": 1079,
+      "height": 1774,
       "order": 148,
       "name": "Segmented pill",
       "device": "desktop",
@@ -2139,17 +2144,16 @@
         "_tag": "Design",
         "id": "n_8nscpw9ngf"
       },
-      "backdrop": "site",
-      "alwaysPlay": true
+      "backdrop": "site"
     },
     {
       "_tag": "Design",
       "id": "n_9rwpk8wsxq",
       "board": "b_main",
-      "x": 22941,
-      "y": 8218,
+      "x": 6932,
+      "y": 20543,
       "width": 1280,
-      "height": 1168,
+      "height": 1811,
       "order": 149,
       "name": "Underline tabs",
       "device": "desktop",
@@ -2163,10 +2167,10 @@
       "_tag": "Design",
       "id": "n_hglhygwq9s",
       "board": "b_main",
-      "x": 16041,
-      "y": 9597,
+      "x": 8312,
+      "y": 20543,
       "width": 1280,
-      "height": 1124,
+      "height": 1819,
       "order": 150,
       "name": "Feature cards",
       "device": "desktop",
@@ -2174,17 +2178,16 @@
         "_tag": "Design",
         "id": "n_8nscpw9ngf"
       },
-      "backdrop": "site",
-      "alwaysPlay": true
+      "backdrop": "site"
     },
     {
       "_tag": "Design",
       "id": "n_5z5i8yloh9",
       "board": "b_main",
-      "x": 17421,
-      "y": 9597,
+      "x": 9692,
+      "y": 20543,
       "width": 1280,
-      "height": 1079,
+      "height": 2454,
       "order": 151,
       "name": "Expanding icons",
       "device": "desktop",
@@ -2192,17 +2195,16 @@
         "_tag": "Design",
         "id": "n_8nscpw9ngf"
       },
-      "backdrop": "site",
-      "alwaysPlay": true
+      "backdrop": "site"
     },
     {
       "_tag": "Design",
       "id": "n_l107357tld",
       "board": "b_main",
-      "x": 17421,
-      "y": 8218,
+      "x": 1412,
+      "y": 20543,
       "width": 1280,
-      "height": 1128,
+      "height": 1782,
       "order": 154,
       "name": "Plain words",
       "device": "desktop",
@@ -2216,10 +2218,10 @@
       "_tag": "Design",
       "id": "n_f5vik8kgt6",
       "board": "b_main",
-      "x": 18801,
-      "y": 8218,
+      "x": 2792,
+      "y": 20543,
       "width": 1280,
-      "height": 1079,
+      "height": 1771,
       "order": 155,
       "name": "Quiet caption line",
       "device": "desktop",
@@ -2233,10 +2235,10 @@
       "_tag": "Design",
       "id": "n_2yby5bmsn0",
       "board": "b_main",
-      "x": 21561,
-      "y": 8218,
+      "x": 5552,
+      "y": 20543,
       "width": 1280,
-      "height": 1079,
+      "height": 1150,
       "order": 156,
       "name": "Small icons, hairline",
       "device": "desktop",
@@ -2250,10 +2252,10 @@
       "_tag": "Design",
       "id": "n_zfajhjr3uo",
       "board": "b_main",
-      "x": 20181,
-      "y": 8218,
+      "x": 4172,
+      "y": 20543,
       "width": 1280,
-      "height": 1079,
+      "height": 1752,
       "order": 159,
       "name": "Text fill",
       "device": "desktop",
@@ -2262,6 +2264,533 @@
         "id": "n_f5vik8kgt6"
       },
       "backdrop": "site"
+    },
+    {
+      "_tag": "Browser",
+      "id": "n_5ezu4kavl2",
+      "board": "b_vqvmybk7md",
+      "x": 21721,
+      "y": 10973,
+      "width": 1280,
+      "height": 800,
+      "order": 160,
+      "name": "OriginKit Builder: the Mac app that builds websites with AI",
+      "url": "https://www.originkit.dev/app"
+    },
+    {
+      "_tag": "Browser",
+      "id": "n_6iu4vmw5qg",
+      "board": "b_vqvmybk7md",
+      "x": 20378,
+      "y": 10959,
+      "width": 1280,
+      "height": 800,
+      "order": 161,
+      "name": "OriginKit Builder: the Mac app that builds websites with AI",
+      "url": "https://www.originkit.dev/app"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_50nhmkovvk",
+      "board": "b_main",
+      "x": 4172,
+      "y": 14262,
+      "width": 1280,
+      "height": 800,
+      "order": 163,
+      "name": "Navbar · solid",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      }
+    },
+    {
+      "_tag": "Group",
+      "id": "n_umzorgkbrf",
+      "board": "b_main",
+      "x": -32,
+      "y": 24073,
+      "width": 2724,
+      "height": 1266,
+      "order": 163,
+      "name": "Download card options"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_cy12wy5wkj",
+      "board": "b_main",
+      "x": 0,
+      "y": 24177,
+      "width": 1280,
+      "height": 1060,
+      "order": 164,
+      "name": "Download cards · 5 options",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "f218e724-b320-4b27-b0da-be81160c65ff",
+        "slug": "join-silk"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_329up0ql89",
+      "board": "b_main",
+      "x": 1380,
+      "y": 24177,
+      "width": 1280,
+      "height": 1032,
+      "order": 165,
+      "name": "Download cards · device tiles, chip tabs",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "f218e724-b320-4b27-b0da-be81160c65ff",
+        "slug": "join-silk"
+      }
+    },
+    {
+      "_tag": "Group",
+      "id": "n_7hwcct1aym",
+      "board": "b_main",
+      "x": 1621,
+      "y": 25494,
+      "width": 4104,
+      "height": 1184,
+      "order": 167,
+      "name": "Windows install popup versions"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_exmly3jw3i",
+      "board": "b_main",
+      "x": 1653,
+      "y": 25598,
+      "width": 1280,
+      "height": 908,
+      "order": 168,
+      "name": "Popup · single column",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "17b06dc4-f991-4c38-99a9-985126741f47",
+        "slug": "join-silk"
+      },
+      "varies": [
+        {
+          "instanceId": "17b06dc4-f991-4c38-99a9-985126741f47",
+          "slug": "join-silk",
+          "base": "e7e7b02ae8f718e888356951219c5dd6d08ef960e7de75f61e8c385d4849b48a"
+        }
+      ]
+    },
+    {
+      "_tag": "Group",
+      "id": "n_dvsddcxwgz",
+      "board": "b_main",
+      "x": -1447,
+      "y": 25475,
+      "width": 1344,
+      "height": 1215,
+      "order": 170,
+      "name": "Install popup versions"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_r7oitatavu",
+      "board": "b_main",
+      "x": 3059,
+      "y": 25598,
+      "width": 1280,
+      "height": 908,
+      "order": 170,
+      "name": "Popup · dark mode",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "17b06dc4-f991-4c38-99a9-985126741f47",
+        "slug": "join-silk"
+      },
+      "varies": [
+        {
+          "instanceId": "17b06dc4-f991-4c38-99a9-985126741f47",
+          "slug": "join-silk",
+          "base": "e7e7b02ae8f718e888356951219c5dd6d08ef960e7de75f61e8c385d4849b48a"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_fizfyrxm52",
+      "board": "b_main",
+      "x": 120,
+      "y": 25579,
+      "width": 1280,
+      "height": 908,
+      "order": 171,
+      "name": "Popup · step list",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_exmly3jw3i"
+      },
+      "backdrop": "site",
+      "varies": [
+        {
+          "instanceId": "17b06dc4-f991-4c38-99a9-985126741f47",
+          "slug": "join-silk",
+          "base": "e7e7b02ae8f718e888356951219c5dd6d08ef960e7de75f61e8c385d4849b48a"
+        }
+      ]
+    },
+    {
+      "_tag": "Group",
+      "id": "n_jya7975qn2",
+      "board": "b_main",
+      "x": 1348,
+      "y": 17398,
+      "width": 4136,
+      "height": 2849,
+      "order": 173,
+      "name": "Navbar directions"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_qybl17mluy",
+      "board": "b_main",
+      "x": 1380,
+      "y": 17502,
+      "width": 1280,
+      "height": 2432,
+      "order": 174,
+      "name": "Split, logo centred",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "6a293ebf-67d8-4c02-8fcf-4880fdd86540",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "6a293ebf-67d8-4c02-8fcf-4880fdd86540",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_2gc9n72j51",
+      "board": "b_main",
+      "x": 2760,
+      "y": 17502,
+      "width": 1280,
+      "height": 800,
+      "order": 175,
+      "name": "Island that follows you",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "6a293ebf-67d8-4c02-8fcf-4880fdd86540",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "6a293ebf-67d8-4c02-8fcf-4880fdd86540",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_sn24xm587x",
+      "board": "b_main",
+      "x": 4140,
+      "y": 17502,
+      "width": 1280,
+      "height": 1752,
+      "order": 176,
+      "name": "Menu that unfolds",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "6a293ebf-67d8-4c02-8fcf-4880fdd86540",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "6a293ebf-67d8-4c02-8fcf-4880fdd86540",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_5ce9qa7jwh",
+      "board": "b_main",
+      "x": 1412,
+      "y": 116,
+      "width": 1280,
+      "height": 1962,
+      "order": 179,
+      "name": "Bottom dock",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_mh4hf8zcll",
+      "board": "b_main",
+      "x": 2792,
+      "y": 116,
+      "width": 1280,
+      "height": 2280,
+      "order": 180,
+      "name": "Side rail",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_iakqwude7w",
+      "board": "b_main",
+      "x": 1412,
+      "y": 4480,
+      "width": 1280,
+      "height": 1752,
+      "order": 181,
+      "name": "Preview menu",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_uwofwkjabf",
+      "board": "b_main",
+      "x": 2792,
+      "y": 4480,
+      "width": 1280,
+      "height": 2288,
+      "order": 182,
+      "name": "Four corners",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_msj9ibi7b6",
+      "board": "b_main",
+      "x": 4172,
+      "y": 116,
+      "width": 1280,
+      "height": 1752,
+      "order": 185,
+      "name": "Links centred",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_s4q01lxx72",
+      "board": "b_main",
+      "x": 5552,
+      "y": 116,
+      "width": 1280,
+      "height": 1752,
+      "order": 186,
+      "name": "Compact centred bar",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_n2x6sz6mq3",
+      "board": "b_main",
+      "x": 4172,
+      "y": 2848,
+      "width": 1280,
+      "height": 1752,
+      "order": 187,
+      "name": "Product dropdown",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_ehg3kvpl7v",
+      "board": "b_main",
+      "x": 5552,
+      "y": 2848,
+      "width": 1280,
+      "height": 1752,
+      "order": 188,
+      "name": "Current section marked",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+        "slug": "text-fill"
+      },
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_bxwj3aylen",
+      "board": "b_main",
+      "x": 6932,
+      "y": 116,
+      "width": 1280,
+      "height": 1752,
+      "order": 191,
+      "name": "Compact bar, white",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_s4q01lxx72"
+      },
+      "backdrop": "site",
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_5m4pqjh69i",
+      "board": "b_main",
+      "x": 9702,
+      "y": 116,
+      "width": 1280,
+      "height": 2432,
+      "order": 192,
+      "name": "Links centred, white",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_msj9ibi7b6"
+      },
+      "backdrop": "site",
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_q8x4xzodt0",
+      "board": "b_main",
+      "x": 11082,
+      "y": 116,
+      "width": 1280,
+      "height": 1752,
+      "order": 193,
+      "name": "Links centred, link containers",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_msj9ibi7b6"
+      },
+      "backdrop": "site",
+      "varies": [
+        {
+          "instanceId": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
+          "slug": "text-fill",
+          "base": "3df89c569d907b37ed401ed4754417274d620d8a0113f028f598be893e887b71"
+        }
+      ]
     }
   ],
   "rooms": [
@@ -2394,7 +2923,368 @@
       "takes": [
         "n_chag6ggrc9"
       ],
-      "moved": []
+      "moved": [
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 14259,
+            "width": 11004,
+            "height": 2050
+          },
+          "to": {
+            "x": 0,
+            "y": 14320,
+            "width": 11004,
+            "height": 2050
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11435,
+            "width": 12384,
+            "height": 2664
+          },
+          "to": {
+            "x": 0,
+            "y": 11496,
+            "width": 12384,
+            "height": 2664
+          }
+        },
+        {
+          "id": "n_1prqti7tnj",
+          "from": {
+            "x": 0,
+            "y": 9709,
+            "width": 2724,
+            "height": 1486
+          },
+          "to": {
+            "x": 0,
+            "y": 9709,
+            "width": 2724,
+            "height": 1627
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 16469,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 16530,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 16469,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 16530,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_nq1zhslhqm",
+          "from": {
+            "x": 32,
+            "y": 11539,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 32,
+            "y": 11600,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 16469,
+            "width": 1280,
+            "height": 1253
+          },
+          "to": {
+            "x": 2760,
+            "y": 16530,
+            "width": 1280,
+            "height": 1253
+          }
+        },
+        {
+          "id": "n_vylfswvuag",
+          "from": {
+            "x": 1412,
+            "y": 11539,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 1412,
+            "y": 11600,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_0gmqcvligt",
+          "from": {
+            "x": 2792,
+            "y": 11539,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 2792,
+            "y": 11600,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_8lw1hjl2ab",
+          "from": {
+            "x": 11072,
+            "y": 11539,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 11072,
+            "y": 11600,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_zaeyi36kjg",
+          "from": {
+            "x": 4172,
+            "y": 11539,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 4172,
+            "y": 11600,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_j3hrwzmbx8",
+          "from": {
+            "x": 5552,
+            "y": 11539,
+            "width": 1280,
+            "height": 1688
+          },
+          "to": {
+            "x": 5552,
+            "y": 11600,
+            "width": 1280,
+            "height": 1688
+          }
+        },
+        {
+          "id": "n_ovx3399opf",
+          "from": {
+            "x": 6932,
+            "y": 11539,
+            "width": 1280,
+            "height": 1672
+          },
+          "to": {
+            "x": 6932,
+            "y": 11600,
+            "width": 1280,
+            "height": 1672
+          }
+        },
+        {
+          "id": "n_6lvi5pi58x",
+          "from": {
+            "x": 8312,
+            "y": 11539,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 8312,
+            "y": 11600,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_8nscpw9ngf",
+          "from": {
+            "x": 9692,
+            "y": 11539,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 9692,
+            "y": 11600,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 14363,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 32,
+            "y": 14424,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 14363,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 6932,
+            "y": 14424,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 14363,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 8312,
+            "y": 14424,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 14363,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 9692,
+            "y": 14424,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 14363,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 1412,
+            "y": 14424,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 14363,
+            "width": 1280,
+            "height": 1752
+          },
+          "to": {
+            "x": 2792,
+            "y": 14424,
+            "width": 1280,
+            "height": 1752
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 14363,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 5552,
+            "y": 14424,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 14363,
+            "width": 1280,
+            "height": 1128
+          },
+          "to": {
+            "x": 4172,
+            "y": 14424,
+            "width": 1280,
+            "height": 1128
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 22161,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 22222,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ]
     },
     {
       "takes": [
@@ -3355,6 +4245,216 @@
             "width": 1280,
             "height": 1013
           }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 12967,
+            "width": 11004,
+            "height": 1304
+          },
+          "to": {
+            "x": 0,
+            "y": 13579,
+            "width": 11004,
+            "height": 1304
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11435,
+            "width": 12384,
+            "height": 1292
+          },
+          "to": {
+            "x": 0,
+            "y": 11435,
+            "width": 12384,
+            "height": 1984
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 14511,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 15123,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 14511,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 15123,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 14511,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 2760,
+            "y": 15123,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 13071,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 32,
+            "y": 13683,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 13071,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 6932,
+            "y": 13683,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 13071,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 8312,
+            "y": 13683,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 13071,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 9692,
+            "y": 13683,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 13071,
+            "width": 1280,
+            "height": 1128
+          },
+          "to": {
+            "x": 1412,
+            "y": 13683,
+            "width": 1280,
+            "height": 1128
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 13071,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 2792,
+            "y": 13683,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 13071,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 5552,
+            "y": 13683,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 13071,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 4172,
+            "y": 13683,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 20203,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 20815,
+            "width": 1280,
+            "height": 800
+          }
         }
       ]
     },
@@ -3971,6 +5071,216 @@
             "width": 1280,
             "height": 1013
           }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 13579,
+            "width": 11004,
+            "height": 2050
+          },
+          "to": {
+            "x": 0,
+            "y": 14259,
+            "width": 11004,
+            "height": 2050
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11435,
+            "width": 12384,
+            "height": 1984
+          },
+          "to": {
+            "x": 0,
+            "y": 11435,
+            "width": 12384,
+            "height": 2664
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 15789,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 16469,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 15789,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 16469,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 15789,
+            "width": 1280,
+            "height": 1253
+          },
+          "to": {
+            "x": 2760,
+            "y": 16469,
+            "width": 1280,
+            "height": 1253
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 13683,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 32,
+            "y": 14363,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 13683,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 6932,
+            "y": 14363,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 13683,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 8312,
+            "y": 14363,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 13683,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 9692,
+            "y": 14363,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 13683,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 1412,
+            "y": 14363,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 13683,
+            "width": 1280,
+            "height": 1752
+          },
+          "to": {
+            "x": 2792,
+            "y": 14363,
+            "width": 1280,
+            "height": 1752
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 13683,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 5552,
+            "y": 14363,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 13683,
+            "width": 1280,
+            "height": 1128
+          },
+          "to": {
+            "x": 4172,
+            "y": 14363,
+            "width": 1280,
+            "height": 1128
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 21481,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 22161,
+            "width": 1280,
+            "height": 800
+          }
         }
       ]
     },
@@ -3981,7 +5291,323 @@
         "n_hglhygwq9s",
         "n_5z5i8yloh9"
       ],
-      "moved": []
+      "moved": [
+        {
+          "id": "n_g32b9mcj8j",
+          "from": {
+            "x": 0,
+            "y": 28217,
+            "width": 1600,
+            "height": 1100
+          },
+          "to": {
+            "x": 0,
+            "y": 28254,
+            "width": 1600,
+            "height": 1100
+          }
+        },
+        {
+          "id": "n_9ip2dkkatz",
+          "from": {
+            "x": 0,
+            "y": 26877,
+            "width": 1600,
+            "height": 1100
+          },
+          "to": {
+            "x": 0,
+            "y": 26914,
+            "width": 1600,
+            "height": 1100
+          }
+        },
+        {
+          "id": "n_vj1inc0ixk",
+          "from": {
+            "x": 0,
+            "y": 25537,
+            "width": 1600,
+            "height": 1100
+          },
+          "to": {
+            "x": 0,
+            "y": 25574,
+            "width": 1600,
+            "height": 1100
+          }
+        },
+        {
+          "id": "n_jvl2cl3cto",
+          "from": {
+            "x": 0,
+            "y": 24197,
+            "width": 1600,
+            "height": 1100
+          },
+          "to": {
+            "x": 0,
+            "y": 24234,
+            "width": 1600,
+            "height": 1100
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 20439,
+            "width": 11004,
+            "height": 2708
+          },
+          "to": {
+            "x": 0,
+            "y": 20439,
+            "width": 11004,
+            "height": 2730
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 5552,
+            "y": 17465,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 5552,
+            "y": 17502,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 17502,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 6932,
+            "y": 17465,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 6932,
+            "y": 17502,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 24004,
+            "width": 2724,
+            "height": 1266
+          },
+          "to": {
+            "x": -32,
+            "y": 24041,
+            "width": 2724,
+            "height": 1266
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 24108,
+            "width": 1280,
+            "height": 1060
+          },
+          "to": {
+            "x": 0,
+            "y": 24145,
+            "width": 1280,
+            "height": 1060
+          }
+        },
+        {
+          "id": "n_329up0ql89",
+          "from": {
+            "x": 1380,
+            "y": 24108,
+            "width": 1280,
+            "height": 1032
+          },
+          "to": {
+            "x": 1380,
+            "y": 24145,
+            "width": 1280,
+            "height": 1032
+          }
+        },
+        {
+          "id": "n_7hwcct1aym",
+          "from": {
+            "x": 1621,
+            "y": 25425,
+            "width": 4104,
+            "height": 1184
+          },
+          "to": {
+            "x": 1621,
+            "y": 25462,
+            "width": 4104,
+            "height": 1184
+          }
+        },
+        {
+          "id": "n_exmly3jw3i",
+          "from": {
+            "x": 1653,
+            "y": 25529,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 1653,
+            "y": 25566,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_eejiadfxyb",
+          "from": {
+            "x": 3033,
+            "y": 25529,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 3033,
+            "y": 25566,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_dvsddcxwgz",
+          "from": {
+            "x": -32,
+            "y": 25406,
+            "width": 1344,
+            "height": 1215
+          },
+          "to": {
+            "x": -32,
+            "y": 25443,
+            "width": 1344,
+            "height": 1215
+          }
+        },
+        {
+          "id": "n_r7oitatavu",
+          "from": {
+            "x": 4413,
+            "y": 25529,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 4413,
+            "y": 25566,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_fizfyrxm52",
+          "from": {
+            "x": 0,
+            "y": 25510,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 0,
+            "y": 25547,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_jya7975qn2",
+          "from": {
+            "x": 1348,
+            "y": 17361,
+            "width": 4104,
+            "height": 1076
+          },
+          "to": {
+            "x": 1348,
+            "y": 17398,
+            "width": 4104,
+            "height": 1076
+          }
+        },
+        {
+          "id": "n_qybl17mluy",
+          "from": {
+            "x": 1380,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 1380,
+            "y": 17502,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_2gc9n72j51",
+          "from": {
+            "x": 2760,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 2760,
+            "y": 17502,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_sn24xm587x",
+          "from": {
+            "x": 4140,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 4140,
+            "y": 17502,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ]
     },
     {
       "takes": [
@@ -4049,6 +5675,81 @@
             "width": 1280,
             "height": 1079
           }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 20439,
+            "width": 11004,
+            "height": 2767
+          },
+          "to": {
+            "x": 0,
+            "y": 20439,
+            "width": 11004,
+            "height": 2708
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 16690,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 17370,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 16690,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 17370,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 16690,
+            "width": 1280,
+            "height": 1253
+          },
+          "to": {
+            "x": 2760,
+            "y": 17370,
+            "width": 1280,
+            "height": 1253
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 22382,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 23062,
+            "width": 1280,
+            "height": 800
+          }
         }
       ]
     },
@@ -4100,6 +5801,5688 @@
             "y": 8218,
             "width": 1280,
             "height": 1079
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_chag6ggrc9"
+      ],
+      "moved": [
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 13027,
+            "width": 11004,
+            "height": 1304
+          },
+          "to": {
+            "x": 0,
+            "y": 13028,
+            "width": 11004,
+            "height": 1304
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11495,
+            "width": 12384,
+            "height": 1292
+          },
+          "to": {
+            "x": 0,
+            "y": 11496,
+            "width": 12384,
+            "height": 1292
+          }
+        },
+        {
+          "id": "n_1prqti7tnj",
+          "from": {
+            "x": 0,
+            "y": 9709,
+            "width": 2724,
+            "height": 1626
+          },
+          "to": {
+            "x": 0,
+            "y": 9709,
+            "width": 2724,
+            "height": 1627
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 14571,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 14572,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 14571,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 14572,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_nq1zhslhqm",
+          "from": {
+            "x": 32,
+            "y": 11599,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 32,
+            "y": 11600,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 14571,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 2760,
+            "y": 14572,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_vylfswvuag",
+          "from": {
+            "x": 1412,
+            "y": 11599,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 1412,
+            "y": 11600,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_0gmqcvligt",
+          "from": {
+            "x": 2792,
+            "y": 11599,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 2792,
+            "y": 11600,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_8lw1hjl2ab",
+          "from": {
+            "x": 11072,
+            "y": 11599,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 11072,
+            "y": 11600,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_zaeyi36kjg",
+          "from": {
+            "x": 4172,
+            "y": 11599,
+            "width": 1280,
+            "height": 1156
+          },
+          "to": {
+            "x": 4172,
+            "y": 11600,
+            "width": 1280,
+            "height": 1156
+          }
+        },
+        {
+          "id": "n_j3hrwzmbx8",
+          "from": {
+            "x": 5552,
+            "y": 11599,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 5552,
+            "y": 11600,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_ovx3399opf",
+          "from": {
+            "x": 6932,
+            "y": 11599,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 6932,
+            "y": 11600,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_6lvi5pi58x",
+          "from": {
+            "x": 8312,
+            "y": 11599,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 8312,
+            "y": 11600,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_8nscpw9ngf",
+          "from": {
+            "x": 9692,
+            "y": 11599,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 9692,
+            "y": 11600,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 13131,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 32,
+            "y": 13132,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 13131,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 6932,
+            "y": 13132,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 13131,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 8312,
+            "y": 13132,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 13131,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 9692,
+            "y": 13132,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 13131,
+            "width": 1280,
+            "height": 1128
+          },
+          "to": {
+            "x": 1412,
+            "y": 13132,
+            "width": 1280,
+            "height": 1128
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 13131,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 2792,
+            "y": 13132,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 13131,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 5552,
+            "y": 13132,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 13131,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 4172,
+            "y": 13132,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 20263,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 20264,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 21199,
+            "width": 1344,
+            "height": 936
+          },
+          "to": {
+            "x": -32,
+            "y": 21200,
+            "width": 1344,
+            "height": 936
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 21303,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 21304,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_0mb3j66ekr"
+      ],
+      "moved": [
+        {
+          "id": "n_2lj1qb7ffs",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "width": 3659,
+            "height": 2264
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "width": 4149,
+            "height": 2264
+          }
+        },
+        {
+          "id": "n_1a1a8lyiel",
+          "from": {
+            "x": 3759,
+            "y": -89,
+            "width": 6006,
+            "height": 1149
+          },
+          "to": {
+            "x": 4249,
+            "y": -89,
+            "width": 6006,
+            "height": 1149
+          }
+        },
+        {
+          "id": "n_jffam0ghfx",
+          "from": {
+            "x": 2392,
+            "y": 104,
+            "width": 768,
+            "height": 1024
+          },
+          "to": {
+            "x": 2882,
+            "y": 104,
+            "width": 768,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_vckpjgzb8f",
+          "from": {
+            "x": 3237,
+            "y": 105,
+            "width": 390,
+            "height": 844
+          },
+          "to": {
+            "x": 3727,
+            "y": 105,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "id": "n_234e844xbz",
+          "from": {
+            "x": 32,
+            "y": 8424,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 32,
+            "y": 8430,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_zb1wf4tcv6",
+          "from": {
+            "x": 1412,
+            "y": 8424,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 1412,
+            "y": 8430,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_aj8mw3gprr",
+          "from": {
+            "x": 2792,
+            "y": 8424,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 2792,
+            "y": 8430,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 13800,
+            "width": 11004,
+            "height": 2730
+          },
+          "to": {
+            "x": 0,
+            "y": 13806,
+            "width": 11004,
+            "height": 2730
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11656,
+            "width": 12384,
+            "height": 1984
+          },
+          "to": {
+            "x": 0,
+            "y": 11662,
+            "width": 12384,
+            "height": 1984
+          }
+        },
+        {
+          "id": "n_1prqti7tnj",
+          "from": {
+            "x": 0,
+            "y": 9869,
+            "width": 2724,
+            "height": 1627
+          },
+          "to": {
+            "x": 0,
+            "y": 9875,
+            "width": 2724,
+            "height": 1627
+          }
+        },
+        {
+          "id": "n_yu7m8e1v3e",
+          "from": {
+            "x": 0,
+            "y": 8320,
+            "width": 5484,
+            "height": 1389
+          },
+          "to": {
+            "x": 0,
+            "y": 8326,
+            "width": 5484,
+            "height": 1389
+          }
+        },
+        {
+          "id": "n_ts7uamxw2j",
+          "from": {
+            "x": 0,
+            "y": 6552,
+            "width": 20664,
+            "height": 1528
+          },
+          "to": {
+            "x": 0,
+            "y": 6558,
+            "width": 20664,
+            "height": 1528
+          }
+        },
+        {
+          "id": "n_3rnvq9q1w6",
+          "from": {
+            "x": 0,
+            "y": 4103,
+            "width": 4104,
+            "height": 2209
+          },
+          "to": {
+            "x": 0,
+            "y": 4109,
+            "width": 4104,
+            "height": 2209
+          }
+        },
+        {
+          "id": "n_u5jn2mc17c",
+          "from": {
+            "x": 0,
+            "y": 2632,
+            "width": 13764,
+            "height": 1283
+          },
+          "to": {
+            "x": 0,
+            "y": 2638,
+            "width": 13764,
+            "height": 1283
+          }
+        },
+        {
+          "id": "n_95f6lzdmko",
+          "from": {
+            "x": 0,
+            "y": 1412,
+            "width": 2414,
+            "height": 980
+          },
+          "to": {
+            "x": 0,
+            "y": 1412,
+            "width": 2414,
+            "height": 1066
+          }
+        },
+        {
+          "id": "n_1bb9j5qj8f",
+          "from": {
+            "x": 32,
+            "y": 2736,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 32,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_25wecy1tfv",
+          "from": {
+            "x": 1412,
+            "y": 2736,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 1412,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_kf9ofs434j",
+          "from": {
+            "x": 2792,
+            "y": 2736,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 2792,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_653jdb7vpk",
+          "from": {
+            "x": 4172,
+            "y": 2736,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 4172,
+            "y": 2742,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_vdh30dc5ah",
+          "from": {
+            "x": 5552,
+            "y": 2736,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 5552,
+            "y": 2742,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_gww609h6vh",
+          "from": {
+            "x": 6932,
+            "y": 2736,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 6932,
+            "y": 2742,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_nxurwr482d",
+          "from": {
+            "x": 8312,
+            "y": 2736,
+            "width": 1280,
+            "height": 886
+          },
+          "to": {
+            "x": 8312,
+            "y": 2742,
+            "width": 1280,
+            "height": 886
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 16690,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 16696,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_qdlv5apdhp",
+          "from": {
+            "x": 9692,
+            "y": 2736,
+            "width": 1280,
+            "height": 1088
+          },
+          "to": {
+            "x": 9692,
+            "y": 2742,
+            "width": 1280,
+            "height": 1088
+          }
+        },
+        {
+          "id": "n_c2g8uvugd7",
+          "from": {
+            "x": 11072,
+            "y": 2736,
+            "width": 1280,
+            "height": 1095
+          },
+          "to": {
+            "x": 11072,
+            "y": 2742,
+            "width": 1280,
+            "height": 1095
+          }
+        },
+        {
+          "id": "n_enogodyv3a",
+          "from": {
+            "x": 12452,
+            "y": 2736,
+            "width": 1280,
+            "height": 975
+          },
+          "to": {
+            "x": 12452,
+            "y": 2742,
+            "width": 1280,
+            "height": 975
+          }
+        },
+        {
+          "id": "n_nupeymdsfr",
+          "from": {
+            "x": 32,
+            "y": 4207,
+            "width": 1280,
+            "height": 1023
+          },
+          "to": {
+            "x": 32,
+            "y": 4213,
+            "width": 1280,
+            "height": 1023
+          }
+        },
+        {
+          "id": "n_edhrq77cvp",
+          "from": {
+            "x": 1412,
+            "y": 4207,
+            "width": 1280,
+            "height": 2073
+          },
+          "to": {
+            "x": 1412,
+            "y": 4213,
+            "width": 1280,
+            "height": 2073
+          }
+        },
+        {
+          "id": "n_k1sf0nu0st",
+          "from": {
+            "x": 2792,
+            "y": 4207,
+            "width": 1280,
+            "height": 1217
+          },
+          "to": {
+            "x": 2792,
+            "y": 4213,
+            "width": 1280,
+            "height": 1217
+          }
+        },
+        {
+          "id": "n_3kycr0inev",
+          "from": {
+            "x": 32,
+            "y": 9973,
+            "width": 1280,
+            "height": 1351
+          },
+          "to": {
+            "x": 32,
+            "y": 9979,
+            "width": 1280,
+            "height": 1351
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 16690,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 16696,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_chag6ggrc9",
+          "from": {
+            "x": 1412,
+            "y": 9973,
+            "width": 1280,
+            "height": 1351
+          },
+          "to": {
+            "x": 1412,
+            "y": 9979,
+            "width": 1280,
+            "height": 1351
+          }
+        },
+        {
+          "id": "n_9rvdf7bnlj",
+          "from": {
+            "x": 32,
+            "y": 6656,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 32,
+            "y": 6662,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_nq1zhslhqm",
+          "from": {
+            "x": 32,
+            "y": 11760,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 32,
+            "y": 11766,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_bek243o2t4",
+          "from": {
+            "x": 1412,
+            "y": 6656,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 1412,
+            "y": 6662,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_tga2a0q3f6",
+          "from": {
+            "x": 12452,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 12452,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_oncztap635",
+          "from": {
+            "x": 13832,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 13832,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_yp3u0unh7z",
+          "from": {
+            "x": 2792,
+            "y": 6656,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 2792,
+            "y": 6662,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_36h6hdsuo3",
+          "from": {
+            "x": 4172,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 4172,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_wwlbp8ebme",
+          "from": {
+            "x": 5552,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 5552,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_7r798kouso",
+          "from": {
+            "x": 15212,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 15212,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_hlvy8z2bvf",
+          "from": {
+            "x": 16592,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 16592,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_4dff9czmq0",
+          "from": {
+            "x": 6932,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 6932,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_kfz8yo07s2",
+          "from": {
+            "x": 8312,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 8312,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_gt0qcssy4a",
+          "from": {
+            "x": 9692,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 9692,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_x9j0j5mlai",
+          "from": {
+            "x": 17972,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 17972,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_ws7fpgqf7i",
+          "from": {
+            "x": 19352,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 19352,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_qfh23yfkis",
+          "from": {
+            "x": 11072,
+            "y": 6656,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 11072,
+            "y": 6662,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 16690,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 2760,
+            "y": 16696,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_vylfswvuag",
+          "from": {
+            "x": 1412,
+            "y": 11760,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 1412,
+            "y": 11766,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_0gmqcvligt",
+          "from": {
+            "x": 2792,
+            "y": 11760,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 2792,
+            "y": 11766,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_8lw1hjl2ab",
+          "from": {
+            "x": 11072,
+            "y": 11760,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 11072,
+            "y": 11766,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_zaeyi36kjg",
+          "from": {
+            "x": 4172,
+            "y": 11760,
+            "width": 1280,
+            "height": 1156
+          },
+          "to": {
+            "x": 4172,
+            "y": 11766,
+            "width": 1280,
+            "height": 1156
+          }
+        },
+        {
+          "id": "n_j3hrwzmbx8",
+          "from": {
+            "x": 5552,
+            "y": 11760,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 5552,
+            "y": 11766,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_ovx3399opf",
+          "from": {
+            "x": 6932,
+            "y": 11760,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 6932,
+            "y": 11766,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_6lvi5pi58x",
+          "from": {
+            "x": 8312,
+            "y": 11760,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 8312,
+            "y": 11766,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_8nscpw9ngf",
+          "from": {
+            "x": 9692,
+            "y": 11760,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 9692,
+            "y": 11766,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 13904,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 32,
+            "y": 13910,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 13904,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 6932,
+            "y": 13910,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 13904,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 8312,
+            "y": 13910,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 9692,
+            "y": 13910,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 13904,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 1412,
+            "y": 13910,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 13904,
+            "width": 1280,
+            "height": 1752
+          },
+          "to": {
+            "x": 2792,
+            "y": 13910,
+            "width": 1280,
+            "height": 1752
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 5552,
+            "y": 13910,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 4172,
+            "y": 13910,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 22382,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 22388,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_50nhmkovvk",
+          "from": {
+            "x": 4172,
+            "y": 8424,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 4172,
+            "y": 8430,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 23318,
+            "width": 2724,
+            "height": 1266
+          },
+          "to": {
+            "x": -32,
+            "y": 23324,
+            "width": 2724,
+            "height": 1266
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 23422,
+            "width": 1280,
+            "height": 1060
+          },
+          "to": {
+            "x": 0,
+            "y": 23428,
+            "width": 1280,
+            "height": 1060
+          }
+        },
+        {
+          "id": "n_329up0ql89",
+          "from": {
+            "x": 1380,
+            "y": 23422,
+            "width": 1280,
+            "height": 1032
+          },
+          "to": {
+            "x": 1380,
+            "y": 23428,
+            "width": 1280,
+            "height": 1032
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_0gmqcvligt"
+      ],
+      "moved": [
+        {
+          "id": "n_u77pjhbskn",
+          "from": {
+            "x": 5884,
+            "y": 5902,
+            "width": 4104,
+            "height": 1289
+          },
+          "to": {
+            "x": 5884,
+            "y": 5902,
+            "width": 5484,
+            "height": 1335
+          }
+        },
+        {
+          "id": "n_o80yaslu0w",
+          "from": {
+            "x": 7296,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 8676,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_dfzck0bxak",
+          "from": {
+            "x": 8676,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 10056,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_2nnw66ag7f",
+          "from": {
+            "x": 10056,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 11436,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 13188,
+            "width": 11004,
+            "height": 1304
+          },
+          "to": {
+            "x": 0,
+            "y": 13800,
+            "width": 11004,
+            "height": 1304
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11656,
+            "width": 12384,
+            "height": 1292
+          },
+          "to": {
+            "x": 0,
+            "y": 11656,
+            "width": 12384,
+            "height": 1984
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 14732,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 15344,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 14732,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 15344,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 14732,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 2760,
+            "y": 15344,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 13292,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 32,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 13292,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 6932,
+            "y": 13904,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 13292,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 8312,
+            "y": 13904,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 13292,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 9692,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 13292,
+            "width": 1280,
+            "height": 1128
+          },
+          "to": {
+            "x": 1412,
+            "y": 13904,
+            "width": 1280,
+            "height": 1128
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 13292,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 2792,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 13292,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 5552,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 13292,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 4172,
+            "y": 13904,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 20424,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 21036,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 21360,
+            "width": 1344,
+            "height": 936
+          },
+          "to": {
+            "x": -32,
+            "y": 21972,
+            "width": 1344,
+            "height": 936
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 21464,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 22076,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_6lvi5pi58x"
+      ],
+      "moved": [
+        {
+          "id": "n_ke3siz7b98",
+          "from": {
+            "x": 16988,
+            "y": 3403,
+            "width": 12384,
+            "height": 2628
+          },
+          "to": {
+            "x": 18368,
+            "y": 3403,
+            "width": 12384,
+            "height": 2628
+          }
+        },
+        {
+          "id": "n_9rvdf7bnlj",
+          "from": {
+            "x": 17020,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 18400,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_bek243o2t4",
+          "from": {
+            "x": 18400,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 19780,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_tga2a0q3f6",
+          "from": {
+            "x": 17020,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 18400,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_oncztap635",
+          "from": {
+            "x": 18400,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 19780,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_yp3u0unh7z",
+          "from": {
+            "x": 19780,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 21160,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_36h6hdsuo3",
+          "from": {
+            "x": 21160,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 22540,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_wwlbp8ebme",
+          "from": {
+            "x": 22540,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 23920,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_7r798kouso",
+          "from": {
+            "x": 21160,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 22540,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_hlvy8z2bvf",
+          "from": {
+            "x": 22540,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 23920,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_4dff9czmq0",
+          "from": {
+            "x": 23920,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 25300,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_kfz8yo07s2",
+          "from": {
+            "x": 25300,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 26680,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_gt0qcssy4a",
+          "from": {
+            "x": 26680,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 28060,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_x9j0j5mlai",
+          "from": {
+            "x": 25300,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 26680,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_ws7fpgqf7i",
+          "from": {
+            "x": 26680,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 28060,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_qfh23yfkis",
+          "from": {
+            "x": 28060,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 29440,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_u77pjhbskn",
+          "from": {
+            "x": 5884,
+            "y": 5902,
+            "width": 9624,
+            "height": 1335
+          },
+          "to": {
+            "x": 5884,
+            "y": 5902,
+            "width": 11004,
+            "height": 1335
+          }
+        },
+        {
+          "id": "n_o80yaslu0w",
+          "from": {
+            "x": 12816,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 14196,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_dfzck0bxak",
+          "from": {
+            "x": 14196,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 15576,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_2nnw66ag7f",
+          "from": {
+            "x": 15576,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 16956,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 13806,
+            "width": 11004,
+            "height": 2730
+          },
+          "to": {
+            "x": 0,
+            "y": 14486,
+            "width": 11004,
+            "height": 2730
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11662,
+            "width": 12384,
+            "height": 1984
+          },
+          "to": {
+            "x": 0,
+            "y": 11662,
+            "width": 12384,
+            "height": 2664
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 5552,
+            "y": 16696,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 5552,
+            "y": 17376,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 16696,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 17376,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 6932,
+            "y": 16696,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 6932,
+            "y": 17376,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 13910,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 32,
+            "y": 14590,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 13910,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 6932,
+            "y": 14590,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 13910,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 8312,
+            "y": 14590,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 13910,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 9692,
+            "y": 14590,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 13910,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 1412,
+            "y": 14590,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 13910,
+            "width": 1280,
+            "height": 1752
+          },
+          "to": {
+            "x": 2792,
+            "y": 14590,
+            "width": 1280,
+            "height": 1752
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 13910,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 5552,
+            "y": 14590,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 13910,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 4172,
+            "y": 14590,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 22388,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 23068,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 23324,
+            "width": 2724,
+            "height": 1266
+          },
+          "to": {
+            "x": -32,
+            "y": 24004,
+            "width": 2724,
+            "height": 1266
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 23428,
+            "width": 1280,
+            "height": 1060
+          },
+          "to": {
+            "x": 0,
+            "y": 24108,
+            "width": 1280,
+            "height": 1060
+          }
+        },
+        {
+          "id": "n_329up0ql89",
+          "from": {
+            "x": 1380,
+            "y": 23428,
+            "width": 1280,
+            "height": 1032
+          },
+          "to": {
+            "x": 1380,
+            "y": 24108,
+            "width": 1280,
+            "height": 1032
+          }
+        },
+        {
+          "id": "n_7hwcct1aym",
+          "from": {
+            "x": 1348,
+            "y": 16592,
+            "width": 4104,
+            "height": 1184
+          },
+          "to": {
+            "x": 1348,
+            "y": 17272,
+            "width": 4104,
+            "height": 1184
+          }
+        },
+        {
+          "id": "n_exmly3jw3i",
+          "from": {
+            "x": 1380,
+            "y": 16696,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 1380,
+            "y": 17376,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_eejiadfxyb",
+          "from": {
+            "x": 2760,
+            "y": 16696,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 2760,
+            "y": 17376,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_r7oitatavu",
+          "from": {
+            "x": 4140,
+            "y": 16696,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 4140,
+            "y": 17376,
+            "width": 1280,
+            "height": 908
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_l107357tld",
+        "n_f5vik8kgt6",
+        "n_2yby5bmsn0"
+      ],
+      "moved": [
+        {
+          "id": "n_wwlrwz7atv",
+          "from": {
+            "x": 16009,
+            "y": 8114,
+            "width": 2724,
+            "height": 2602
+          },
+          "to": {
+            "x": 16009,
+            "y": 8114,
+            "width": 6864,
+            "height": 2639
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 17421,
+            "y": 8218,
+            "width": 1280,
+            "height": 1168
+          },
+          "to": {
+            "x": 21561,
+            "y": 8218,
+            "width": 1280,
+            "height": 1168
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 16041,
+            "y": 9531,
+            "width": 1280,
+            "height": 1124
+          },
+          "to": {
+            "x": 16041,
+            "y": 9597,
+            "width": 1280,
+            "height": 1124
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 17421,
+            "y": 9531,
+            "width": 1280,
+            "height": 1079
+          },
+          "to": {
+            "x": 17421,
+            "y": 9597,
+            "width": 1280,
+            "height": 1079
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 13800,
+            "width": 11004,
+            "height": 1304
+          },
+          "to": {
+            "x": 0,
+            "y": 13800,
+            "width": 11004,
+            "height": 2730
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 15344,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 1380,
+            "y": 16690,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 15344,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 16690,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 15344,
+            "width": 1280,
+            "height": 1253
+          },
+          "to": {
+            "x": 2760,
+            "y": 16690,
+            "width": 1280,
+            "height": 1253
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 21036,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 22382,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 21972,
+            "width": 1344,
+            "height": 936
+          },
+          "to": {
+            "x": -32,
+            "y": 23318,
+            "width": 1344,
+            "height": 936
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 22076,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 23422,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_exmly3jw3i",
+        "n_eejiadfxyb",
+        "n_r7oitatavu"
+      ],
+      "moved": [
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 1380,
+            "y": 16696,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 5552,
+            "y": 16696,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 2760,
+            "y": 16696,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 6932,
+            "y": 16696,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_7hwcct1aym",
+          "from": {
+            "x": 1348,
+            "y": 16592,
+            "width": 4104,
+            "height": 1076
+          },
+          "to": {
+            "x": 1348,
+            "y": 16592,
+            "width": 4104,
+            "height": 1184
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_qybl17mluy",
+        "n_2gc9n72j51",
+        "n_sn24xm587x"
+      ],
+      "moved": [
+        {
+          "id": "n_jya7975qn2",
+          "from": {
+            "x": 1348,
+            "y": 17398,
+            "width": 4104,
+            "height": 1076
+          },
+          "to": {
+            "x": 1348,
+            "y": 17398,
+            "width": 4104,
+            "height": 2028
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_tysq5ugady",
+        "n_9rwpk8wsxq",
+        "n_hglhygwq9s",
+        "n_5z5i8yloh9"
+      ],
+      "moved": []
+    },
+    {
+      "takes": [
+        "n_qybl17mluy",
+        "n_2gc9n72j51",
+        "n_sn24xm587x"
+      ],
+      "moved": []
+    },
+    {
+      "takes": [
+        "n_5ce9qa7jwh",
+        "n_mh4hf8zcll",
+        "n_iakqwude7w",
+        "n_uwofwkjabf"
+      ],
+      "moved": [
+        {
+          "id": "n_jvl2cl3cto",
+          "from": {
+            "x": 0,
+            "y": 24197,
+            "width": 1600,
+            "height": 1100
+          },
+          "to": {
+            "x": 0,
+            "y": 28397,
+            "width": 1600,
+            "height": 1100
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 14575,
+            "width": 11004,
+            "height": 2730
+          },
+          "to": {
+            "x": 0,
+            "y": 18775,
+            "width": 11004,
+            "height": 2730
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 11751,
+            "width": 12384,
+            "height": 2664
+          },
+          "to": {
+            "x": 0,
+            "y": 15951,
+            "width": 12384,
+            "height": 2664
+          }
+        },
+        {
+          "id": "n_1prqti7tnj",
+          "from": {
+            "x": 0,
+            "y": 9964,
+            "width": 2724,
+            "height": 1627
+          },
+          "to": {
+            "x": 0,
+            "y": 14164,
+            "width": 2724,
+            "height": 1627
+          }
+        },
+        {
+          "id": "n_yu7m8e1v3e",
+          "from": {
+            "x": 0,
+            "y": 8415,
+            "width": 5484,
+            "height": 1389
+          },
+          "to": {
+            "x": 0,
+            "y": 12615,
+            "width": 5484,
+            "height": 1389
+          }
+        },
+        {
+          "id": "n_ts7uamxw2j",
+          "from": {
+            "x": 0,
+            "y": 6647,
+            "width": 20664,
+            "height": 1528
+          },
+          "to": {
+            "x": 0,
+            "y": 10847,
+            "width": 20664,
+            "height": 1528
+          }
+        },
+        {
+          "id": "n_3rnvq9q1w6",
+          "from": {
+            "x": 0,
+            "y": 4198,
+            "width": 4104,
+            "height": 2209
+          },
+          "to": {
+            "x": 0,
+            "y": 8398,
+            "width": 4104,
+            "height": 2209
+          }
+        },
+        {
+          "id": "n_u5jn2mc17c",
+          "from": {
+            "x": 0,
+            "y": 2638,
+            "width": 13764,
+            "height": 1406
+          },
+          "to": {
+            "x": 0,
+            "y": 6838,
+            "width": 13764,
+            "height": 1406
+          }
+        },
+        {
+          "id": "n_95f6lzdmko",
+          "from": {
+            "x": 0,
+            "y": 1412,
+            "width": 2414,
+            "height": 1066
+          },
+          "to": {
+            "x": 0,
+            "y": 5612,
+            "width": 2414,
+            "height": 1066
+          }
+        },
+        {
+          "id": "n_5qtxbyaab2",
+          "from": {
+            "x": 0,
+            "y": 12,
+            "width": 8222,
+            "height": 4096
+          },
+          "to": {
+            "x": 0,
+            "y": 12,
+            "width": 8222,
+            "height": 5440
+          }
+        },
+        {
+          "id": "n_jffam0ghfx",
+          "from": {
+            "x": 1412,
+            "y": 116,
+            "width": 768,
+            "height": 1024
+          },
+          "to": {
+            "x": 4172,
+            "y": 116,
+            "width": 768,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_vckpjgzb8f",
+          "from": {
+            "x": 2280,
+            "y": 116,
+            "width": 390,
+            "height": 844
+          },
+          "to": {
+            "x": 5040,
+            "y": 116,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "id": "n_1bb9j5qj8f",
+          "from": {
+            "x": 32,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 32,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_25wecy1tfv",
+          "from": {
+            "x": 1412,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 1412,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_kf9ofs434j",
+          "from": {
+            "x": 2792,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 2792,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_653jdb7vpk",
+          "from": {
+            "x": 4172,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 4172,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_vdh30dc5ah",
+          "from": {
+            "x": 5552,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 5552,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_gww609h6vh",
+          "from": {
+            "x": 6932,
+            "y": 2742,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 6932,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_nxurwr482d",
+          "from": {
+            "x": 8312,
+            "y": 2742,
+            "width": 1280,
+            "height": 1044
+          },
+          "to": {
+            "x": 8312,
+            "y": 6942,
+            "width": 1280,
+            "height": 1044
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 5552,
+            "y": 17465,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 5552,
+            "y": 21665,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_qdlv5apdhp",
+          "from": {
+            "x": 9692,
+            "y": 2742,
+            "width": 1280,
+            "height": 1262
+          },
+          "to": {
+            "x": 9692,
+            "y": 6942,
+            "width": 1280,
+            "height": 1262
+          }
+        },
+        {
+          "id": "n_c2g8uvugd7",
+          "from": {
+            "x": 11072,
+            "y": 2742,
+            "width": 1280,
+            "height": 1270
+          },
+          "to": {
+            "x": 11072,
+            "y": 6942,
+            "width": 1280,
+            "height": 1270
+          }
+        },
+        {
+          "id": "n_enogodyv3a",
+          "from": {
+            "x": 12452,
+            "y": 2742,
+            "width": 1280,
+            "height": 1149
+          },
+          "to": {
+            "x": 12452,
+            "y": 6942,
+            "width": 1280,
+            "height": 1149
+          }
+        },
+        {
+          "id": "n_nupeymdsfr",
+          "from": {
+            "x": 32,
+            "y": 4302,
+            "width": 1280,
+            "height": 1024
+          },
+          "to": {
+            "x": 32,
+            "y": 8502,
+            "width": 1280,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_edhrq77cvp",
+          "from": {
+            "x": 1412,
+            "y": 4302,
+            "width": 1280,
+            "height": 2073
+          },
+          "to": {
+            "x": 1412,
+            "y": 8502,
+            "width": 1280,
+            "height": 2073
+          }
+        },
+        {
+          "id": "n_k1sf0nu0st",
+          "from": {
+            "x": 2792,
+            "y": 4302,
+            "width": 1280,
+            "height": 1217
+          },
+          "to": {
+            "x": 2792,
+            "y": 8502,
+            "width": 1280,
+            "height": 1217
+          }
+        },
+        {
+          "id": "n_234e844xbz",
+          "from": {
+            "x": 32,
+            "y": 8519,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 32,
+            "y": 12719,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_3kycr0inev",
+          "from": {
+            "x": 32,
+            "y": 10068,
+            "width": 1280,
+            "height": 1351
+          },
+          "to": {
+            "x": 32,
+            "y": 14268,
+            "width": 1280,
+            "height": 1351
+          }
+        },
+        {
+          "id": "n_zb1wf4tcv6",
+          "from": {
+            "x": 1412,
+            "y": 8519,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 1412,
+            "y": 12719,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_aj8mw3gprr",
+          "from": {
+            "x": 2792,
+            "y": 8519,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 2792,
+            "y": 12719,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_chag6ggrc9",
+          "from": {
+            "x": 1412,
+            "y": 10068,
+            "width": 1280,
+            "height": 1351
+          },
+          "to": {
+            "x": 1412,
+            "y": 14268,
+            "width": 1280,
+            "height": 1351
+          }
+        },
+        {
+          "id": "n_9rvdf7bnlj",
+          "from": {
+            "x": 32,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 32,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_nq1zhslhqm",
+          "from": {
+            "x": 32,
+            "y": 11855,
+            "width": 1280,
+            "height": 1084
+          },
+          "to": {
+            "x": 32,
+            "y": 16055,
+            "width": 1280,
+            "height": 1084
+          }
+        },
+        {
+          "id": "n_bek243o2t4",
+          "from": {
+            "x": 1412,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 1412,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_tga2a0q3f6",
+          "from": {
+            "x": 12452,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 12452,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_oncztap635",
+          "from": {
+            "x": 13832,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 13832,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_yp3u0unh7z",
+          "from": {
+            "x": 2792,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 2792,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_36h6hdsuo3",
+          "from": {
+            "x": 4172,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 4172,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_wwlbp8ebme",
+          "from": {
+            "x": 5552,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 5552,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_7r798kouso",
+          "from": {
+            "x": 15212,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 15212,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_hlvy8z2bvf",
+          "from": {
+            "x": 16592,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 16592,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_4dff9czmq0",
+          "from": {
+            "x": 6932,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 6932,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_kfz8yo07s2",
+          "from": {
+            "x": 8312,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 8312,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_gt0qcssy4a",
+          "from": {
+            "x": 9692,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 9692,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_x9j0j5mlai",
+          "from": {
+            "x": 17972,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 17972,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_ws7fpgqf7i",
+          "from": {
+            "x": 19352,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 19352,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_qfh23yfkis",
+          "from": {
+            "x": 11072,
+            "y": 6751,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 11072,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 6932,
+            "y": 17465,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 6932,
+            "y": 21665,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_vylfswvuag",
+          "from": {
+            "x": 1412,
+            "y": 11855,
+            "width": 1280,
+            "height": 1977
+          },
+          "to": {
+            "x": 1412,
+            "y": 16055,
+            "width": 1280,
+            "height": 1977
+          }
+        },
+        {
+          "id": "n_jfuy9efbe1",
+          "from": {
+            "x": 32,
+            "y": 1516,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 32,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_cmurrp8gb7",
+          "from": {
+            "x": 522,
+            "y": 1516,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 522,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_lod40iwwog",
+          "from": {
+            "x": 1502,
+            "y": 1516,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 1502,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_3ehfe1no17",
+          "from": {
+            "x": 1992,
+            "y": 1516,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 1992,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_0mb3j66ekr",
+          "from": {
+            "x": 1012,
+            "y": 1516,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 1012,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_0gmqcvligt",
+          "from": {
+            "x": 2792,
+            "y": 11855,
+            "width": 1280,
+            "height": 2388
+          },
+          "to": {
+            "x": 2792,
+            "y": 16055,
+            "width": 1280,
+            "height": 2388
+          }
+        },
+        {
+          "id": "n_8lw1hjl2ab",
+          "from": {
+            "x": 11072,
+            "y": 11855,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 11072,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_zaeyi36kjg",
+          "from": {
+            "x": 4172,
+            "y": 11855,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 4172,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_j3hrwzmbx8",
+          "from": {
+            "x": 5552,
+            "y": 11855,
+            "width": 1280,
+            "height": 1688
+          },
+          "to": {
+            "x": 5552,
+            "y": 16055,
+            "width": 1280,
+            "height": 1688
+          }
+        },
+        {
+          "id": "n_ovx3399opf",
+          "from": {
+            "x": 6932,
+            "y": 11855,
+            "width": 1280,
+            "height": 1672
+          },
+          "to": {
+            "x": 6932,
+            "y": 16055,
+            "width": 1280,
+            "height": 1672
+          }
+        },
+        {
+          "id": "n_6lvi5pi58x",
+          "from": {
+            "x": 8312,
+            "y": 11855,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 8312,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_8nscpw9ngf",
+          "from": {
+            "x": 9692,
+            "y": 11855,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 9692,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 14679,
+            "width": 1280,
+            "height": 2454
+          },
+          "to": {
+            "x": 32,
+            "y": 18879,
+            "width": 1280,
+            "height": 2454
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 14679,
+            "width": 1280,
+            "height": 1811
+          },
+          "to": {
+            "x": 6932,
+            "y": 18879,
+            "width": 1280,
+            "height": 1811
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 14679,
+            "width": 1280,
+            "height": 1819
+          },
+          "to": {
+            "x": 8312,
+            "y": 18879,
+            "width": 1280,
+            "height": 1819
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 14679,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 9692,
+            "y": 18879,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 14679,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 1412,
+            "y": 18879,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 14679,
+            "width": 1280,
+            "height": 2432
+          },
+          "to": {
+            "x": 2792,
+            "y": 18879,
+            "width": 1280,
+            "height": 2432
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 14679,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 5552,
+            "y": 18879,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 14679,
+            "width": 1280,
+            "height": 2432
+          },
+          "to": {
+            "x": 4172,
+            "y": 18879,
+            "width": 1280,
+            "height": 2432
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 23157,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 27357,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_50nhmkovvk",
+          "from": {
+            "x": 4172,
+            "y": 8430,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 4172,
+            "y": 12630,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 24004,
+            "width": 2724,
+            "height": 1266
+          },
+          "to": {
+            "x": -32,
+            "y": 28204,
+            "width": 2724,
+            "height": 1266
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 24108,
+            "width": 1280,
+            "height": 1060
+          },
+          "to": {
+            "x": 0,
+            "y": 28308,
+            "width": 1280,
+            "height": 1060
+          }
+        },
+        {
+          "id": "n_329up0ql89",
+          "from": {
+            "x": 1380,
+            "y": 24108,
+            "width": 1280,
+            "height": 1032
+          },
+          "to": {
+            "x": 1380,
+            "y": 28308,
+            "width": 1280,
+            "height": 1032
+          }
+        },
+        {
+          "id": "n_7hwcct1aym",
+          "from": {
+            "x": 1621,
+            "y": 25425,
+            "width": 4104,
+            "height": 1184
+          },
+          "to": {
+            "x": 1621,
+            "y": 29625,
+            "width": 4104,
+            "height": 1184
+          }
+        },
+        {
+          "id": "n_exmly3jw3i",
+          "from": {
+            "x": 1653,
+            "y": 25529,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 1653,
+            "y": 29729,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_eejiadfxyb",
+          "from": {
+            "x": 3033,
+            "y": 25529,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 3033,
+            "y": 29729,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_dvsddcxwgz",
+          "from": {
+            "x": -1447,
+            "y": 25523,
+            "width": 1344,
+            "height": 1215
+          },
+          "to": {
+            "x": -1447,
+            "y": 29723,
+            "width": 1344,
+            "height": 1215
+          }
+        },
+        {
+          "id": "n_r7oitatavu",
+          "from": {
+            "x": 4413,
+            "y": 25529,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 4413,
+            "y": 29729,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_fizfyrxm52",
+          "from": {
+            "x": 120,
+            "y": 25599,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 120,
+            "y": 29799,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_jya7975qn2",
+          "from": {
+            "x": 1348,
+            "y": 17361,
+            "width": 4104,
+            "height": 1076
+          },
+          "to": {
+            "x": 1348,
+            "y": 21561,
+            "width": 4104,
+            "height": 1076
+          }
+        },
+        {
+          "id": "n_qybl17mluy",
+          "from": {
+            "x": 1380,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 1380,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_2gc9n72j51",
+          "from": {
+            "x": 2760,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 2760,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_sn24xm587x",
+          "from": {
+            "x": 4140,
+            "y": 17465,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 4140,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_msj9ibi7b6",
+        "n_s4q01lxx72",
+        "n_n2x6sz6mq3",
+        "n_ehg3kvpl7v"
+      ],
+      "moved": [
+        {
+          "id": "n_5qtxbyaab2",
+          "from": {
+            "x": 0,
+            "y": 12,
+            "width": 8222,
+            "height": 5440
+          },
+          "to": {
+            "x": 0,
+            "y": 12,
+            "width": 8222,
+            "height": 7072
+          }
+        },
+        {
+          "id": "n_jffam0ghfx",
+          "from": {
+            "x": 4172,
+            "y": 116,
+            "width": 768,
+            "height": 1024
+          },
+          "to": {
+            "x": 6932,
+            "y": 116,
+            "width": 768,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_vckpjgzb8f",
+          "from": {
+            "x": 5040,
+            "y": 116,
+            "width": 390,
+            "height": 844
+          },
+          "to": {
+            "x": 7800,
+            "y": 116,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "id": "n_jvl2cl3cto",
+          "from": {
+            "x": 0,
+            "y": 28397,
+            "width": 1600,
+            "height": 1100
+          },
+          "to": {
+            "x": 0,
+            "y": 30029,
+            "width": 1600,
+            "height": 1100
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 18775,
+            "width": 11004,
+            "height": 2730
+          },
+          "to": {
+            "x": 0,
+            "y": 20407,
+            "width": 11004,
+            "height": 2730
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 15951,
+            "width": 12384,
+            "height": 2664
+          },
+          "to": {
+            "x": 0,
+            "y": 17583,
+            "width": 12384,
+            "height": 2664
+          }
+        },
+        {
+          "id": "n_1prqti7tnj",
+          "from": {
+            "x": 0,
+            "y": 14164,
+            "width": 2724,
+            "height": 1627
+          },
+          "to": {
+            "x": 0,
+            "y": 15796,
+            "width": 2724,
+            "height": 1627
+          }
+        },
+        {
+          "id": "n_yu7m8e1v3e",
+          "from": {
+            "x": 0,
+            "y": 12615,
+            "width": 5484,
+            "height": 1389
+          },
+          "to": {
+            "x": 0,
+            "y": 14247,
+            "width": 5484,
+            "height": 1389
+          }
+        },
+        {
+          "id": "n_ts7uamxw2j",
+          "from": {
+            "x": 0,
+            "y": 10847,
+            "width": 20664,
+            "height": 1528
+          },
+          "to": {
+            "x": 0,
+            "y": 12479,
+            "width": 20664,
+            "height": 1528
+          }
+        },
+        {
+          "id": "n_3rnvq9q1w6",
+          "from": {
+            "x": 0,
+            "y": 8398,
+            "width": 4104,
+            "height": 2209
+          },
+          "to": {
+            "x": 0,
+            "y": 10030,
+            "width": 4104,
+            "height": 2209
+          }
+        },
+        {
+          "id": "n_u5jn2mc17c",
+          "from": {
+            "x": 0,
+            "y": 6838,
+            "width": 13764,
+            "height": 1406
+          },
+          "to": {
+            "x": 0,
+            "y": 8470,
+            "width": 13764,
+            "height": 1406
+          }
+        },
+        {
+          "id": "n_95f6lzdmko",
+          "from": {
+            "x": 0,
+            "y": 5612,
+            "width": 2414,
+            "height": 1066
+          },
+          "to": {
+            "x": 0,
+            "y": 7244,
+            "width": 2414,
+            "height": 1066
+          }
+        },
+        {
+          "id": "n_1bb9j5qj8f",
+          "from": {
+            "x": 32,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 32,
+            "y": 8574,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_25wecy1tfv",
+          "from": {
+            "x": 1412,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 1412,
+            "y": 8574,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_kf9ofs434j",
+          "from": {
+            "x": 2792,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 2792,
+            "y": 8574,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_653jdb7vpk",
+          "from": {
+            "x": 4172,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 4172,
+            "y": 8574,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_vdh30dc5ah",
+          "from": {
+            "x": 5552,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 5552,
+            "y": 8574,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_gww609h6vh",
+          "from": {
+            "x": 6932,
+            "y": 6942,
+            "width": 1280,
+            "height": 1147
+          },
+          "to": {
+            "x": 6932,
+            "y": 8574,
+            "width": 1280,
+            "height": 1147
+          }
+        },
+        {
+          "id": "n_nxurwr482d",
+          "from": {
+            "x": 8312,
+            "y": 6942,
+            "width": 1280,
+            "height": 1044
+          },
+          "to": {
+            "x": 8312,
+            "y": 8574,
+            "width": 1280,
+            "height": 1044
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 5552,
+            "y": 21665,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 5552,
+            "y": 23297,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_qdlv5apdhp",
+          "from": {
+            "x": 9692,
+            "y": 6942,
+            "width": 1280,
+            "height": 1262
+          },
+          "to": {
+            "x": 9692,
+            "y": 8574,
+            "width": 1280,
+            "height": 1262
+          }
+        },
+        {
+          "id": "n_c2g8uvugd7",
+          "from": {
+            "x": 11072,
+            "y": 6942,
+            "width": 1280,
+            "height": 1270
+          },
+          "to": {
+            "x": 11072,
+            "y": 8574,
+            "width": 1280,
+            "height": 1270
+          }
+        },
+        {
+          "id": "n_enogodyv3a",
+          "from": {
+            "x": 12452,
+            "y": 6942,
+            "width": 1280,
+            "height": 1149
+          },
+          "to": {
+            "x": 12452,
+            "y": 8574,
+            "width": 1280,
+            "height": 1149
+          }
+        },
+        {
+          "id": "n_nupeymdsfr",
+          "from": {
+            "x": 32,
+            "y": 8502,
+            "width": 1280,
+            "height": 1024
+          },
+          "to": {
+            "x": 32,
+            "y": 10134,
+            "width": 1280,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_edhrq77cvp",
+          "from": {
+            "x": 1412,
+            "y": 8502,
+            "width": 1280,
+            "height": 2073
+          },
+          "to": {
+            "x": 1412,
+            "y": 10134,
+            "width": 1280,
+            "height": 2073
+          }
+        },
+        {
+          "id": "n_k1sf0nu0st",
+          "from": {
+            "x": 2792,
+            "y": 8502,
+            "width": 1280,
+            "height": 1217
+          },
+          "to": {
+            "x": 2792,
+            "y": 10134,
+            "width": 1280,
+            "height": 1217
+          }
+        },
+        {
+          "id": "n_234e844xbz",
+          "from": {
+            "x": 32,
+            "y": 12719,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 32,
+            "y": 14351,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_3kycr0inev",
+          "from": {
+            "x": 32,
+            "y": 14268,
+            "width": 1280,
+            "height": 1351
+          },
+          "to": {
+            "x": 32,
+            "y": 15900,
+            "width": 1280,
+            "height": 1351
+          }
+        },
+        {
+          "id": "n_zb1wf4tcv6",
+          "from": {
+            "x": 1412,
+            "y": 12719,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 1412,
+            "y": 14351,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_aj8mw3gprr",
+          "from": {
+            "x": 2792,
+            "y": 12719,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 2792,
+            "y": 14351,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 0,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 23297,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_chag6ggrc9",
+          "from": {
+            "x": 1412,
+            "y": 14268,
+            "width": 1280,
+            "height": 1351
+          },
+          "to": {
+            "x": 1412,
+            "y": 15900,
+            "width": 1280,
+            "height": 1351
+          }
+        },
+        {
+          "id": "n_9rvdf7bnlj",
+          "from": {
+            "x": 32,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 32,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_nq1zhslhqm",
+          "from": {
+            "x": 32,
+            "y": 16055,
+            "width": 1280,
+            "height": 1084
+          },
+          "to": {
+            "x": 32,
+            "y": 17687,
+            "width": 1280,
+            "height": 1084
+          }
+        },
+        {
+          "id": "n_bek243o2t4",
+          "from": {
+            "x": 1412,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 1412,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_tga2a0q3f6",
+          "from": {
+            "x": 12452,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 12452,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_oncztap635",
+          "from": {
+            "x": 13832,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 13832,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_yp3u0unh7z",
+          "from": {
+            "x": 2792,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 2792,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_36h6hdsuo3",
+          "from": {
+            "x": 4172,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 4172,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_wwlbp8ebme",
+          "from": {
+            "x": 5552,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 5552,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_7r798kouso",
+          "from": {
+            "x": 15212,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 15212,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_hlvy8z2bvf",
+          "from": {
+            "x": 16592,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 16592,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_4dff9czmq0",
+          "from": {
+            "x": 6932,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 6932,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_kfz8yo07s2",
+          "from": {
+            "x": 8312,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 8312,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_gt0qcssy4a",
+          "from": {
+            "x": 9692,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 9692,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_x9j0j5mlai",
+          "from": {
+            "x": 17972,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 17972,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_ws7fpgqf7i",
+          "from": {
+            "x": 19352,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 19352,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_qfh23yfkis",
+          "from": {
+            "x": 11072,
+            "y": 10951,
+            "width": 1280,
+            "height": 1223
+          },
+          "to": {
+            "x": 11072,
+            "y": 12583,
+            "width": 1280,
+            "height": 1223
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 6932,
+            "y": 21665,
+            "width": 1280,
+            "height": 1074
+          },
+          "to": {
+            "x": 6932,
+            "y": 23297,
+            "width": 1280,
+            "height": 1074
+          }
+        },
+        {
+          "id": "n_vylfswvuag",
+          "from": {
+            "x": 1412,
+            "y": 16055,
+            "width": 1280,
+            "height": 1977
+          },
+          "to": {
+            "x": 1412,
+            "y": 17687,
+            "width": 1280,
+            "height": 1977
+          }
+        },
+        {
+          "id": "n_jfuy9efbe1",
+          "from": {
+            "x": 32,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 32,
+            "y": 7348,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_cmurrp8gb7",
+          "from": {
+            "x": 522,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 522,
+            "y": 7348,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_lod40iwwog",
+          "from": {
+            "x": 1502,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 1502,
+            "y": 7348,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_3ehfe1no17",
+          "from": {
+            "x": 1992,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 1992,
+            "y": 7348,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_0mb3j66ekr",
+          "from": {
+            "x": 1012,
+            "y": 5716,
+            "width": 390,
+            "height": 691
+          },
+          "to": {
+            "x": 1012,
+            "y": 7348,
+            "width": 390,
+            "height": 691
+          }
+        },
+        {
+          "id": "n_0gmqcvligt",
+          "from": {
+            "x": 2792,
+            "y": 16055,
+            "width": 1280,
+            "height": 2388
+          },
+          "to": {
+            "x": 2792,
+            "y": 17687,
+            "width": 1280,
+            "height": 2388
+          }
+        },
+        {
+          "id": "n_8lw1hjl2ab",
+          "from": {
+            "x": 11072,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 11072,
+            "y": 17687,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_zaeyi36kjg",
+          "from": {
+            "x": 4172,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 4172,
+            "y": 17687,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_j3hrwzmbx8",
+          "from": {
+            "x": 5552,
+            "y": 16055,
+            "width": 1280,
+            "height": 1688
+          },
+          "to": {
+            "x": 5552,
+            "y": 17687,
+            "width": 1280,
+            "height": 1688
+          }
+        },
+        {
+          "id": "n_ovx3399opf",
+          "from": {
+            "x": 6932,
+            "y": 16055,
+            "width": 1280,
+            "height": 1672
+          },
+          "to": {
+            "x": 6932,
+            "y": 17687,
+            "width": 1280,
+            "height": 1672
+          }
+        },
+        {
+          "id": "n_6lvi5pi58x",
+          "from": {
+            "x": 8312,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 8312,
+            "y": 17687,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_8nscpw9ngf",
+          "from": {
+            "x": 9692,
+            "y": 16055,
+            "width": 1280,
+            "height": 1708
+          },
+          "to": {
+            "x": 9692,
+            "y": 17687,
+            "width": 1280,
+            "height": 1708
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 18879,
+            "width": 1280,
+            "height": 2454
+          },
+          "to": {
+            "x": 32,
+            "y": 20511,
+            "width": 1280,
+            "height": 2454
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 18879,
+            "width": 1280,
+            "height": 1811
+          },
+          "to": {
+            "x": 6932,
+            "y": 20511,
+            "width": 1280,
+            "height": 1811
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 18879,
+            "width": 1280,
+            "height": 1819
+          },
+          "to": {
+            "x": 8312,
+            "y": 20511,
+            "width": 1280,
+            "height": 1819
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 18879,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 9692,
+            "y": 20511,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 18879,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 1412,
+            "y": 20511,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 18879,
+            "width": 1280,
+            "height": 2432
+          },
+          "to": {
+            "x": 2792,
+            "y": 20511,
+            "width": 1280,
+            "height": 2432
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 18879,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 5552,
+            "y": 20511,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 18879,
+            "width": 1280,
+            "height": 2432
+          },
+          "to": {
+            "x": 4172,
+            "y": 20511,
+            "width": 1280,
+            "height": 2432
+          }
+        },
+        {
+          "id": "n_kycqp5u7y8",
+          "from": {
+            "x": 0,
+            "y": 27357,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 0,
+            "y": 28989,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_50nhmkovvk",
+          "from": {
+            "x": 4172,
+            "y": 12630,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 4172,
+            "y": 14262,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 28204,
+            "width": 2724,
+            "height": 1266
+          },
+          "to": {
+            "x": -32,
+            "y": 29836,
+            "width": 2724,
+            "height": 1266
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 28308,
+            "width": 1280,
+            "height": 1060
+          },
+          "to": {
+            "x": 0,
+            "y": 29940,
+            "width": 1280,
+            "height": 1060
+          }
+        },
+        {
+          "id": "n_329up0ql89",
+          "from": {
+            "x": 1380,
+            "y": 28308,
+            "width": 1280,
+            "height": 1032
+          },
+          "to": {
+            "x": 1380,
+            "y": 29940,
+            "width": 1280,
+            "height": 1032
+          }
+        },
+        {
+          "id": "n_7hwcct1aym",
+          "from": {
+            "x": 1621,
+            "y": 29625,
+            "width": 4104,
+            "height": 1184
+          },
+          "to": {
+            "x": 1621,
+            "y": 31257,
+            "width": 4104,
+            "height": 1184
+          }
+        },
+        {
+          "id": "n_exmly3jw3i",
+          "from": {
+            "x": 1653,
+            "y": 29729,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 1653,
+            "y": 31361,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_eejiadfxyb",
+          "from": {
+            "x": 3033,
+            "y": 29729,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 3033,
+            "y": 31361,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_dvsddcxwgz",
+          "from": {
+            "x": -1447,
+            "y": 29723,
+            "width": 1344,
+            "height": 1215
+          },
+          "to": {
+            "x": -1447,
+            "y": 31355,
+            "width": 1344,
+            "height": 1215
+          }
+        },
+        {
+          "id": "n_r7oitatavu",
+          "from": {
+            "x": 4413,
+            "y": 29729,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 4413,
+            "y": 31361,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_fizfyrxm52",
+          "from": {
+            "x": 120,
+            "y": 29799,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 120,
+            "y": 31431,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_jya7975qn2",
+          "from": {
+            "x": 1348,
+            "y": 21561,
+            "width": 4104,
+            "height": 1076
+          },
+          "to": {
+            "x": 1348,
+            "y": 23193,
+            "width": 4104,
+            "height": 1076
+          }
+        },
+        {
+          "id": "n_qybl17mluy",
+          "from": {
+            "x": 1380,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 1380,
+            "y": 23297,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_2gc9n72j51",
+          "from": {
+            "x": 2760,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 2760,
+            "y": 23297,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_sn24xm587x",
+          "from": {
+            "x": 4140,
+            "y": 21665,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 4140,
+            "y": 23297,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_iakqwude7w",
+          "from": {
+            "x": 1412,
+            "y": 2848,
+            "width": 1280,
+            "height": 2432
+          },
+          "to": {
+            "x": 1412,
+            "y": 4480,
+            "width": 1280,
+            "height": 2432
+          }
+        },
+        {
+          "id": "n_uwofwkjabf",
+          "from": {
+            "x": 2792,
+            "y": 2848,
+            "width": 1280,
+            "height": 1688
+          },
+          "to": {
+            "x": 2792,
+            "y": 4480,
+            "width": 1280,
+            "height": 1688
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_bxwj3aylen"
+      ],
+      "moved": [
+        {
+          "id": "n_5qtxbyaab2",
+          "from": {
+            "x": 0,
+            "y": 12,
+            "width": 8222,
+            "height": 7072
+          },
+          "to": {
+            "x": 0,
+            "y": 12,
+            "width": 9602,
+            "height": 7072
+          }
+        },
+        {
+          "id": "n_jffam0ghfx",
+          "from": {
+            "x": 6932,
+            "y": 116,
+            "width": 768,
+            "height": 1024
+          },
+          "to": {
+            "x": 8312,
+            "y": 116,
+            "width": 768,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_vckpjgzb8f",
+          "from": {
+            "x": 7800,
+            "y": 116,
+            "width": 390,
+            "height": 844
+          },
+          "to": {
+            "x": 9180,
+            "y": 116,
+            "width": 390,
+            "height": 844
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_vylfswvuag",
+        "n_o80yaslu0w",
+        "n_dfzck0bxak"
+      ],
+      "moved": [
+        {
+          "id": "n_jvl2cl3cto",
+          "from": {
+            "x": 0,
+            "y": 24234,
+            "width": 1600,
+            "height": 1100
+          },
+          "to": {
+            "x": 0,
+            "y": 24266,
+            "width": 1600,
+            "height": 1100
+          }
+        },
+        {
+          "id": "n_1h4qt7etfb",
+          "from": {
+            "x": 0,
+            "y": 20407,
+            "width": 11004,
+            "height": 2767
+          },
+          "to": {
+            "x": 0,
+            "y": 20439,
+            "width": 11004,
+            "height": 2767
+          }
+        },
+        {
+          "id": "n_0068q9tvc1",
+          "from": {
+            "x": 0,
+            "y": 17583,
+            "width": 12384,
+            "height": 2664
+          },
+          "to": {
+            "x": 0,
+            "y": 17583,
+            "width": 12384,
+            "height": 2696
+          }
+        },
+        {
+          "id": "n_tysq5ugady",
+          "from": {
+            "x": 32,
+            "y": 20511,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 32,
+            "y": 20543,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_9rwpk8wsxq",
+          "from": {
+            "x": 6932,
+            "y": 20511,
+            "width": 1280,
+            "height": 1811
+          },
+          "to": {
+            "x": 6932,
+            "y": 20543,
+            "width": 1280,
+            "height": 1811
+          }
+        },
+        {
+          "id": "n_hglhygwq9s",
+          "from": {
+            "x": 8312,
+            "y": 20511,
+            "width": 1280,
+            "height": 1819
+          },
+          "to": {
+            "x": 8312,
+            "y": 20543,
+            "width": 1280,
+            "height": 1819
+          }
+        },
+        {
+          "id": "n_5z5i8yloh9",
+          "from": {
+            "x": 9692,
+            "y": 20511,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 9692,
+            "y": 20543,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_l107357tld",
+          "from": {
+            "x": 1412,
+            "y": 20511,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 1412,
+            "y": 20543,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_f5vik8kgt6",
+          "from": {
+            "x": 2792,
+            "y": 20511,
+            "width": 1280,
+            "height": 1752
+          },
+          "to": {
+            "x": 2792,
+            "y": 20543,
+            "width": 1280,
+            "height": 1752
+          }
+        },
+        {
+          "id": "n_2yby5bmsn0",
+          "from": {
+            "x": 5552,
+            "y": 20511,
+            "width": 1280,
+            "height": 1774
+          },
+          "to": {
+            "x": 5552,
+            "y": 20543,
+            "width": 1280,
+            "height": 1774
+          }
+        },
+        {
+          "id": "n_zfajhjr3uo",
+          "from": {
+            "x": 4172,
+            "y": 20511,
+            "width": 1280,
+            "height": 2432
+          },
+          "to": {
+            "x": 4172,
+            "y": 20543,
+            "width": 1280,
+            "height": 2432
+          }
+        },
+        {
+          "id": "n_umzorgkbrf",
+          "from": {
+            "x": -32,
+            "y": 24041,
+            "width": 2724,
+            "height": 1266
+          },
+          "to": {
+            "x": -32,
+            "y": 24073,
+            "width": 2724,
+            "height": 1266
+          }
+        },
+        {
+          "id": "n_cy12wy5wkj",
+          "from": {
+            "x": 0,
+            "y": 24145,
+            "width": 1280,
+            "height": 1060
+          },
+          "to": {
+            "x": 0,
+            "y": 24177,
+            "width": 1280,
+            "height": 1060
+          }
+        },
+        {
+          "id": "n_329up0ql89",
+          "from": {
+            "x": 1380,
+            "y": 24145,
+            "width": 1280,
+            "height": 1032
+          },
+          "to": {
+            "x": 1380,
+            "y": 24177,
+            "width": 1280,
+            "height": 1032
+          }
+        },
+        {
+          "id": "n_7hwcct1aym",
+          "from": {
+            "x": 1621,
+            "y": 25462,
+            "width": 4104,
+            "height": 1184
+          },
+          "to": {
+            "x": 1621,
+            "y": 25494,
+            "width": 4104,
+            "height": 1184
+          }
+        },
+        {
+          "id": "n_exmly3jw3i",
+          "from": {
+            "x": 1653,
+            "y": 25566,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 1653,
+            "y": 25598,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_eejiadfxyb",
+          "from": {
+            "x": 3033,
+            "y": 25566,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 3033,
+            "y": 25598,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_dvsddcxwgz",
+          "from": {
+            "x": -1447,
+            "y": 25443,
+            "width": 1344,
+            "height": 1215
+          },
+          "to": {
+            "x": -1447,
+            "y": 25475,
+            "width": 1344,
+            "height": 1215
+          }
+        },
+        {
+          "id": "n_r7oitatavu",
+          "from": {
+            "x": 4413,
+            "y": 25566,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 4413,
+            "y": 25598,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_fizfyrxm52",
+          "from": {
+            "x": 120,
+            "y": 25547,
+            "width": 1280,
+            "height": 908
+          },
+          "to": {
+            "x": 120,
+            "y": 25579,
+            "width": 1280,
+            "height": 908
+          }
+        },
+        {
+          "id": "n_jya7975qn2",
+          "from": {
+            "x": 1348,
+            "y": 17398,
+            "width": 4136,
+            "height": 2708
+          },
+          "to": {
+            "x": 1348,
+            "y": 17398,
+            "width": 4136,
+            "height": 2849
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_qybl17mluy",
+        "n_2gc9n72j51",
+        "n_sn24xm587x"
+      ],
+      "moved": [
+        {
+          "id": "n_jya7975qn2",
+          "from": {
+            "x": 1348,
+            "y": 17398,
+            "width": 4104,
+            "height": 1076
+          },
+          "to": {
+            "x": 1348,
+            "y": 17398,
+            "width": 4136,
+            "height": 2708
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 5552,
+            "y": 17502,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 5584,
+            "y": 17502,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 6932,
+            "y": 17502,
+            "width": 1280,
+            "height": 1253
+          },
+          "to": {
+            "x": 6964,
+            "y": 17502,
+            "width": 1280,
+            "height": 1253
           }
         }
       ]

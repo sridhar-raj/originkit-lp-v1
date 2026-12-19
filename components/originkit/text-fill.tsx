@@ -1,12 +1,9 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
-import dynamic from "next/dynamic";
 import LightBloom from "@/components/originkit/ui/light-bloom";
 import AppWindow, { type View } from "@/components/originkit/ui/text-fill/app-window";
 import HeroTag from "@/components/originkit/ui/inbox-hero/hero-tag";
-// The invite popup (and its WebGL light) loads only once someone clicks Download.
-const InviteDialog = dynamic(() => import("@/components/originkit/ui/inbox-hero/invite-dialog"), { ssr: false });
 
 // The hero with a one-line caption over the app window: its views' names, the current one
 // filling from grey to white, letter by letter, while it plays. The window plays through its views on its own; pressing a name carries on from that view.
@@ -16,14 +13,44 @@ const InviteDialog = dynamic(() => import("@/components/originkit/ui/inbox-hero/
 const css = `
 .ihp{position:relative;overflow:clip;background:var(--bg)}
 .ihp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(90px,12%);z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 50%,var(--bg) 100%)}
-.ihp>.nav ul{margin-left:auto;align-items:center;gap:28px;font-size:14.5px;color:var(--ink-2)}
+/* The navbar: the same width as the page's content container (the hero's headline edge), whether
+   scrolled or not. At the top there's no background and no side padding: the brand sits flush with
+   the container's left edge, the Download button with its right. Once the page scrolls, a plain
+   solid panel forms at that same width and the items step in by its padding (transform only).
+   No glass, no shadows. Outer radius = the button's 8px + its 12px inset, so the corners nest. */
+.ihp>.nav{--px-l:18px;--px-r:12px;
+  inset:14px var(--gut) auto var(--gut);max-width:var(--wide);margin:0 auto;border-radius:20px;
+  background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ihp>.nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:#1a1a1b;border:1px solid #2a2a2d;opacity:0;transform:scale(1.025,1.12);
+  transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1)}
+.ihp>.nav.scrolled::before,.ihp>.nav.open::before{opacity:1;transform:none;transition-duration:.32s}
+.ihp>.nav .brand,.ihp>.nav ul li:last-child{transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.ihp>.nav.scrolled .brand{transform:translateX(var(--px-l))}
+.ihp>.nav.scrolled ul li:last-child{transform:translateX(calc(var(--px-r) * -1))}
+@media (prefers-reduced-motion:reduce){.ihp>.nav::before{transform:none}.ihp>.nav .brand,.ihp>.nav ul li:last-child{transition-duration:0s}}
+.ihp>.nav .wrap{height:58px;max-width:none;padding:0}
+.ihp>.nav ul{align-items:center;gap:28px;font-size:14.5px;color:#fff}
+/* on wide screens the links sit on the bar's true centre, the Download button at its right edge;
+   the list spans the bar, so only its items take the pointer and the brand stays clickable */
+@media (min-width:900.02px){
+  .ihp>.nav ul{position:absolute;inset:0;margin:0;justify-content:center;pointer-events:none}
+  .ihp>.nav ul li{pointer-events:auto}
+  .ihp>.nav ul li:last-child{position:absolute;right:0}
+}
+@media (hover:hover) and (pointer:fine){.ihp>.nav ul a:not(.btn):hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
 .ihp>.nav .btn{margin:0;height:34px;padding:0 14px;font-size:14px}
 .ihp>.nav .btn svg{width:14px;height:14px}
 .ihp-menu{display:none;margin-left:auto;width:38px;height:38px;border:1px solid var(--line-2);border-radius:var(--r-btn);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;place-items:center}
 .ihp-menu svg{width:18px;height:18px}
 @media (max-width:900px){
   .ihp-menu{display:grid}
-  .ihp>.nav ul{display:flex;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px var(--gut) 20px;background:var(--bg);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);border-bottom:1px solid var(--line);font-size:17px}
+  .ihp>.nav{inset:10px 10px auto 10px;max-width:none;border-radius:16px}
+  .ihp>.nav.scrolled .brand,.ihp>.nav.scrolled ul li:last-child{transform:none}
+  .ihp>.nav .wrap{height:54px;padding:0 8px 0 14px}
+  .ihp-menu{border-radius:8px}
+  .ihp>.nav ul{display:flex;position:absolute;left:-1px;right:-1px;top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:0;margin:0;padding:6px 18px 18px;
+    background:#1a1a1b;border:1px solid #2a2a2d;border-radius:16px;font-size:17px}
   .ihp>.nav ul li a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
   .ihp>.nav ul li:last-child a{display:flex;border:0;margin-top:16px;padding:0;justify-content:center;height:46px}
   .ihp>.nav:not(.open) ul{display:none}
@@ -35,8 +62,11 @@ const css = `
 .ihp h1{font:500 clamp(36px,4.5vw,60px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--ink)}
 .ihp-side{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
 .ihp-lede{max-width:48ch;font-size:17px;line-height:1.6;color:#fff;text-wrap:balance}
-.ihp-side .btn{margin-top:28px}
+.ihp-side .btn{margin-top:28px;background:#fcfcfc;color:#0e0e0f}
+.ihp-side .btn:hover{background:var(--btn-hover)}
 .ihp-side .btn-note{color:#fff}
+.ihp-note[data-for]{display:none}
+html[data-os="mac"] .ihp-note[data-for="mac"],html[data-os="windows"] .ihp-note[data-for="windows"],html[data-os="linux"] .ihp-note[data-for="linux"],html:is(:not([data-os]),[data-os="other"]) .ihp-note[data-for="other"]{display:block}
 
 /* The caption: the views' names on the window's left edge.
    Each button is 44px tall around its small word; the first one's padding hangs outside the edge. */
@@ -96,16 +126,15 @@ const css = `
 }
 @media (max-width:900px){.ihp-top{grid-template-columns:1fr;gap:28px}.ihp-side{text-align:left;align-items:flex-start}
   .ihp-in{padding-top:120px}}
-@media (max-width:620px){.ihp-frame{margin-top:16px;padding:6px 6px 0}}
+/* On a phone the outer corner is the window's corner plus the padding and the 1px border, so both curves share one centre. */
+@media (max-width:620px){.ihp-frame{--r-card:8px;--pad:4px;margin-top:16px;padding:var(--pad) var(--pad) 0;
+  border-top-left-radius:calc(var(--r-card) + var(--pad) + 1px);border-top-right-radius:calc(var(--r-card) + var(--pad) + 1px)}}
 `;
-
-const apple = (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.29-.88-2.3-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.23z"/></svg>
-);
 
 const HEAD = ["If you can imagine it,", "you can build it."];
 const LEDE = "A new way to design, build and publish high-quality marketing websites with AI.";
-const NOTE = "For Mac with Apple silicon";
+// One line per system: <html data-os> (the site's Cloudflare Worker says it) shows the visitor's own.
+const NOTES = [["mac", "For Mac with Apple silicon"], ["windows", "For Windows 10 and 11"], ["linux", "For Ubuntu and Debian"], ["other", "For Mac, Windows and Linux"]] as const;
 
 const VIEWS: { id: View; label: string; note: string }[] = [
   { id: "layers", label: "Layers", note: "Every page and section, beside the live preview." },
@@ -121,22 +150,32 @@ const FIRST_HOLD = 5000;
 
 export default function InboxHero() {
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
-  // The invite popup: mounted on the first Download click, then opened and closed. Other
-  // sections' Download buttons (the closing call to action) open it too.
-  const [invite, setInvite] = useState(false);
-  const [inviteLoaded, setInviteLoaded] = useState(false);
-  const openInvite = (e: MouseEvent) => {
-    e.preventDefault();
-    setOpen(false);
-    setInviteLoaded(true);
-    setInvite(true);
-  };
+  // The navbar's panel shows once the page has scrolled at all.
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const show = () => { setInviteLoaded(true); setInvite(true); };
-    window.addEventListener("originkit:invite", show);
-    return () => window.removeEventListener("originkit:invite", show);
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
   }, []);
+  const close = () => setOpen(false);
+  // The hero's Download gives the visitor's own system its file (/app/download), with the install guide over the page on
+  // Windows. With no file to give (a phone, OriginKit's preview) it glides down to the closing download section.
+  const toDownload = (e: MouseEvent) => {
+    const os = document.documentElement.dataset.os;
+    if (os && os !== "other") {
+      setOpen(false);
+      if (os === "windows") window.dispatchEvent(new Event("originkit:windows-guide"));
+      return;
+    }
+    const target = document.getElementById("join-silk") ?? document.querySelector(".sk");
+    setOpen(false);
+    if (!target) return;
+    e.preventDefault();
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    history.replaceState(null, "", "#join-silk");
+  };
   const [vi, setVi] = useState(0);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const fillRefs = useRef<(HTMLElement | null)[]>([]);
@@ -189,7 +228,7 @@ export default function InboxHero() {
   return (
     <section id="inbox" ref={rootRef} className="ihp">
       <style>{css}</style>
-      <nav className={`nav${open ? " open" : ""}`} aria-label="Main">
+      <nav className={`nav${open ? " open" : ""}${scrolled ? " scrolled" : ""}`} aria-label="Main">
         <div className="wrap wide">
           <a className="brand" href="#text-fill" aria-label="OriginKit home" onClick={close}>
             <img src="/originkit-logo.svg" alt="" width="26" height="25" />
@@ -204,7 +243,7 @@ export default function InboxHero() {
             <li><a href="#wall-c-magnetic-letters" onClick={close}>Showcase</a></li>
             <li><a href="#softer-more-dark" onClick={close}>Our system</a></li>
             <li><a href="https://discord.gg/kgGCR5b6gC" target="_blank" rel="noopener" onClick={close}>Join Discord</a></li>
-            <li><a className="btn" href="#join-silk" aria-haspopup="dialog" onClick={openInvite}>{apple}Download for Mac</a></li>
+            <li><a className="btn" href="/app/download" rel="nofollow" onClick={toDownload}>Download</a></li>
           </ul>
         </div>
       </nav>
@@ -256,15 +295,17 @@ export default function InboxHero() {
                 ))}
               </span>
             </p>
-            <a className="btn" href="#join-silk" aria-haspopup="dialog" onClick={openInvite}>{apple}Download for macOS</a>
-            <p className="btn-note ihp-note">
-              <span className="sr-only">{NOTE}</span>
-              <span aria-hidden="true">
-                {NOTE.split("").map((c, i) => (
-                  <span key={i} className="c" style={{ "--i": i } as CSSProperties}>{c}</span>
-                ))}
-              </span>
-            </p>
+            <a className="btn" href="/app/download" rel="nofollow" onClick={toDownload}>Download</a>
+            {NOTES.map(([os, note]) => (
+              <p key={os} className="btn-note ihp-note" data-for={os}>
+                <span className="sr-only">{note}</span>
+                <span aria-hidden="true">
+                  {note.split("").map((c, i) => (
+                    <span key={i} className="c" style={{ "--i": i } as CSSProperties}>{c}</span>
+                  ))}
+                </span>
+              </p>
+            ))}
           </div>
         </div>
 
@@ -294,7 +335,6 @@ export default function InboxHero() {
         </div>
       </div>
 
-      {inviteLoaded && <InviteDialog open={invite} onClose={() => setInvite(false)} />}
     </section>
   );
 }

@@ -25,7 +25,7 @@
   "pages": [
     {
       "seoTitle": "OriginKit LP V1 — Home 3",
-      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
+      "seoDescription": "OriginKit is a free app for Mac, Windows and Linux that designs, builds and publishes marketing websites with your own AI in one live session.",
       "id": "home",
       "path": "/",
       "title": "Home",
@@ -69,11 +69,11 @@
           "themeMatched": false
         }
       ],
-      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
+      "description": "OriginKit is a free app for Mac, Windows and Linux that designs, builds and publishes marketing websites with your own AI in one live session."
     },
     {
       "seoTitle": "Home 3 – OriginKit LP V1",
-      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
+      "seoDescription": "OriginKit is a free app for Mac, Windows and Linux that designs, builds and publishes marketing websites with your own AI in one live session.",
       "id": "8f9b5254-478a-44ab-ae82-604ebeb5b9ec",
       "path": "/home-3",
       "title": "Home 3",
@@ -117,7 +117,7 @@
           "themeMatched": true
         }
       ],
-      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
+      "description": "OriginKit is a free app for Mac, Windows and Linux that designs, builds and publishes marketing websites with your own AI in one live session."
     }
   ]
 }

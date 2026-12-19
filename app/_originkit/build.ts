@@ -1,5 +1,5 @@
 // OriginKit Builder's live blueprint of a first build's page (docs/agents/builds.md "The page as it's written"), drawn by
-// app/originkit-bridge.tsx in the build's copy while Claude writes it. The builder manages this file.
+// app/_originkit/bridge.tsx in the build's copy while Claude writes it. The builder manages this file.
 //
 // The page starts as a generic blueprint (a navbar, a hero, cards, a band) with Claude's cursor over it saying what it's
 // doing ("Thinking how to put these together", "Writing the hero"). The section Claude is writing pulses. When a section
@@ -29,6 +29,8 @@ export type BuildStatus = {
   readonly live?: ReadonlyArray<string>;
   /** An edit's: the section the send is about or last wrote, while `slug` (the one being written now) is null. */
   readonly about?: string | null;
+  /** The design is being reviewed (the builder's design jury): a scan walks the page's sections in turn meanwhile. */
+  readonly reviewing?: boolean;
 };
 
 /** The page's own timers and frames, which never wait on the motion gate (the bridge's). */
@@ -158,7 +160,6 @@ const STYLE = `
 [data-originkit-build] .ob-pill{position:absolute;left:18px;top:22px;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;border-radius:10px;background:#242426;color:#ebebeb;font:500 12px/16px InterVariable,Inter,-apple-system,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;box-shadow:inset 0 0 0 1px #404041,0 8px 20px rgb(0 0 0/.4);transition:top 180ms cubic-bezier(.22,1,.36,1)}
 [data-originkit-build] .ob-cursor.ob-flip .ob-pill{left:auto;right:8px}
 [data-originkit-build] .ob-cursor.ob-up .ob-pill,[data-originkit-build] .ob-cursor.ob-up[data-glyph] .ob-pill{top:-46px}
-html.ob-no-cursor,html.ob-no-cursor *{cursor:none!important}
 [data-originkit-build] .ob-cursor[data-glyph=ns] .ob-pill,[data-originkit-build] .ob-cursor[data-glyph=ew] .ob-pill,[data-originkit-build] .ob-cursor[data-glyph=nwse] .ob-pill,[data-originkit-build] .ob-cursor[data-glyph=nesw] .ob-pill,[data-originkit-build] .ob-cursor[data-glyph=move] .ob-pill{top:40px}
 [data-originkit-build] .ob-mark{flex:none;width:12px;height:12px;overflow:hidden;color:#ffad2f}
 [data-originkit-build] .ob-mark svg{display:block;fill:currentColor}
@@ -394,8 +395,7 @@ const makePlayer = (clock: BuildClock, mode: "build" | "edit", near: () => Eleme
     `<span class="ob-pill">${matrix()}<span class="ob-says"></span></span>`;
   root.append(cursor);
   document.body.append(root);
-  // One cursor over the page while Claude works: the founder's own pointer isn't drawn in it (it still scrolls).
-  document.documentElement.classList.add("ob-no-cursor");
+  // The founder's own pointer stays drawn beside Claude's cursor (5 Dec 2026: a tester lost it while a build ran).
   const says = cursor.querySelector(".ob-says") as HTMLSpanElement;
   const looping = [
     cursor.querySelector(".ob-strip")?.animate([{ transform: "translateX(0)" }, { transform: "translateX(-96px)" }], { duration: 1200, easing: "steps(8, end)", iterations: Infinity }),
@@ -824,7 +824,6 @@ const makePlayer = (clock: BuildClock, mode: "build" | "edit", near: () => Eleme
     glyph("pointer");
     cursor.classList.add("ob-done");
     say("Done");
-    document.documentElement.classList.remove("ob-no-cursor");
     await wait(clock, 1400);
     cursor.style.opacity = "0";
     observer?.disconnect();
@@ -1024,7 +1023,6 @@ const makePlayer = (clock: BuildClock, mode: "build" | "edit", near: () => Eleme
     finished: () => finished,
     stop: () => {
       stopped = true;
-      document.documentElement.classList.remove("ob-no-cursor");
       observer?.disconnect();
       clock.cancelFrame(layoutFrame);
       cancelLater(watching);

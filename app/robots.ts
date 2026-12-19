@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { ownRobots, readSeoSite, sitemapPages, siteUrl } from "./originkit-seo";
+import { ownRobots, readSeoSite, sitemapPages, siteUrl } from "./_originkit/seo";
 
 // OriginKit Builder manages this file: robots.txt lets every crawler in and, once the site has its address, points to
 // the sitemap; or says what Site settings' robots.txt says. Written once by a static build.

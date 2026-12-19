@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
   // /_next/* and the HMR socket, so its origin (not the builder's localhost:5173 or file://) is the one to allow.
   allowedDevOrigins: ["127.0.0.1"],
   redirects: async () => redirects(),
+  // Windows: Turbopack runs its PostCSS work on worker threads in next dev's own process. Its default starts a `node` for
+  // it, which there opens a console window on every CSS compile (next dev runs on the app's Electron, which has no
+  // console to lend it) and needs a Node installed. "force": Next turns plain workerThreads off on Node >= 24.13.1 for a
+  // worker-teardown crash with native add-ons such as fsevents, which is macOS-only (nodejs/node#65100).
+  ...(process.platform === "win32" ? { experimental: { turbopackPluginRuntimeStrategy: "forceWorkerThreads" as const } } : {}),
 };
 
 export default nextConfig;

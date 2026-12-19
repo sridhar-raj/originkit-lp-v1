@@ -6,7 +6,7 @@
 // of its last good DOM, static until it renders again) and the rest of the page goes on. The next edit renders it
 // afresh: Fast Refresh retries a boundary that failed, and a server section's new payload brings new children.
 // The builder's Motion panel replays a section's entrance by mounting it again (`originkit-replay` with its id, from
-// app/originkit-bridge.tsx): motion's initial → animate and whileInView only play from a fresh mount.
+// app/_originkit/bridge.tsx): motion's initial → animate and whileInView only play from a fresh mount.
 
 import { Component, Fragment, type ReactNode, createRef } from "react";
 

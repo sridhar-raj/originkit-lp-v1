@@ -7,9 +7,9 @@ import type { ReactNode } from "react";
 import { preload } from "react-dom";
 
 import site from "../site.json";
-import { OriginkitBridge } from "./originkit-bridge";
-import { MotionGate } from "./originkit-motion-gate";
-import { CALM_MOTION_CSS, calmMotion, googleTag, metaPixel, readSeoSite, siteDirection, siteLanguage } from "./originkit-seo";
+import { OriginkitBridge } from "./_originkit/bridge";
+import { MotionGate } from "./_originkit/motion-gate";
+import { CALM_MOTION_CSS, calmMotion, googleTag, metaPixel, readSeoSite, siteDirection, siteLanguage } from "./_originkit/seo";
 import { fontsHref } from "./theme.generated";
 import "./globals.css";
 
@@ -18,7 +18,7 @@ import "./globals.css";
 // app/theme.css, which puts the body on the theme's colours and font, then site.css, the site's own stylesheet (never
 // rewritten by the builder), last and in Tailwind's components layer: what it says wins over the theme, and the utility
 // classes on an element win over it. The site's language, direction and calm motion are its
-// Site settings (site.json's "settings", app/originkit-seo.ts), read per request.
+// Site settings (site.json's "settings", app/_originkit/seo.ts), read per request.
 
 // The site's visits, for the builder's Analytics: public/originkit-analytics.js, which the app writes once the site is in
 // its database. Only a production build (a published site) loads it, so the preview is never counted; none with Site
@@ -29,7 +29,7 @@ const countsVisits =
   readSeoSite().settings?.visits !== false;
 
 // Site settings' Google Analytics or Tag Manager and Meta Pixel, on a production build alone for the same reason. Each
-// ID is checked (originkit-seo.ts) before it's written into a script.
+// ID is checked (_originkit/seo.ts) before it's written into a script.
 const google = process.env.NODE_ENV === "production" ? googleTag(readSeoSite()) : undefined;
 const pixel = process.env.NODE_ENV === "production" ? metaPixel(readSeoSite()) : undefined;
 const tagManager = google?.startsWith("GTM-") === true;
@@ -109,6 +109,39 @@ const loadScripts = (scripts: ReadonlyArray<SiteScript>) => `(async () => {
   }
 })();`;
 
+// A published page's aria-hidden parts, out of the keyboard's way (issue #137): a decorative copy (a marquee's second
+// row, a duplicate for a loop) or a closed drawer hidden from screen readers but still holding links or buttons is
+// Lighthouse's "[aria-hidden] elements contain focusable descendants". Each focusable inside an aria-hidden="true"
+// subtree gets tabindex -1, and its own back once the subtree is shown again (a drawer opening), so nothing is lost.
+// Watches only aria-hidden changes and added elements, a pass at most every 50ms. A production build alone.
+const HIDDEN_FOCUS = `(() => {
+  const FOCUSABLE = 'a[href],area[href],button,input,select,textarea,iframe,summary,[contenteditable=""],[contenteditable="true"],[tabindex]';
+  const KEPT = "data-originkit-tabindex";
+  let due = false;
+  const pass = () => {
+    due = false;
+    for (const el of document.querySelectorAll('[aria-hidden="true"] :is(' + FOCUSABLE + ')')) {
+      if (el.hasAttribute(KEPT) || el.getAttribute("tabindex") === "-1") continue;
+      el.setAttribute(KEPT, el.getAttribute("tabindex") ?? "");
+      el.setAttribute("tabindex", "-1");
+    }
+    for (const el of document.querySelectorAll("[" + KEPT + "]")) {
+      if (el.closest('[aria-hidden="true"]')) continue;
+      const was = el.getAttribute(KEPT);
+      el.removeAttribute(KEPT);
+      if (was === "") el.removeAttribute("tabindex");
+      else el.setAttribute("tabindex", was);
+    }
+  };
+  const later = () => {
+    if (due) return;
+    due = true;
+    setTimeout(pass, 50);
+  };
+  pass();
+  new MutationObserver(later).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-hidden"] });
+})();`;
+
 export const metadata: Metadata = {
   title: site.name,
 };
@@ -170,6 +203,11 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         {pixel !== undefined && (
           <Script id="originkit-meta-pixel" strategy="afterInteractive">
             {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","${pixel}");fbq("track","PageView")`}
+          </Script>
+        )}
+        {process.env.NODE_ENV === "production" && (
+          <Script id="originkit-hidden-focus" strategy="afterInteractive">
+            {HIDDEN_FOCUS}
           </Script>
         )}
         {countsVisits && <Script src="/originkit-analytics.js" strategy="afterInteractive" />}

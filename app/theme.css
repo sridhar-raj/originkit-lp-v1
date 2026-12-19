@@ -31,6 +31,18 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+    scrollbar-color: rgb(128 128 128 / 0.55) transparent;
+  }
+  * {
+    scrollbar-width: thin;
+  }
+  @media (pointer: fine) {
+    body {
+      overflow-x: clip;
+    }
+  }
   body {
     background-color: var(--ok-background);
     color: var(--ok-foreground);
@@ -42,11 +54,53 @@
     }
   }
 }
-select:not([multiple]):not([size]):not(.appearance-none) {
-  appearance: none;
-  padding-inline-end: 2.5em;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - 1.2em) 50%, calc(100% - 0.9em) 50%;
-  background-size: 0.3em 0.3em, 0.3em 0.3em;
-  background-repeat: no-repeat;
+@supports not (appearance: base-select) {
+  select:not([multiple]):not([size]):not(.appearance-none) {
+    appearance: none;
+    padding-inline-end: 2.5em;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.2em) 50%, calc(100% - 0.9em) 50%;
+    background-size: 0.3em 0.3em, 0.3em 0.3em;
+    background-repeat: no-repeat;
+  }
+}
+@supports (appearance: base-select) {
+  select:not([multiple]):not([size]),
+  select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+  select:not([multiple]):not([size]):not(.appearance-none) {
+    padding-inline-end: 2.5em;
+  }
+  select.appearance-none::picker-icon {
+    display: none;
+  }
+  @layer base {
+    select:not([multiple]):not([size]) {
+      position: relative;
+    }
+    select:not([multiple]):not([size])::picker-icon {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 1em;
+      height: fit-content;
+      margin-block: auto;
+    }
+    select:not([multiple]):not([size])::picker(select) {
+      margin-block: 6px;
+      padding: 6px;
+      border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      border-radius: 10px;
+      color: inherit;
+      background: oklch(from currentColor clamp(0.2, (0.6 - l) * 1000, 0.99) calc(c * 0.1) h);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+    }
+    select:not([multiple]):not([size]) option {
+      padding: 0.5em 0.75em;
+      border-radius: 6px;
+    }
+    select:not([multiple]):not([size]) option:is(:hover, :focus-visible, :checked) {
+      background: color-mix(in srgb, currentColor 9%, transparent);
+    }
+  }
 }

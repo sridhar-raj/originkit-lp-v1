@@ -1,4 +1,4 @@
-import { iconSvg, readSeoSite } from "../originkit-seo";
+import { iconSvg, readSeoSite } from "../_originkit/seo";
 
 // OriginKit Builder manages this file: the site's icon when it has none of its own (public/icon.svg), its initial on
 // its accent colour.

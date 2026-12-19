@@ -3,7 +3,7 @@
 //
 // A page that loaded while a section threw stays on Next's error page after the file is fixed: Fast Refresh can't bring
 // back a tree that never mounted, only a reload does. Next runs this file before any of the app's code on every load,
-// broken or not (app/originkit-bridge.tsx, inside the app, never runs on such a load), so it is where the page says
+// broken or not (app/_originkit/bridge.tsx, inside the app, never runs on such a load), so it is where the page says
 // whether it is there: every half second, and to the builder whenever that changes,
 // { source: "originkit-site", type: "issues", count, broken, message? }: the overlay's issue count, whether the page's
 // <main> is gone (Next's error page instead), and the last error the page logged. The builder reloads the frame when its
@@ -12,7 +12,8 @@
 // In the frame Next's own overlay is hidden (its badge would sit on the founder's site and read as their bug): the
 // builder shows the count as its own pill, with Ask Claude to fix.
 
-import { startScreen } from "./app/originkit-screen";
+import { passBoardZoom } from "./app/_originkit/board-zoom";
+import { startScreen } from "./app/_originkit/screen";
 
 const overlayIssues = () => {
   // Next's dev overlay is a <nextjs-portal> with an open shadow root; its badge counts the page's issues.
@@ -36,9 +37,13 @@ if (process.env.NODE_ENV === "development" && window.parent !== window) {
   hide.textContent = "nextjs-portal{display:none!important}";
   document.head.append(hide);
 
-  // The screen the page is taken to be on (app/originkit-screen.ts), before any of it is drawn.
+  // The screen the page is taken to be on (app/_originkit/screen.ts), before any of it is drawn.
   const native = (window as { originkitMotion?: { native?: Partial<Parameters<typeof startScreen>[0]> } }).originkitMotion?.native;
   startScreen({ setInterval: native?.setInterval ?? window.setInterval.bind(window), setTimeout: native?.setTimeout ?? window.setTimeout.bind(window) });
+
+  // On the Canvas, a pinch or ⌘-scroll over the page is the board's zoom (app/_originkit/board-zoom.ts), on a page
+  // still loading or broken too.
+  passBoardZoom();
 
   // The last error the page threw, rejected or logged: what Next's overlay counts. And each different one since the
   // page was last clean: Next counts a client section's error twice (the server render's copy, "Runtime Error", beside
@@ -53,7 +58,7 @@ if (process.env.NODE_ENV === "development" && window.parent !== window) {
   };
   window.addEventListener("error", (event) => remember(event.error ?? event.message));
   window.addEventListener("unhandledrejection", (event) => remember(event.reason));
-  // What a section's KeepSection caught (app/originkit-section.tsx): Next logs it past the console.error below.
+  // What a section's KeepSection caught (app/_originkit/section.tsx): Next logs it past the console.error below.
   window.addEventListener("originkit-section-error", (event) => remember((event as CustomEvent).detail));
   const logError = console.error;
   console.error = (...args: Array<unknown>) => {
@@ -66,7 +71,10 @@ if (process.env.NODE_ENV === "development" && window.parent !== window) {
   let hadCounted = false;
   const report = () => {
     const counted = overlayIssues();
-    const broken = document.readyState !== "loading" && document.querySelector("main") === null && !notFound();
+    // Next's own "This page couldn't load" (`<html id="__next_error__">`, an error past every boundary) is broken however
+    // it's drawn, as an imported codebase's bridge reads it (apps/server/bridge/rules.ts; the app review, 9 Dec 2026).
+    const broken =
+      document.documentElement.id === "__next_error__" || (document.readyState !== "loading" && document.querySelector("main") === null && !notFound());
     // The overlay counts an error a moment after it's thrown, so what's remembered is forgotten only once the overlay
     // had counted and counts none again: not as the page's <main> comes back before the overlay has counted (a reload
     // onto a section that throws), which forgot the error just caught and left the count Next's and the error unnamed.

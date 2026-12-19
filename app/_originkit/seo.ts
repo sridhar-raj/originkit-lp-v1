@@ -21,12 +21,16 @@ export type SeoPage = {
   /** Site settings: what search results show when that isn't its description, and left out of the sitemap. */
   readonly seoDescription?: string;
   readonly sitemap?: boolean;
+  /** Left out of the published site, or behind a password of its own: never listed for search engines or AI answers. */
+  readonly hidden?: boolean;
+  readonly private?: boolean;
 };
 /** Site settings (site.json's "settings"), each optional: absent, the default. */
 export type SeoSettings = {
   readonly title?: string;
   readonly description?: string;
   readonly language?: string;
+  /** Layout direction: false keeps a right-to-left language's layout left to right; true or absent, turned round. */
   readonly rtl?: boolean;
   readonly calmMotion?: boolean;
   readonly favicon?: string;
@@ -190,10 +194,12 @@ export const siteLanguage = () => {
   return typeof html?.lang === "string" && LANGUAGE_TAG.test(html.lang) ? html.lang : "en";
 };
 
-/** Right to left: as Site settings say, else as the language is written (Arabic, Hebrew, Persian, Urdu…). */
+/**
+ * Right to left only for a language written that way (Arabic, Hebrew, Persian, Urdu…), unless Site settings' Layout
+ * direction is off (`rtl: false`); a left-to-right language is never turned round, as Framer's Reverse layout.
+ */
 export const siteDirection = (): "rtl" | undefined => {
-  const own = readSeoSite().settings?.rtl;
-  if (typeof own === "boolean") return own ? "rtl" : undefined;
+  if (readSeoSite().settings?.rtl === false) return undefined;
   return ["ar", "he", "fa", "ur", "ps", "sd", "ug", "yi", "dv", "ckb"].includes(siteLanguage().split("-")[0]!.toLowerCase()) ? "rtl" : undefined;
 };
 
@@ -207,8 +213,8 @@ export const CALM_MOTION_CSS =
 /** Whether a page is kept out of search engines: Site settings' Search engines, its own or the whole site's. */
 export const isHidden = (site: SeoSite, page: SeoPage) => site.settings?.noindex === true || page.noindex === true;
 
-/** The pages search engines are told about: every page not kept out of them. */
-export const indexedPages = (site: SeoSite) => site.pages.filter((page) => !isHidden(site, page));
+/** The pages search engines are told about: every page not kept out of them, published and open to everyone. */
+export const indexedPages = (site: SeoSite) => site.pages.filter((page) => !isHidden(site, page) && page.hidden !== true && page.private !== true);
 
 /** The pages the sitemap lists: those, but for the ones left out of it; none with the sitemap off. */
 export const sitemapPages = (site: SeoSite) => (site.settings?.sitemap === false ? [] : indexedPages(site).filter((page) => page.sitemap !== false));

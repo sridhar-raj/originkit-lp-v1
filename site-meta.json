@@ -12,9 +12,9 @@
       {
         "@type": "SoftwareApplication",
         "name": "OriginKit",
-        "operatingSystem": "macOS (Apple silicon)",
+        "operatingSystem": "macOS, Windows, Linux",
         "applicationCategory": "DesignApplication",
-        "description": "A Mac app that designs, builds and publishes a founder's landing page in one live session."
+        "description": "An app for Mac, Windows and Linux that designs, builds and publishes a founder's landing page in one live session."
       }
     ]
   }

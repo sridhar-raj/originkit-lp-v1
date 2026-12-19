@@ -10,8 +10,11 @@
 //                   outlined with it; picks: [{ instanceId, layer }], the elements a running chat send is about, outlined
 //                   once their picks are let go, and where Claude's cursor waits)
 //                 | { …, type: "navigate", path } (a page's path: "/", "/about")
-//                 | { …, type: "edit-mode", on, blocked, kind? } (blocked: { [instanceId]: why it can't be edited now };
-//                   kind "select" picks only, "edit" (the default) also types text over on a double-click or Enter)
+//                 | { …, type: "edit-mode", on, blocked, kind?, adding?, reviewMark? } (blocked: { [instanceId]: why it can't be edited now };
+//                   kind "select" picks only, "edit" (the default) also types text over on a double-click or Enter;
+//                   adding: listening clicks add picks; reviewMark: pen (a drag draws, Shift-drag an arrow) or select (a
+//                   press picks as Select's does; "arrow", an older builder's, draws arrows))
+//                   A drawing posts review-start { id }, then review-shot { id, data, ink } with a WebP and any marked element.
 //                 | { …, type: "text-revert" } (puts back the text of the last edit the builder couldn't keep)
 //                 | { …, type: "edit-picked" } (the Select bar's Edit text: the picked element's text becomes typeable)
 //                 | { …, type: "deselect" } (lets go of the picked elements)
@@ -26,7 +29,7 @@
 //                 | { …, type: "scroll-by", dx, dy } (the wheel over the builder's area layer, which covers this page)
 //                 | { …, type: "area-mode", on } (Ask about an area on: the capture's library and fonts load ahead)
 //                 | { …, type: "capture-area", id, rect, scale } (a PNG of the area drawn from the DOM, when the builder
-//                   can't capture its window: app/originkit-capture.ts, a stub without modern-screenshot)
+//                   can't capture its window: app/_originkit/capture.ts, a stub without modern-screenshot)
 //                 | { …, type: "working", sections, live? } (sections: { [instanceId]: what it says }: the sections a
 //                   theme match is restyling, veiled so a half-restyled one isn't taken for the result; those in live,
 //                   the ones Claude is writing, show as they're written with a ring and a corner tag instead)
@@ -34,17 +37,18 @@
 //                 | { …, type: "arrived", instanceIds, follow } (sections just put on the page: each is uncovered with a
 //                   short reveal once it renders; follow: Claude is building, so the page scrolls to it unless the visitor
 //                   scrolled in the last 4s; while a build's blueprint is drawn, its section takes the blueprint's place)
-//                 | { …, type: "build-status", says, slug, done, scale } (a first build's copy: what Claude is doing now,
+//                 | { …, type: "build-status", says, slug, done, scale, reviewing? } (a first build's copy: what Claude is doing now,
 //                   the section it's writing, whether the build ended, the frame's scale; the first one starts the
-//                   blueprint of app/originkit-build.ts over the page, which takes the arrivals from then on)
-//                 | { …, type: "claude-status", says, slug, about, done, scale } (a chat send changing the project's page:
-//                   what Claude is doing, the section it's writing now, else the one it's about or last wrote; Claude's cursor of app/originkit-build.ts shows each
-//                   part of the "working" live sections that changes, changing; done: the send ended)
+//                   blueprint of app/_originkit/build.ts over the page, which takes the arrivals from then on)
+//                 | { …, type: "claude-status", says, slug, about, done, scale, reviewing? } (a chat send changing the project's page:
+//                   what Claude is doing, the section it's writing now, else the one it's about or last wrote; Claude's cursor of app/_originkit/build.ts shows each
+//                   part of the "working" live sections that changes, changing; done: the send ended; reviewing, on
+//                   either: the design jury is reviewing the page, and generative.ts walks its sections with a scan)
 //                 | { …, type: "scroll-to-section", instanceId, bring?, follow? } (the builder's page plan and Layers: bring
 //                   that section into view; "show" only if it's out of it; follow: Claude is at work on it, so to the
 //                   middle of the screen when it's out of sight, unless the visitor scrolled in the last 4s)
 //                 | { …, type: "motion-replay", instanceId, remount } (the Motion panel's Replay: the section's entrance
-//                   again; remount when its motion is React's (motion's props), done by app/originkit-section.tsx)
+//                   again; remount when its motion is React's (motion's props), done by app/_originkit/section.tsx)
 //                 | { …, type: "slow-motion", on } (the Motion panel's 0.25×: the page's animations at a quarter speed)
 //                 | { …, type: "layers-watch", on } (the builder's Layers: while on, "layers" now and as the page changes)
 //                 | { …, type: "layer-show", layers, bring } (the layers picked there, [{ instanceId, id }]: outlined, and
@@ -53,15 +57,15 @@
 //                 | { …, type: "layer-marks", hidden, locked } (its eye and lock, [{ instanceId, id? }], no id the whole
 //                   section: hidden isn't shown in this frame, locked can't be picked in it; the code is never changed)
 //                 | { …, type: "pick-layers", layers, bring } (layers picked there while a tool picks: they're its picks)
-//                 | { …, type: "draw", on, fresh?, now? } (a Canvas design being built: each save's new parts appear one
+//                 | { …, type: "draw", on, fresh?, now?, plot? } (a Canvas design being built: each save's new parts appear one
 //                   after another, answered by "drawing"; fresh: its frame is still empty, so the next change draws all;
-//                   now: all of them at once)
+//                   now: all of them at once; plot: the builder plots them on its sheet first, so the first waits for it)
 //                 | { …, type: "motion-pause", paused, hold? } (no one is watching the preview: the page's frames, endless
 //                   animations and videos hold until it's false; public/originkit-motion.js, the page's motion gate,
 //                   which layout.tsx loads before the page's own code; hold, a Canvas frame's: its first seconds run a
 //                   frame a second at most before it freezes)
 //                 | { …, type: "screen", height } (how tall a screen the page takes its vh from, null the frame's own:
-//                   app/originkit-screen.ts listens, not this file)
+//                   app/_originkit/screen.ts listens, not this file)
 //                 | { …, type: "clear-selection" } (the builder used the selected text: the page's selection goes)
 //                 | { …, type: "replace-copy", text } (a rewrite tried on the selected words: written over them at once,
 //                   in place of the one tried before, only the text nodes' data changed, so React keeps its nodes;
@@ -72,18 +76,27 @@
 //                 | { …, type: "copy-revert" } (the code couldn't take it: the words put back)
 //                 | { …, type: "copy-settle" } (the code took it: the nodes the section's re-render leaves alone
 //                   are put back, see watchCopy)
+//                 | { …, type: "comment-pins", pins, mode, open, draft } (the page's comments: pins [{ id, section|null,
+//                   fx, fy, label, mark, tone, area?, picks?, own? }], drawn by app/_originkit/comments.ts, what an open one is
+//                   about outlined; mode: a click comments on an element, a drag on what it touches;
+//                   open: the pin whose card is open; draft: the new comment's pin while it's written)
 // Page → builder: { source: "originkit-site", type: "ready", path, design } (path: the page's path, on every load;
 //                   design: the Canvas design the page draws (/originkit-canvas/<id>), null on any other page, Next's 404
 //                   for a design the route doesn't know yet included)
 //                 | { …, type: "navigated", path } (a client navigation to another path: a link, or "navigate")
-//                 | { …, type: "drawing", design, marks } (the parts being drawn: { x, y, width, height, delay })
-//                 | { …, type: "design-size", design, width, height } (a Canvas design's page: how big what it draws is,
-//                   its scroll size in CSS px, on load and whenever it changes, settled for 400ms: the Canvas grows the
-//                   design's frame to show all of it)
-//                 | { …, type: "board-zoom", x, y, deltaY, deltaMode, pinch } (a Canvas frame's page, its address's
-//                   flag, or one a design is tried on, only: a pinch or ⌘-scroll over it, which zooms the board around
-//                   that point, in the page's viewport px, never this page; a plain scroll still scrolls the page)
+//                 | { …, type: "drawing", design, marks } (the parts being drawn: { x, y, width, height, delay, picture?,
+//                   kind, ink? }, kind as the sheet labels it, ink the box its words' letters take)
+//                 | { …, type: "design-size", design, width, height, drawn? } (a Canvas design's page: how big what it
+//                   draws is, its scroll size in CSS px, and `drawn` the height of the design's own content, on load and
+//                   whenever it changes, settled for 400ms: the Canvas grows the design's frame to show all of it, and
+//                   fits a copy of a page's section to its own height)
+//                 | { …, type: "board-zoom", x, y, deltaY, deltaMode, pinch } (posted by app/_originkit/board-zoom.ts,
+//                   not this file, which starts before the app: a Canvas frame's page, its address's flag, or one a
+//                   design is tried on, only: a pinch or ⌘-scroll over it, which zooms the board around that point, in
+//                   the page's viewport px, never this page; a plain scroll still scrolls the page)
 //                 | { …, type: "scrolled", y } (where the page is scrolled, after it settles; kept for a reload)
+//                 | { …, type: "active" } (a pointer move, pointer down, key, wheel or touch in the page, at most every 2s:
+//                   the builder's idle hold counts it as the person's input)
 //                 | { …, type: "cursor-done" } (after a claude-status with done: Claude's cursor has said Done and gone,
 //                   or there was none; the builder's settled reload waits for it)
 //                 | { …, type: "in-view", instanceId } (the section under the line a third of the way down the
@@ -110,33 +123,45 @@
 //                 | { …, type: "area-shot", id, data } (the answer to "capture-area": a PNG data URL, or null)
 //                 | { …, type: "shortcut", name } (pressed in the page, not in a field, the builder's keys: "ask-area" for A, an
 //                   area; "palette" for ⌘K, its command menu; "toggle-sidebar" for ⌘B, its Files sidebar; "toggle-chat" for ⌥⌘B, its Claude panel; "database" for ⌘⇧B, its Database view; "select" for S, its
-//                   Select tool; "edit" for T, its Edit tool; "full-preview" for
-//                   ⌘\, its full preview; "undo" for ⌘Z, which puts the copy popup's last change back, else the project's Undo; "redo" for ⌘⇧Z, the project's Redo; "escape" for
+//                   Select tool; "edit" for T, its Edit tool; "comment" for C, its comment mode; "comment-pins" for ⇧C,
+//                   its pins shown or hidden; "full-preview" for
+//                   ⌘\, its full preview; "preview" for ⌘P, its full preview too (a Canvas Preview's close); "undo" for ⌘Z, which puts the copy popup's last change back, else the project's Undo; "redo" for ⌘⇧Z, the project's Redo; "escape" for
 //                   Escape outside the Select tool, which leaves the full preview)
+//                 | { …, type: "arrow", key: "left" | "right" } (← or → with no modifier, outside a field and the Select
+//                   tool, that the page didn't take itself: a Canvas Preview's previous and next design)
 //                 | { …, type: "layers", sections } (while watched: [{ instanceId, layers }], what each section is made of,
 //                   each layer { id: its place under the section, "0.2.1"; kind: "frame" | "stack" | "text" | "link" |
 //                   "image" | "component"; name; children? })
 //                 | { …, type: "pick-drag", on } (a drag in Select or Edit began or ended: the box that picks)
-//                 | { …, type: "text-selected", instanceId, slug, tag, text, before, prefix, suffix, index, count, rect }
+//                 | { …, type: "text-selected", instanceId, slug, tag, text, before, prefix, suffix, index, count, rect,
+//                   locked? } (locked: in a section or layer locked in the Layers, so no rewrite is offered)
 //                   (text selected in a section outside the Select tool, once the pointer or key lets go, and again as the
 //                   page scrolls: text the selection, whitespace-normalised; before the text it sits in (its one text node,
 //                   else the element holding it all), prefix and suffix that text's raw parts around the selection, index
 //                   of count which of the section's texts reading `before` it is; rect in the page's viewport px)
 //                 | { …, type: "text-deselected" } (that selection is gone)
+//                 | { …, type: "comment-place", section|null, fx, fy, fw?, fh?, picks?, x, y } (a click or a drag in comment
+//                   mode: on a section, at fractions of its box, else the page's; picks: the elements it's about
+//                   [{ section, path, tag, text }]; x, y in the viewport px)
+//                 | { …, type: "comment-open", id, x, y } (a comment's pin pressed)
+//                 | { …, type: "comment-spot", id, spot|null } (where the open comment's pin is now, as the page moves)
 //                 (and { …, type: "issues", count, broken, message? } from instrumentation-client.ts, which runs even when
 //                 the page fails to load and this never mounts, and hides Next's dev overlay in the frame)
 // A reload (the builder reloads once Claude's work has ended) keeps the scroll position: the page says where it is
 // scrolled, and the builder sends that back once the reloaded page is ready.
 // Escape inside the page lets go of the picked elements, then ends the pick mode here.
 //
-// ponytail: the builder's Select and Annotate modes are gone; app/originkit-annotate.tsx (Agentation) is still generated
+// ponytail: the builder's Select and Annotate modes are gone; app/_originkit/annotate.tsx (Agentation) is still generated
 // and Agentation still installed, but nothing here mounts it. Delete both server-side once Annotate is surely not back.
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import { type BuildPlayer, type TextNode, makeBuildPlayer, makeEditPlayer, shownText, wordsUpTo } from "./originkit-build";
-import { captureArea, prepareCapture } from "./originkit-capture";
+import { type TextNode, shownText, wordsUpTo } from "./build";
+import { type GenerativePlayer, makeGenerativeEditPlayer } from "./generative";
+import { makeSheetBuildPlayer, plotLead, type SheetBuildPlayer } from "./sheet";
+import { captureArea, prepareCapture } from "./capture";
+import { type PagePin, type Picking, type PinDraft, startComments } from "./comments";
 
 const SECTION = "[data-section-id]";
 
@@ -160,7 +185,7 @@ const nativeFrames = () =>
   motionGate()?.native ?? { request: (callback: FrameRequestCallback) => requestAnimationFrame(callback), cancel: (id: number) => cancelAnimationFrame(id) };
 const later = (callback: () => void, ms?: number) => (motionGate()?.native.setTimeout ?? window.setTimeout)(callback, ms);
 const cancelLater = (id: number) => (motionGate()?.native.clearTimeout ?? window.clearTimeout)(id);
-/** The timers and frames Claude's cursor (app/originkit-build.ts) runs on: the browser's, never the gate's. */
+/** The timers and frames Claude's cursor (app/_originkit/build.ts) runs on: the browser's, never the gate's. */
 const playerClock = {
   later,
   cancelLater,
@@ -494,9 +519,188 @@ const post = (message: Record<string, unknown>) =>
   // The builder's own origin is file:// (opaque) in the app, so no target origin can name it; nothing here is secret.
   window.parent.postMessage({ source: "originkit-site", ...message }, "*");
 
+type InkPoint = { readonly x: number; readonly y: number };
+
+/** A closed loop can locate one element. Open strokes and overlapping candidates still go as a picture. */
+const circledElement = (points: ReadonlyArray<InkPoint>, pick: (target: Element | null) => Pickable | null): Pickable | null => {
+  const first = points[0];
+  const last = points.at(-1);
+  if (points.length < 8 || first === undefined || last === undefined) return null;
+  const left = Math.min(...points.map(({ x }) => x));
+  const right = Math.max(...points.map(({ x }) => x));
+  const top = Math.min(...points.map(({ y }) => y));
+  const bottom = Math.max(...points.map(({ y }) => y));
+  const width = right - left;
+  const height = bottom - top;
+  const span = Math.min(width, height);
+  if (span < 18 || Math.hypot(first.x - last.x, first.y - last.y) > Math.max(12, Math.min(48, span * 0.38))) return null;
+  const edges = points.map((point, index) => [point, points[(index + 1) % points.length]!] as const);
+  const area = Math.abs(edges.reduce((sum, [a, b]) => sum + a.x * b.y - a.y * b.x, 0)) / 2;
+  if (area < width * height * 0.25) return null;
+  const inside = (x: number, y: number) =>
+    edges.reduce((inLoop, [a, b]) => ((a.y > y) !== (b.y > y) && x < a.x + ((y - a.y) * (b.x - a.x)) / (b.y - a.y) ? !inLoop : inLoop), false);
+
+  const candidates = new Set<Pickable>();
+  for (const fy of [0.25, 0.5, 0.75]) {
+    for (const fx of [0.25, 0.5, 0.75]) {
+      const x = left + width * fx;
+      const y = top + height * fy;
+      if (!inside(x, y)) continue;
+      for (let found = pick(document.elementFromPoint(x, y)); found !== null; found = pick(found.parentElement)) candidates.add(found);
+    }
+  }
+  const ranked = [...candidates].flatMap((element) => {
+    const box = element.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0 || box.left < left - width * 0.08 || box.right > right + width * 0.08 ||
+        box.top < top - height * 0.08 || box.bottom > bottom + height * 0.08) return [];
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    if (!inside(x, y)) return [];
+    const offset = Math.hypot((x - left) / width - 0.5, (y - top) / height - 0.5);
+    return [{ element, score: (box.width * box.height) / (1 + offset * 4) }];
+  }).toSorted((a, b) => b.score - a.score);
+  const best = ranked[0];
+  if (best === undefined || best.score < area * 0.08) return null;
+  const ambiguous = ranked.slice(1).some(({ element, score }) =>
+    score >= best.score * 0.65 && !best.element.contains(element) && !element.contains(best.element));
+  return ambiguous ? null : best.element;
+};
+
+// Review ink lives in the preview's viewport coordinates, including when the builder scales the frame.
+// The trail is never part of a picture. Only a deliberate drag gets a clean DOM capture, plus its own ink.
+const reviewInk = (pick: (target: Element | null) => Pickable | null) => {
+  const layer = document.createElement("canvas");
+  layer.setAttribute("data-originkit-overlay", "");
+  layer.setAttribute("aria-hidden", "true");
+  Object.assign(layer.style, { position: "fixed", inset: "0", pointerEvents: "none", zIndex: "2147483647" });
+  const ctx = layer.getContext("2d")!;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let animation = 0;
+  let trail: Array<{ x: number; y: number; time: number }> = [];
+  let start: { x: number; y: number } | null = null;
+  let tip: { x: number; y: number } | undefined;
+  let points: InkPoint[] = [];
+  let arrow = false;
+  const clear = () => {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    trail = [];
+    start = null;
+    tip = undefined;
+    points = [];
+    ctx.clearRect(0, 0, layer.width, layer.height);
+    layer.remove();
+  };
+  const mount = () => {
+    if (!layer.isConnected) document.body.append(layer);
+    if (layer.width !== innerWidth || layer.height !== innerHeight) {
+      layer.width = innerWidth;
+      layer.height = innerHeight;
+    }
+    ctx.lineCap = ctx.lineJoin = "round";
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 4;
+  };
+  const fade = () => {
+    const now = performance.now();
+    trail = trail.filter((point) => now - point.time < 240);
+    ctx.clearRect(0, 0, layer.width, layer.height);
+    for (let i = 1; i < trail.length; i++) {
+      const a = trail[i - 1]!;
+      const b = trail[i]!;
+      ctx.globalAlpha = 1 - (now - a.time) / 240;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    animation = trail.length > 0 ? requestAnimationFrame(fade) : 0;
+  };
+  return {
+    clear,
+    get drawing() {
+      return start !== null;
+    },
+    hover(event: PointerEvent) {
+      if (reduced.matches || event.buttons !== 0) return;
+      mount();
+      trail.push({ x: event.clientX, y: event.clientY, time: performance.now() });
+      if (!animation) animation = requestAnimationFrame(fade);
+    },
+    draw(from: { x: number; y: number }, event: PointerEvent, useArrow: boolean) {
+      if (start === null) {
+        clear();
+        mount();
+        ctx.clearRect(0, 0, layer.width, layer.height);
+        start = from;
+        arrow = useArrow || event.shiftKey;
+        if (!arrow) points.push(from);
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+      }
+      const x = event.clientX;
+      const y = event.clientY;
+      if (arrow) {
+        tip = { x, y };
+        ctx.clearRect(0, 0, layer.width, layer.height);
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(x, y);
+        const angle = Math.atan2(y - from.y, x - from.x);
+        const head = Math.min(16, Math.hypot(y - from.y, x - from.x) * 0.6);
+        for (const side of [-1, 1]) {
+          ctx.moveTo(x, y);
+          ctx.lineTo(x - Math.cos(angle + side * 0.49) * head, y - Math.sin(angle + side * 0.49) * head);
+        }
+      } else {
+        // Bound the stored stroke while keeping its latest point for the closure check.
+        points[Math.min(points.length, 1023)] = { x, y };
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (!arrow) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+      }
+    },
+    async finish(released: InkPoint) {
+      const id = crypto.randomUUID();
+      const aim = tip ?? released;
+      const target = arrow
+        ? pick(document.elementFromPoint(aim.x, aim.y))
+        : circledElement([...points, released], pick);
+      const ink = { kind: arrow ? "arrow" : "pen", ...(target === null ? {} : { target: briefOf(target) }) };
+      post({ type: "review-start", id });
+      const { width, height } = layer;
+      const scale = Math.min(1, 1600 / Math.max(width, height));
+      const picture = document.createElement("canvas");
+      picture.width = Math.round(width * scale);
+      picture.height = Math.round(height * scale);
+      const output = picture.getContext("2d")!;
+      output.drawImage(layer, 0, 0, picture.width, picture.height);
+      clear();
+      try {
+        const url = await captureArea?.({ x: 0, y: 0, width, height }, scale);
+        if (!url) throw new Error("No preview capture");
+        const page = new Image();
+        page.src = url;
+        await page.decode();
+        output.globalCompositeOperation = "destination-over";
+        output.drawImage(page, 0, 0, picture.width, picture.height);
+        post({ type: "review-shot", id, data: picture.toDataURL("image/webp", 0.92), ink });
+      } catch {
+        post({ type: "review-shot", id, data: null });
+      }
+    },
+  };
+};
+
 // A canvas design Claude is building ("draw"): as its file is saved, the parts that are new appear one after another and
 // the builder is told where, so it can outline them. Only animations: the page's markup and styles are never touched.
 const DRAWN_WHOLE = "img,svg,video,canvas,button,input,textarea,select,iframe";
+// Pictures: the builder fills their place while they wait (a hatch and a picture's glyph), not an empty outline.
+const DRAWN_PICTURES = "img,picture,video,canvas";
 const MAX_PARTS = 40;
 // Each part waits while the builder's outline draws round it (the builder's PART_DRAW).
 const DRAW_LEAD_MS = 240;
@@ -539,13 +743,50 @@ const newParts = (parts: ReadonlyArray<Part>, seen: ReadonlyMap<string, number>)
   return { fresh, counted };
 };
 
-/** Uncovers the parts one after another, and tells the builder where each is and when. */
-const drawParts = (parts: ReadonlyArray<Part>, design: string): ReadonlyArray<Animation> => {
+/** All of an element's words' ink: each line as the band of its letters (the builder hatches it on its sheet). */
+const inkOf = (element: Element) => {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  let ink: { left: number; top: number; right: number; bottom: number } | null = null;
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if ((node.textContent ?? "").trim() === "") continue;
+    range.selectNodeContents(node);
+    for (const rect of range.getClientRects()) {
+      if (rect.width < 1 || rect.height < 1) continue;
+      const top = rect.top + rect.height * 0.22;
+      const bottom = rect.bottom - rect.height * 0.22;
+      ink = ink === null ? { left: rect.left, top, right: rect.right, bottom } : { left: Math.min(ink.left, rect.left), top: Math.min(ink.top, top), right: Math.max(ink.right, rect.right), bottom: Math.max(ink.bottom, bottom) };
+    }
+  }
+  return ink === null ? undefined : { x: ink.left, y: ink.top, width: ink.right - ink.left, height: ink.bottom - ink.top };
+};
+
+/** What a part is, as the builder's sheet labels it ("copy 02", "picture"): its marks are drawn by it. */
+const kindOf = (element: Element, width: number, height: number) => {
+  const style = window.getComputedStyle(element);
+  if (element.matches(DRAWN_PICTURES) || style.backgroundImage.includes("url(")) return width < 40 || height < 24 ? "icon" : "picture";
+  if (element.matches("svg")) return "icon";
+  if (element.matches("a, button") && element.closest("nav, header") !== null) return "nav";
+  if (element.matches("button, [role=button]") || (element.matches("a") && style.backgroundColor !== "rgba(0, 0, 0, 0)")) return "button";
+  if (element.matches("a")) return "link";
+  if (element.matches("h1")) return "title";
+  if (element.matches("h2, h3, h4, h5, h6")) return "heading";
+  const words = [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? "").trim() !== "");
+  if (words) return element.matches("figcaption, small") || Number.parseFloat(style.fontSize) < 13 ? "note" : "copy";
+  return "box";
+};
+
+/**
+ * Uncovers the parts one after another, and tells the builder where each is and when. `plot`: the builder plots them on
+ * its sheet first, so the first waits until that's done (app/_originkit/sheet.ts' `plotLead`).
+ */
+const drawParts = (parts: ReadonlyArray<Part>, design: string, plot: boolean): ReadonlyArray<Animation> => {
   if (parts.length === 0) return [];
   const animations: Array<Animation> = [];
   const step = Math.min(240, Math.max(70, 3200 / parts.length));
+  const lead = plot ? plotLead(parts.length) : 0;
   const marks = parts.map((part, index) => {
-    const delay = Math.round(index * step);
+    const delay = Math.round(lead + index * step);
     const { x, y, width, height } = part.element.getBoundingClientRect();
     if (!reducedMotion()) {
       animations.push(
@@ -557,14 +798,17 @@ const drawParts = (parts: ReadonlyArray<Part>, design: string): ReadonlyArray<An
         }),
       );
     }
-    return { x, y, width, height, delay };
+    const kind = kindOf(part.element, width, height);
+    const picture = kind === "picture" || kind === "icon";
+    const ink = picture || kind === "box" ? undefined : inkOf(part.element);
+    return { x, y, width, height, delay, ...(picture ? { picture } : {}), kind, ...(ink === undefined ? {} : { ink }) };
   });
   post({ type: "drawing", design, marks });
   return animations;
 };
 
 /** Watches the design while it's built; `stop` ends it. */
-const watchDrawing = () => {
+const watchDrawing = (plot: () => boolean) => {
   const first = designRoot();
   let seen: ReadonlyMap<string, number> = newParts(first === null ? [] : partsOf(first), new Map()).counted;
   let covered = false;
@@ -579,7 +823,7 @@ const watchDrawing = () => {
     seen = counted;
     if (!everything && fresh.length === 0) return;
     // The builder's frame was empty until now: all of it is new to whoever's watching.
-    playing = [...playing.filter((animation) => animation.playState !== "finished"), ...drawParts(everything || covered ? parts : fresh, id)];
+    playing = [...playing.filter((animation) => animation.playState !== "finished"), ...drawParts(everything || covered ? parts : fresh, id, plot())];
     covered = false;
   };
   const watch = new MutationObserver(() => {
@@ -1160,12 +1404,25 @@ const describe = (element: Pickable, others: ReadonlyArray<Pickable>) => {
   };
 };
 
+/** What comment mode takes: as Select does, with the element's place for the builder to keep (none too deep to name). */
+const COMMENT_PICKING: Picking = {
+  at: elementAt,
+  within: elementsIn,
+  brief: (element) => {
+    if (!(element instanceof HTMLElement || element instanceof SVGElement)) return undefined;
+    const section = element.closest<HTMLElement>(SECTION)?.dataset.sectionId;
+    const path = layerIdOf(element);
+    if (section === undefined || path === undefined || path.length > 256) return undefined;
+    return { section, path, tag: element.tagName.toLowerCase().slice(0, 32), text: briefOf(element).text.trim().slice(0, 200) };
+  },
+};
+
 // Classes scripts add as an element scrolls into view; the Motion panel's Replay takes them off and puts them back.
 const REVEAL_CLASS = /^(?:in-?view|is-in-?view|is-visible|visible|revealed|is-revealed|is-shown|aos-animate|animated)$/;
 
 /**
  * Plays a section's entrance again (the Motion panel's Replay). Motion that React drives (motion's initial / animate /
- * whileInView) only plays again from a fresh mount, which app/originkit-section.tsx does on `originkit-replay`. The
+ * whileInView) only plays again from a fresh mount, which app/_originkit/section.tsx does on `originkit-replay`. The
  * rest restarts in place: CSS animations by taking their name off and back (finished ones too), Web Animations by
  * cancel and play, and classes a script added on scroll (`in-view`…) off without a transition and back, so the
  * transition they start runs again. A remount isn't used for those: it would drop the classes a page script added.
@@ -1275,7 +1532,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
 
   useEffect(() => {
     if (window.parent === window) return;
-    // React has the page: originkit-screen.ts may hold its inline styles.
+    // React has the page: screen.ts may hold its inline styles.
     window.dispatchEvent(new Event("originkit-hydrated"));
 
     const selected = makeBox();
@@ -1291,16 +1548,13 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     // The elements a running chat send is about (the Select bar's send), by section and layer, each with its outline.
     let asked: ReadonlyArray<{ readonly instanceId: string; readonly id: string }> = [];
     const askedBoxes: Array<Box> = [];
-    const askedElement = () => {
-      for (const { instanceId, id } of asked) {
-        const element = layerElement(instanceId, id);
-        if (element !== null) return element;
-      }
-      return null;
-    };
     let editing = false;
     // Edit (the default) types text over; Select only picks.
     let typable = true;
+    // The builder's Select bar listening (edit-mode's `adding`): a plain click adds to the picks.
+    let adding = false;
+    let ink: ReturnType<typeof reviewInk> | undefined;
+    let reviewArrow = false;
     let blocked: Readonly<Record<string, string>> = {};
     let editHovered: Pickable | null = null;
     // The last element picked, and with Shift-click the others, in the order they were picked.
@@ -1316,8 +1570,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     let committed: Typing | null = null;
     let working: Readonly<Record<string, string>> = {};
     let live = new Set<string>();
-    // Claude's cursor while a chat send changes the page (app/originkit-build.ts's edit player), from "claude-status".
-    let claudeCursor: BuildPlayer | null = null;
+    // Claude's cursor while a chat send changes the page (app/_originkit/build.ts's edit player), from "claude-status".
+    let claudeCursor: GenerativePlayer | null = null;
     let scrollTimer = 0;
     // The section the builder was last told is in view, and the frame that checks it again.
     let inView: string | null | undefined = undefined;
@@ -1370,6 +1624,12 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       return element === null || isLocked(element) ? null : element;
     };
     const pickablesIn = (area: Area) => elementsIn(area).filter((element) => !isLocked(element));
+    /** Whether a selection's words reach into anything locked: its ends' elements, or what holds both. */
+    const copyLocked = (range: Range) =>
+      [range.startContainer, range.endContainer, range.commonAncestorContainer].some((node) => {
+        const element = node instanceof Element ? node : node.parentElement;
+        return element !== null && isLocked(element);
+      });
     /**
      * What's locked under a tool's pointer, whole (the section, or the locked layer holding the element), outlined in
      * grey and tagged Locked, so a press that picks nothing says why (3 Dec 2026: a lock showed no sign of itself).
@@ -1446,7 +1706,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     let copyFrame = 0;
     // The selection last told (its ends kept apart from any Range, which a write to its text would collapse), the
     // rewrite being tried on it, and the one kept, being written into the code.
-    let copyTold: { readonly ends: readonly [Text, number, Text, number]; readonly message: { readonly rect: { readonly x: number } } } | null = null;
+    let copyTold: { readonly ends: readonly [Text, number, Text, number]; readonly message: { readonly rect: { readonly x: number }; readonly locked?: boolean } } | null = null;
     let copyTrial: { readonly watch: ReturnType<typeof watchCopy>; readonly shown: ReturnType<typeof writeOver>[number] } | null = null;
     let copyWatch: ReturnType<typeof watchCopy> | null = null;
     const dropTrial = () => {
@@ -1495,7 +1755,10 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         if (window.getSelection()?.isCollapsed ?? true) return;
         dropTrial();
       }
-      const copy = selectedCopy();
+      const found = selectedCopy();
+      // Words in a section or layer locked in the Layers are said as locked: the popup offers asking about them and
+      // Explain, never a rewrite (the app review, 9 Dec 2026: a locked hero's headline still offered its rewrites).
+      const copy = found !== null && copyLocked(found.range) ? { ...found, message: { ...found.message, locked: true } } : found;
       if (copy === null) {
         if (copyShown) post({ type: "text-deselected" });
         copyShown = false;
@@ -1805,6 +2068,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         post({ type: "text-deselected" });
       }
       if (!on) {
+        ink?.clear();
+        ink = undefined;
         endTyping(false);
         editHovered = null;
         lockedHovered = null;
@@ -1819,10 +2084,13 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       redraw();
     };
 
-    // A design being built on the Canvas (`watchDrawing`).
+    // A design being built on the Canvas (`watchDrawing`); `plotting`: the builder plots each save's parts first.
     let drawing: ReturnType<typeof watchDrawing> | null = null;
-    // A first build's blueprint (app/originkit-build.ts), from the builder's first build-status; never with reduced motion.
-    let building: BuildPlayer | null = null;
+    let plotting = false;
+    // A first build's drawing sheet (app/_originkit/sheet.ts), from the builder's first build-status; never with reduced motion.
+    let building: SheetBuildPlayer | null = null;
+    // Comments' pins (app/_originkit/comments.ts), started by the first "comment-pins".
+    let comments: ReturnType<typeof startComments> | null = null;
     const onMessage = (event: MessageEvent) => {
       if (event.source !== window.parent) return;
       const data: unknown = event.data;
@@ -1832,6 +2100,21 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         const reasons = "blocked" in data ? asRecord(data.blocked) : {};
         blocked = Object.fromEntries(Object.entries(reasons).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
         typable = !("kind" in data && data.kind === "select");
+        const listening = data.on && "adding" in data && data.adding === true;
+        const mark = "reviewMark" in data ? data.reviewMark : undefined;
+        reviewArrow = mark === "arrow";
+        // Review's Select draws nothing: a press picks and a drag boxes, listening or not.
+        if (data.on && mark !== "select" && (listening || mark === "pen" || reviewArrow)) {
+          ink ??= reviewInk(pickableAt);
+        } else if (ink) {
+          if (ink.drawing) {
+            skipClick = true;
+            stopDrag();
+          }
+          ink.clear();
+          ink = undefined;
+        }
+        adding = listening;
         if (!typable) endTyping(true);
         if (data.on !== editing) setEditing(data.on);
         // A section that just became blocked can't be typed in any more.
@@ -1842,7 +2125,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
           drawing?.stop();
           drawing = null;
         } else {
-          drawing ??= watchDrawing();
+          plotting = "plot" in data && data.plot === true;
+          drawing ??= watchDrawing(() => plotting);
           if ("fresh" in data && data.fresh === true) drawing.cover();
           if ("now" in data && data.now === true) drawing.drawAll();
         }
@@ -1855,7 +2139,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         dropTrial();
         window.getSelection()?.removeAllRanges();
       }
-      if (data.type === "replace-copy" && "text" in data && typeof data.text === "string") tryCopy(data.text.slice(0, 2000));
+      // Never over locked words (`copyLocked`): the popup offers no rewrite there, and this keeps it so.
+      if (data.type === "replace-copy" && "text" in data && typeof data.text === "string" && copyTold?.message.locked !== true) tryCopy(data.text.slice(0, 2000));
       if (data.type === "copy-untry") dropTrial();
       if (data.type === "copy-keep" && copyTrial !== null) {
         copyWatch?.settle();
@@ -1969,9 +2254,10 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
           slug: "slug" in data && typeof data.slug === "string" ? data.slug : null,
           done: data.done,
           scale: "scale" in data && typeof data.scale === "number" && data.scale > 0 ? data.scale : 1,
+          reviewing: "reviewing" in data && data.reviewing === true,
         };
         // A build that ended before the page was there has nothing left to draw.
-        if (building === null && !status.done) building = makeBuildPlayer(playerClock);
+        if (building === null && !status.done) building = makeSheetBuildPlayer(playerClock);
         building?.status(status);
       }
       if (
@@ -1989,6 +2275,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
           scale: "scale" in data && typeof data.scale === "number" && data.scale > 0 ? data.scale : 1,
           live: [...live],
           about: "about" in data && typeof data.about === "string" ? data.about : null,
+          reviewing: "reviewing" in data && data.reviewing === true,
         };
         // A send after one whose Done has gone gets a cursor of its own.
         if (claudeCursor?.finished() === true && !status.done) {
@@ -1997,10 +2284,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         }
         // It waits by what the founder picked: an element, else the section they selected.
         if (claudeCursor === null && !status.done) {
-          claudeCursor = makeEditPlayer(
-            playerClock,
-            () => picked ?? askedElement() ?? (highlightId === null ? null : document.querySelector(`[data-section-id="${CSS.escape(highlightId)}"]`)),
-          );
+          claudeCursor = makeGenerativeEditPlayer(playerClock);
         }
         claudeCursor?.status(status);
         redraw();
@@ -2037,6 +2321,15 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         replaySection(data.instanceId, "remount" in data && data.remount === true);
       }
       if (data.type === "slow-motion" && "on" in data && typeof data.on === "boolean") setSlowMotion(data.on);
+      if (data.type === "comment-pins" && "pins" in data && Array.isArray(data.pins)) {
+        const pins = data.pins.filter(
+          (pin: unknown): pin is PagePin =>
+            typeof pin === "object" && pin !== null && "id" in pin && typeof pin.id === "string" && "fx" in pin && typeof pin.fx === "number" && "fy" in pin && typeof pin.fy === "number",
+        );
+        const draft = "draft" in data && typeof data.draft === "object" && data.draft !== null ? (data.draft as PinDraft) : null;
+        comments ??= startComments(post, layerElement, COMMENT_PICKING);
+        comments.set({ pins, mode: "mode" in data && data.mode === true, open: "open" in data && typeof data.open === "string" ? data.open : null, draft });
+      }
       if (data.type === "motion-pause" && "paused" in data && typeof data.paused === "boolean") {
         motionGate()?.setPaused(data.paused, "hold" in data && data.hold === true);
       }
@@ -2113,6 +2406,10 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
 
     // Where the page is, once scrolling stops, for the builder to bring back after a reload.
     const onScroll = () => {
+      if (ink?.drawing) {
+        skipClick = true;
+        stopDrag();
+      }
       // A selection the builder shows a popup by moves with the page.
       if (copyShown && copyFrame === 0) {
         copyFrame = nativeFrames().request(() => {
@@ -2161,6 +2458,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     const inTyping = (target: EventTarget | null) => typing !== null && target instanceof Node && typing.element.contains(target);
 
     const onPointerMove = (event: PointerEvent) => {
+      if (editing && adding && press === null) ink?.hover(event);
       if (editing && press !== null && !dragging && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= DRAG_PX) {
         dragging = true;
         editHovered = null;
@@ -2176,8 +2474,9 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         }
       }
       // Let go somewhere the page never heard of: the drag ends where it was.
-      if (dragging && (event.buttons & 1) === 0) return finishDrag(event.shiftKey);
+      if (dragging && (event.buttons & 1) === 0) return finishDrag(event);
       if (dragging && press !== null) {
+        if (ink) return ink.draw(press, event, reviewArrow);
         const x = Math.max(0, Math.min(event.clientX, window.innerWidth));
         const y = Math.max(0, Math.min(event.clientY, window.innerHeight));
         dragArea = { left: Math.min(press.x, x), top: Math.min(press.y, y), right: Math.max(press.x, x), bottom: Math.max(press.y, y) };
@@ -2210,12 +2509,15 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     // A drag in Select or Edit ends: what the box touches is picked (Shift adds it to the picks), and the click the drag
     // makes doesn't pick. The pointer taken away (pointercancel) picks nothing.
     const endDrag = (event: PointerEvent) => {
-      if (event.type === "pointerup") return finishDrag(event.shiftKey);
+      if (event.type === "pointerup") return finishDrag(event);
       if (event.type === "pointercancel") stopDrag();
     };
-    const finishDrag = (add: boolean) => {
-      if (dragging && dragArea !== null) {
-        const had = add ? [...others, ...(picked === null ? [] : [picked])] : [];
+    const finishDrag = (event: PointerEvent) => {
+      if (ink?.drawing) {
+        skipClick = true;
+        void ink.finish({ x: event.clientX, y: event.clientY });
+      } else if (dragging && dragArea !== null) {
+        const had = event.shiftKey ? [...others, ...(picked === null ? [] : [picked])] : [];
         endTyping(true);
         pickAll([...had, ...pickablesIn(dragArea).filter((element) => !had.includes(element))].slice(0, MAX_DRAG_PICKS));
         skipClick = true;
@@ -2223,6 +2525,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       stopDrag();
     };
     const stopDrag = () => {
+      if (ink?.drawing) ink.clear();
       if (dragging) post({ type: "pick-drag", on: false });
       dragBox.frame.style.display = "none";
       dragArea = null;
@@ -2232,8 +2535,10 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     };
 
     // Capture on window runs before the page's own handlers, so a link or button inside a section doesn't act.
+    // Comments' own layer (comments.ts: its pins) takes its presses itself, picking or not.
+    const onComments = (target: EventTarget | null) => target instanceof Element && target.closest("[data-originkit-comments]") !== null;
     const swallow = (event: Event) => {
-      if (!editing || inTyping(event.target)) return;
+      if (!editing || inTyping(event.target) || onComments(event.target)) return;
       event.preventDefault();
       event.stopPropagation();
       if (event.type === "pointerdown" && event instanceof PointerEvent && event.button === 0) {
@@ -2244,7 +2549,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (event instanceof PointerEvent) endDrag(event);
     };
     const onClick = (event: MouseEvent) => {
-      if (!editing || inTyping(event.target)) return;
+      if (!editing || inTyping(event.target) || onComments(event.target)) return;
       swallow(event);
       if (skipClick) {
         skipClick = false;
@@ -2252,12 +2557,13 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       }
       endTyping(true);
       const element = pickableAt(event.target);
-      // Shift-click adds to the picks or takes one off; a plain click (or one on nothing) starts over.
-      if (event.shiftKey && element !== null) togglePick(element);
-      else pick(element);
+      // Shift-click adds to the picks or takes one off; a plain click (or one on nothing) starts over. While the
+      // builder listens (talk and point), every click adds as Shift-click does, and one on nothing lets nothing go.
+      if ((event.shiftKey || adding) && element !== null) togglePick(element);
+      else if (!adding) pick(element);
     };
     const onDoubleClick = (event: MouseEvent) => {
-      if (!editing || inTyping(event.target)) return;
+      if (!editing || inTyping(event.target) || onComments(event.target)) return;
       swallow(event);
       const element = pickableAt(event.target);
       if (element !== null && !event.shiftKey) startTyping(element);
@@ -2298,6 +2604,12 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         post({ type: "shortcut", name: "full-preview" });
         return;
       }
+      // ⌘P by the letter: the builder's preview key (the full preview; a Canvas Preview closes), never the page's print.
+      if (command && event.key.toLowerCase() === "p" && !event.shiftKey) {
+        event.preventDefault();
+        post({ type: "shortcut", name: "preview" });
+        return;
+      }
       // ⌘Z / ⌘⇧Z by the letter, as the system's undo is: the builder's Undo (the copy popup's last change first) and
       // Redo. Never in a field of the page or text being typed over, whose own undo it is.
       if (command && event.key.toLowerCase() === "z" && !event.altKey && !typingIn && typing === null) {
@@ -2305,14 +2617,35 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         post({ type: "shortcut", name: event.shiftKey ? "redo" : "undo" });
         return;
       }
+      // The preview and the builder's prompt field use the same platform shortcut.
+      const talk = event.code === "Space" && !event.metaKey && (navigator.platform.startsWith("Win")
+        ? event.ctrlKey && event.shiftKey && !event.altKey
+        : event.altKey && !event.ctrlKey && !event.shiftKey);
+      if (ink !== undefined && talk && !event.repeat && !typingIn && typing === null) {
+        event.preventDefault();
+        post({ type: "shortcut", name: "talk" });
+        return;
+      }
       if (event.code === "KeyS" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !typingIn && typing === null) {
         event.preventDefault();
         post({ type: "shortcut", name: "select" });
         return;
       }
+      // R: the builder's Review (talk and point).
+      if (event.code === "KeyR" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !typingIn && typing === null) {
+        event.preventDefault();
+        post({ type: "shortcut", name: "review" });
+        return;
+      }
       if (event.code === "KeyT" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !typingIn && typing === null) {
         event.preventDefault();
         post({ type: "shortcut", name: "edit" });
+        return;
+      }
+      // C: the builder's comment mode; ⇧C shows or hides the comments' pins.
+      if (event.code === "KeyC" && !event.metaKey && !event.ctrlKey && !event.altKey && !typingIn && typing === null) {
+        event.preventDefault();
+        post({ type: "shortcut", name: event.shiftKey ? "comment-pins" : "comment" });
         return;
       }
       // A: the builder's Ask about an area (beside S, Select, and T, Edit; ⌘K is its command menu).
@@ -2343,6 +2676,11 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         return;
       }
       event.preventDefault();
+      if (ink?.drawing) {
+        skipClick = true;
+        stopDrag();
+        return;
+      }
       // First the picked elements (the builder's bar closes with them), then the tool.
       if (picked !== null) {
         pick(null);
@@ -2356,6 +2694,29 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (editing && event.key === "Shift") post({ type: "shift-up" });
     };
 
+    // ← → with no modifier, outside a field and the Select tool: the builder's to step with (a Canvas Preview's previous
+    // and next design). Heard last, as it bubbles, so a key the page took for itself (a carousel's) isn't passed on, and
+    // never held back: the page does with it what it would.
+    const onArrow = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || editing || typing !== null) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (target !== null && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
+      post({ type: "arrow", key: event.key === "ArrowLeft" ? "left" : "right" });
+    };
+
+    // Someone at work in the page, which the builder's window never hears (a frame's input stays in the frame): said at
+    // most every 2s, so the builder's idle hold (its previewMotion.ts, `usePersonIdle`) never stills a page being used.
+    let activeAt = 0;
+    const onActive = () => {
+      const now = Date.now();
+      if (now - activeAt < 2000) return;
+      activeAt = now;
+      post({ type: "active" });
+    };
+    const activity = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"];
+    for (const type of activity) window.addEventListener(type, onActive, { capture: true, passive: true });
+
     window.addEventListener("message", onMessage);
     window.addEventListener("pointermove", onPointerMove, true);
     window.addEventListener("pointerout", onPointerOut, true);
@@ -2365,6 +2726,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       window.addEventListener(type, swallow, true);
     }
     window.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("keydown", onArrow);
     window.addEventListener("keyup", onShiftUp, true);
     window.addEventListener("pointerdown", onCopyPress, true);
     window.addEventListener("pointerup", onCopyEnd);
@@ -2372,31 +2734,54 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     document.addEventListener("selectionchange", onSelectionChange);
     window.addEventListener("scroll", onScroll, { passive: true });
     for (const type of ["wheel", "touchmove"]) window.addEventListener(type, onOwnScroll, { passive: true });
-    // On the Canvas (the frame's address starts its motion paused), a pinch (a trackpad's wheel with ctrlKey) or ⌘-scroll
-    // is the board's zoom, as it is over the board: passed on with where it was, and never this page's own zoom.
-    // A frame's page (its address's flag), and a page a design is tried on (it plays, so it has none), never in a browser's own tab.
-    const onCanvas =
-      new URLSearchParams(window.location.search).get("originkit-motion") === "paused" ||
-      (window.parent !== window && window.location.pathname.startsWith("/originkit-canvas/try/"));
-    const onBoardZoom = (event: WheelEvent) => {
-      if (!event.ctrlKey && !event.metaKey) return;
-      event.preventDefault();
-      post({ type: "board-zoom", x: event.clientX, y: event.clientY, deltaY: event.deltaY, deltaMode: event.deltaMode, pinch: event.ctrlKey });
-    };
-    if (onCanvas) window.addEventListener("wheel", onBoardZoom, { passive: false });
+    // On the Canvas a pinch or ⌘-scroll is the board's zoom: app/_originkit/board-zoom.ts passes it on, started before
+    // the app's code (instrumentation-client.ts), so a page still loading or broken passes it on too.
     announced.current = window.location.pathname;
     const designShown = designRoot()?.getAttribute("data-canvas-design") ?? null;
     post({ type: "ready", path: window.location.pathname, design: designShown });
     // A Canvas design's page says how big what it draws is, as it changes (a save, a picture loading), once settled.
+    // `drawn` is the height of what the design itself draws, from the page's top: the page's scroll height is the window's
+    // at least (the route holds a one-element design to 100dvb on a <main> of min-h-screen), so a section shorter than
+    // its frame read as the frame's height and its frame kept a band of the page's background under it.
+    const drawnHeight = (): number | undefined => {
+      const root = designRoot();
+      if (root === null || root.firstElementChild === null) return undefined;
+      const range = document.createRange();
+      range.selectNodeContents(root);
+      const box = range.getBoundingClientRect();
+      return box.height > 0 ? Math.ceil(box.bottom + window.scrollY) : undefined;
+    };
     let sizeTimer = 0;
     let sizeSaid = "";
+    let sizeRead = "";
+    // How many times in a row the styles were still loading: a stylesheet that failed (a font host offline) never
+    // loads, so past 10 (4s) the page is measured as it is.
+    let stylesWaited = 0;
+    // A size is said only with every stylesheet applied, and only when two readings 400ms apart agree: the builder grows
+    // the frame to it and never shrinks it back, and a page measured without its CSS (a stylesheet still loading, or
+    // swapped while next dev reloads the route) draws everything in one tall column (14 Dec 2026: a design that fills its
+    // window measured 1480 once mid-reload and kept a 1480 frame over its 800 of drawing).
+    const stylesPending = () =>
+      Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).some((link) => !link.disabled && link.sheet === null);
     const saySize = () => {
       cancelLater(sizeTimer);
       sizeTimer = later(() => {
+        if (stylesPending() && stylesWaited < 10) {
+          stylesWaited += 1;
+          sizeRead = "";
+          saySize();
+          return;
+        }
+        stylesWaited = 0;
         const page = document.documentElement;
-        const size = { width: Math.ceil(page.scrollWidth), height: Math.ceil(page.scrollHeight) };
-        const key = `${size.width}x${size.height}`;
+        const size = { width: Math.ceil(page.scrollWidth), height: Math.ceil(page.scrollHeight), drawn: drawnHeight() };
+        const key = `${size.width}x${size.height}x${size.drawn ?? ""}`;
         if (designShown === null || key === sizeSaid) return;
+        if (key !== sizeRead) {
+          sizeRead = key;
+          saySize();
+          return;
+        }
         sizeSaid = key;
         post({ type: "design-size", design: designShown, ...size });
       }, 400);
@@ -2420,6 +2805,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     return () => {
       watchLayers(false);
       for (const box of layerBoxes) box.frame.remove();
+      ink?.clear();
       hoverBox?.frame.remove();
       hiddenStyle?.remove();
       drawing?.stop();
@@ -2433,6 +2819,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       cancelLater(sizeTimer);
       if (inViewFrame !== 0) nativeFrames().cancel(inViewFrame);
       window.removeEventListener("message", onMessage);
+      comments?.stop();
+      for (const type of activity) window.removeEventListener(type, onActive, true);
       window.removeEventListener("pointermove", onPointerMove, true);
       window.removeEventListener("pointerout", onPointerOut, true);
       window.removeEventListener("click", onClick, true);
@@ -2441,6 +2829,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         window.removeEventListener(type, swallow, true);
       }
       window.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("keydown", onArrow);
       window.removeEventListener("keyup", onShiftUp, true);
       window.removeEventListener("pointerdown", onCopyPress, true);
       window.removeEventListener("pointerup", onCopyEnd);
@@ -2449,7 +2838,6 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       nativeFrames().cancel(copyFrame);
       window.removeEventListener("scroll", onScroll);
       for (const type of ["wheel", "touchmove"]) window.removeEventListener(type, onOwnScroll);
-      window.removeEventListener("wheel", onBoardZoom);
       cancelLater(scrollTimer);
       cancelLater(holdTimer);
       if (heldBehaviour !== null) document.documentElement.style.scrollBehavior = heldBehaviour;
