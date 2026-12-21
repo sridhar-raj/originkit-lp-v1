@@ -169,8 +169,19 @@ export default function InboxHero() {
     if (!target) return;
     e.preventDefault();
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const bar = document.querySelector("nav.nav")?.getBoundingClientRect().bottom ?? 80;
-    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - bar - 40, behavior: smooth ? "smooth" : "auto" });
+    const go = (behavior: ScrollBehavior) => {
+      const bar = document.querySelector("nav.nav")?.getBoundingClientRect().bottom ?? 80;
+      // The heading under the bar; on a screen too short for it and the cards, the cards' bottom on screen instead.
+      const cards = document.querySelector("#download .sk-doors")?.getBoundingClientRect();
+      const off = Math.max(target.getBoundingClientRect().top - bar - 40, cards === undefined ? -Infinity : cards.bottom - window.innerHeight + 24);
+      if (Math.abs(off) > 4) window.scrollTo({ top: window.scrollY + off, behavior });
+    };
+    go(smooth ? "smooth" : "auto");
+    // The sections it passes settle as it scrolls (a fresh load's first click landed 150px short): put it right once it ends.
+    let fixed = false;
+    const settle = () => { if (fixed) return; fixed = true; window.removeEventListener("scrollend", settle); go("auto"); };
+    window.addEventListener("scrollend", settle);
+    setTimeout(settle, 1400);
     history.replaceState(null, "", "#download");
   };
   const [vi, setVi] = useState(0);
