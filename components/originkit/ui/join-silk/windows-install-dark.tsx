@@ -8,7 +8,7 @@ import DownloadButton from "@/components/originkit/ui/join-silk/download-button"
 // a short guide through Windows' first-run screens, SmartScreen's "More info" and "Run anyway" among them.
 // Dark take: near-black surfaces, light text, quiet solid borders, a white primary button, black and white ticks for done, orange only for what to press.
 // defaultOpen shows it open on load, so the Canvas design can be judged in place.
-// The hero's Download opens it too on Windows (it sends "originkit:windows-guide").
+// Anything may open it by sending "originkit:windows-guide"; since 21 Dec 2026 the hero and the bar only glide down here.
 const FILE = "OriginKit-setup.exe";
 
 const css = `

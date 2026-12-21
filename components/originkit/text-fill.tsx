@@ -159,22 +159,16 @@ export default function InboxHero() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const close = () => setOpen(false);
-  // The hero's Download gives the visitor's own system its file (/app/download), with the install guide over the page on
-  // Windows. With no file to give (a phone, OriginKit's preview) it glides down to the closing download section.
+  // The bar's and the hero's Download glide down to the closing download section (#download), where each system's file
+  // and the Windows guide are: never a file straight away (the owner, 21 Dec 2026).
   const toDownload = (e: MouseEvent) => {
-    const os = document.documentElement.dataset.os;
-    if (os && os !== "other") {
-      setOpen(false);
-      if (os === "windows") window.dispatchEvent(new Event("originkit:windows-guide"));
-      return;
-    }
-    const target = document.getElementById("join-silk") ?? document.querySelector(".sk");
+    const target = document.getElementById("download") ?? document.querySelector(".sk");
     setOpen(false);
     if (!target) return;
     e.preventDefault();
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-    history.replaceState(null, "", "#join-silk");
+    history.replaceState(null, "", "#download");
   };
   const [vi, setVi] = useState(0);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -230,7 +224,7 @@ export default function InboxHero() {
       <style>{css}</style>
       <nav className={`nav${open ? " open" : ""}${scrolled ? " scrolled" : ""}`} aria-label="Main">
         <div className="wrap wide">
-          <a className="brand" href="#top" aria-label="OriginKit home" onClick={close}>
+          <a className="brand" href="#logo" aria-label="OriginKit home" onClick={close}>
             <img src="/originkit-logo.svg" alt="" width="26" height="25" />
             OriginKit
           </a>
@@ -243,7 +237,7 @@ export default function InboxHero() {
             <li><a href="#showcase" onClick={close}>Showcase</a></li>
             <li><a href="#our-system" onClick={close}>Our system</a></li>
             <li><a href="https://discord.gg/kgGCR5b6gC" target="_blank" rel="noopener" onClick={close}>Join Discord</a></li>
-            <li><a className="btn" href="/app/download" rel="nofollow" onClick={toDownload}>Download</a></li>
+            <li><a className="btn" href="#download" onClick={toDownload}>Download</a></li>
           </ul>
         </div>
       </nav>
@@ -295,7 +289,7 @@ export default function InboxHero() {
                 ))}
               </span>
             </p>
-            <a className="btn" href="/app/download" rel="nofollow" onClick={toDownload}>Download</a>
+            <a className="btn" href="#download" onClick={toDownload}>Download</a>
             {NOTES.map(([os, note]) => (
               <p key={os} className="btn-note ihp-note" data-for={os}>
                 <span className="sr-only">{note}</span>
