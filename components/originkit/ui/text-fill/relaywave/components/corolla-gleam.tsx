@@ -1405,6 +1405,11 @@ export default function CorollaGleam({
         return () => {
             stop()
             wakeRef.current = () => {}
+            // The app window remounts this preview on every replay (a new canvas each time): give the old canvas's context
+            // back once it has left the page, or after ~16 replays the browser drops its oldest, the hero's LightBloom.
+            // Never while the canvas stays (StrictMode's second mount gets the same context back, and lost it'd be black).
+            const ended = gl
+            setTimeout(() => { if (!canvas.isConnected) ended?.getExtension("WEBGL_lose_context")?.loseContext() }, 0)
             ro.disconnect()
             io.disconnect()
             document.removeEventListener("visibilitychange", onVis)

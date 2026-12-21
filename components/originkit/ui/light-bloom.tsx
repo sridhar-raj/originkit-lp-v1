@@ -3,7 +3,7 @@
 "use client"
 
 import * as React from "react"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 // A soft glow loses nothing at 1x; low quality (a struggling device) draws at three quarters.
 const MAX_DPR = 1 // hard-coded: a quality tier is not a design control (rule 10)
@@ -253,6 +253,9 @@ function __OriginkitBase_LightBloom(props: Props) {
     }
 
     const ptrRef = useRef({ x: 0.5, target: 0.5, on: 0, onTarget: 0 })
+    // A dropped context (the browser keeps ~16 WebGL contexts alive and drops the oldest) leaves the canvas black for
+    // good: a new canvas, with a context of its own, takes its place.
+    const [gen, setGen] = useState(0)
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -389,6 +392,11 @@ function __OriginkitBase_LightBloom(props: Props) {
         canvas.addEventListener("pointermove", onMove)
         canvas.addEventListener("pointerenter", onEnter)
         canvas.addEventListener("pointerleave", onLeave)
+        const onLost = (e: Event) => {
+            e.preventDefault()
+            setGen((n) => n + 1)
+        }
+        canvas.addEventListener("webglcontextlost", onLost)
 
         // Runs only while on screen and the page's motion gate allows it: the
         // gate never holds a section with a fixed nav in it, so it watches the
@@ -436,8 +444,9 @@ function __OriginkitBase_LightBloom(props: Props) {
             canvas.removeEventListener("pointermove", onMove)
             canvas.removeEventListener("pointerenter", onEnter)
             canvas.removeEventListener("pointerleave", onLeave)
+            canvas.removeEventListener("webglcontextlost", onLost)
         }
-    }, [])
+    }, [gen])
 
     return (
         <div
@@ -456,6 +465,7 @@ function __OriginkitBase_LightBloom(props: Props) {
             }}
         >
             <canvas
+                key={gen}
                 ref={canvasRef}
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
             />

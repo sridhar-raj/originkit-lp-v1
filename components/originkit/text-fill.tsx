@@ -162,12 +162,15 @@ export default function InboxHero() {
   // The bar's and the hero's Download glide down to the closing download section (#download), where each system's file
   // and the Windows guide are: never a file straight away (the owner, 21 Dec 2026).
   const toDownload = (e: MouseEvent) => {
-    const target = document.getElementById("download") ?? document.querySelector(".sk");
+    // To the section's heading, just under the bar, so its three download cards are on screen (the owner, 21 Dec 2026:
+    // the section's top left them below the fold).
+    const target = document.querySelector("#download .sk-hd") ?? document.getElementById("download") ?? document.querySelector(".sk");
     setOpen(false);
     if (!target) return;
     e.preventDefault();
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    const bar = document.querySelector("nav.nav")?.getBoundingClientRect().bottom ?? 80;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - bar - 40, behavior: smooth ? "smooth" : "auto" });
     history.replaceState(null, "", "#download");
   };
   const [vi, setVi] = useState(0);

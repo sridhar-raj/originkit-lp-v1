@@ -48,7 +48,10 @@ void main(){
 // fixed scatter per letter (no randomness at render, so server and client agree)
 const scatter = (i: number) => {
   const r = (n: number) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
-  return { x: (r(1) - 0.5) * 3.2, y: (r(2) - 0.5) * 2.2 + 0.6, rot: (r(3) - 0.5) * 120, s: 0.35 + r(4) * 0.3 };
+  // Rounded: Math.sin's last digits differ between the server's Node and a browser, and ×43758 lifts them into the
+  // figures, so the page didn't hydrate (21 Dec 2026). Three places are more than a letter's scatter shows.
+  const q = (v: number) => Math.round(v * 1000) / 1000;
+  return { x: q((r(1) - 0.5) * 3.2), y: q((r(2) - 0.5) * 2.2 + 0.6), rot: q((r(3) - 0.5) * 120), s: q(0.35 + r(4) * 0.3) };
 };
 
 const css = `
