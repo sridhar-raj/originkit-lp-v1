@@ -230,7 +230,7 @@ export default function InboxHero() {
       <style>{css}</style>
       <nav className={`nav${open ? " open" : ""}${scrolled ? " scrolled" : ""}`} aria-label="Main">
         <div className="wrap wide">
-          <a className="brand" href="#text-fill" aria-label="OriginKit home" onClick={close}>
+          <a className="brand" href="#top" aria-label="OriginKit home" onClick={close}>
             <img src="/originkit-logo.svg" alt="" width="26" height="25" />
             OriginKit
           </a>
@@ -240,8 +240,8 @@ export default function InboxHero() {
             </svg>
           </button>
           <ul>
-            <li><a href="#wall-c-magnetic-letters" onClick={close}>Showcase</a></li>
-            <li><a href="#softer-more-dark" onClick={close}>Our system</a></li>
+            <li><a href="#showcase" onClick={close}>Showcase</a></li>
+            <li><a href="#our-system" onClick={close}>Our system</a></li>
             <li><a href="https://discord.gg/kgGCR5b6gC" target="_blank" rel="noopener" onClick={close}>Join Discord</a></li>
             <li><a className="btn" href="/app/download" rel="nofollow" onClick={toDownload}>Download</a></li>
           </ul>

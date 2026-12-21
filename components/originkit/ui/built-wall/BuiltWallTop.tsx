@@ -129,7 +129,7 @@ export default function BuiltWallTop({ mark, sub = "Real pages, each made in one
   const live = inView && active && !still;
 
   return (
-    <section ref={ref} id="showcase" className={`ks bwt${rows === 3 ? " bwt--three" : ""}${seen ? " seen" : ""}${!live ? " paused" : ""}`}>
+    <section ref={ref} className={`ks bwt${rows === 3 ? " bwt--three" : ""}${seen ? " seen" : ""}${!live ? " paused" : ""}`}>
       <style>{css}</style>
       <div className="bwt-stage">
         {ROWS.slice(0, rows).map((r, i) => <Row key={i} {...r} index={i} count={Math.min(rows, WORKS.length)} />)}

@@ -22,7 +22,8 @@ import { sectionLoaders } from "../sections.generated";
 // The site's CMS (app/_originkit/content.tsx) has its pages here too: /<collection>/<item> for each item of a collection
 // with an address, and /<collection> for its list when the site has no page there, between Home's header and footer.
 
-type SectionInstance = { readonly id: string; readonly slug: string; readonly props: Record<string, unknown> };
+/** `anchor`: the address a link to it uses (#showcase), when the slug (#wall-c-magnetic-letters) reads as code. */
+type SectionInstance = { readonly id: string; readonly slug: string; readonly anchor?: string; readonly props: Record<string, unknown> };
 type SitePage = {
   readonly id: string;
   readonly path: string;
@@ -176,7 +177,7 @@ function sitePageView(site: Site, page: SitePage) {
       ) : (
         page.sections.map((section, index) => {
           const load = sectionLoaders[section.slug];
-          const anchor = anchorsOf(page.sections.map((each) => each.slug))[index];
+          const anchor = section.anchor ?? anchorsOf(page.sections.map((each) => each.slug))[index];
           return (
             // scroll-mt: a sticky header doesn't cover the top of the section a nav link lands on.
             <div key={section.id} id={anchor} className="scroll-mt-24" data-section-id={section.id} data-section-slug={section.slug}>

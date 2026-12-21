@@ -33,12 +33,14 @@
         {
           "id": "0d901028-b9bd-4ff5-8cf1-00c6396de088",
           "slug": "text-fill",
+          "anchor": "top",
           "props": {},
           "themeMatched": true
         },
         {
           "id": "db958298-ef0c-4e10-8b99-a466f865765f",
           "slug": "wall-c-magnetic-letters",
+          "anchor": "showcase",
           "props": {},
           "themeMatched": true,
           "name": "Wall · C Magnetic letters"
@@ -46,12 +48,14 @@
         {
           "id": "046fd5fe-6901-486e-8a40-2d1b80d65ce1",
           "slug": "softer-more-dark",
+          "anchor": "our-system",
           "props": {},
           "themeMatched": true
         },
         {
           "id": "7cc115d2-e69f-4b2d-9acc-a571c058a607",
           "slug": "manifesto-a-inline-tiles",
+          "anchor": "our-goal",
           "props": {},
           "themeMatched": true,
           "name": "Manifesto A · inline tiles"
@@ -59,12 +63,14 @@
         {
           "id": "f218e724-b320-4b27-b0da-be81160c65ff",
           "slug": "join-silk",
+          "anchor": "download",
           "props": {},
           "themeMatched": true
         },
         {
           "id": "8539685f-2ea8-4a64-9738-abe21ee5622b",
           "slug": "site-footer",
+          "anchor": "footer",
           "props": {},
           "themeMatched": false
         }
